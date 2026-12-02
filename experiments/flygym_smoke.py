@@ -22,19 +22,27 @@ def validate(duration, timestep):
         raise ValueError("duration must be an integer number of timesteps")
 
 
+def make_cpg(timestep, seed):
+    """The validated upstream tripod CPG, shared with the live viewer."""
+    import numpy as np
+    from flygym.examples.locomotion import CPGNetwork
+
+    biases = np.pi * np.array([[0,1,0,1,0,1], [1,0,1,0,1,0]] * 3)
+    return CPGNetwork(
+        timestep=timestep, intrinsic_freqs=np.ones(6)*12,
+        intrinsic_amps=np.ones(6), coupling_weights=(biases > 0)*10,
+        phase_biases=biases, convergence_coefs=np.ones(6)*20, seed=seed,
+    )
+
+
 def trial(args, render):
     import numpy as np
     from flygym import Fly, Camera, SingleFlySimulation
-    from flygym.examples.locomotion import CPGNetwork, PreprogrammedSteps
+    from flygym.examples.locomotion import PreprogrammedSteps
     from flygym.examples.locomotion.cpg_controller import run_cpg_simulation
 
     np.random.seed(args.seed)
-    biases = np.pi * np.array([[0,1,0,1,0,1], [1,0,1,0,1,0]] * 3)
-    cpg = CPGNetwork(
-        timestep=args.timestep, intrinsic_freqs=np.ones(6)*12,
-        intrinsic_amps=np.ones(6), coupling_weights=(biases > 0)*10,
-        phase_biases=biases, convergence_coefs=np.ones(6)*20, seed=args.seed,
-    )
+    cpg = make_cpg(args.timestep, args.seed)
     fly = Fly(enable_adhesion=True, draw_adhesion=True, init_pose="stretch", control="position")
     cameras = [Camera(fly=fly, play_speed=0.1, window_size=(640, 480))] if render else []
     start = time.perf_counter()

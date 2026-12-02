@@ -58,6 +58,20 @@ configs/neural/.venv/bin/python experiments/shiu_reproduce.py --input-hz 150 --t
 
 FlyGym executes the official CPG controller twice with a controlled seed and checks position trajectories. The separate sensory probe exercises vision and odor observations. Native offscreen graphics works on this Mac; Codex's restricted Cocoa/XPC sandbox stalled imports, so graphics commands required native execution access. Linux EGL/OSMesa alternatives were not tested.
 
+For the Phase 1.0 live physics viewer on macOS, use:
+
+```sh
+.venv/bin/mjpython experiments/flygym_live.py
+```
+
+Drag to rotate and scroll to zoom. Space pauses or resumes; R/Backspace resets the fly, controller and camera to seed 0; Q/Escape or window closure exits. Simulation time and measured real-time factor appear above the fly and in the console. Scene updates are capped at 30 Hz; the unchanged 0.1 ms physics runs as quickly as hardware allows, up to real time. The existing infinite collision plane is also rendered infinitely so the ground stays visible during continuous walking.
+
+With uv's standalone Python, MuJoCo 3.2.3's launcher omits the Python and macOS system library search directories. This Mac has the local launcher compatibility fix; repeat it after rebuilding the virtual environment. It changes no dependency versions or binaries:
+
+```sh
+.venv/bin/python experiments/configure_mjpython.py
+```
+
 The neural command runs 30 one-second trials of the original 100 Hz sugar-sensing condition, serially, with seed 0. Upstream code is downloaded as a small licensed subset into `.external/shiu`, without source modifications. Its generic example's prose, current default and stored output differ in stimulation frequency; comparison uses the explicitly named 100 Hz reference. Seeds and generating software for that reference are unavailable, so comparisons are descriptive rather than a prespecified equivalence test.
 
 Experiment JSON metadata, compact rate tables and the rendering screenshot are in `results/flygym`, `results/sensory`, `results/shiu100` and `results/shiu150`; the environment audit and connectome metrics are in `results`. Videos and spike-event Parquet files stay local and ignored by Git. The executed notebook contains actual tables and plots. The full brain has 127,400 neurons and 14,687,178 model connections; run one neural process at a time on memory-constrained machines. Measured resource use is recorded per experiment rather than promised for other hardware.
