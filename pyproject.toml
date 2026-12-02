@@ -1,0 +1,28 @@
+[project]
+name = "flyjackpot"
+version = "0.1.0"
+description = "Reproducible Phase 1 scientific feasibility experiments"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "flygym==1.1.0",
+  "mujoco==3.2.3",
+  "numpy==1.26.4",
+  "scipy==1.14.1",
+  "pandas==2.2.3",
+  "pyarrow==18.1.0",
+  "networkx==3.4.2",
+  "matplotlib==3.9.4",
+  "numba==0.60.0",
+  "opencv-python==4.10.0.84",
+  "jupyter==1.1.1",
+  "nbclient==0.10.2",
+  "pytest==8.3.4",
+  "psutil==6.1.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

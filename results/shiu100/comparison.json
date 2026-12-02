@@ -1,0 +1,21 @@
+{
+  "status": "CONDITIONAL PASS",
+  "input_hz": 100,
+  "actual_trials": 30,
+  "reference_trials": 30,
+  "reference_source": "Original repository results/example/sugarR_100Hz.parquet; checksum in dataset manifest",
+  "actual_spike_events": 289390,
+  "reference_spike_events": 289073,
+  "active_neuron_union": 421,
+  "rate_rmse_hz": 0.6318606038079105,
+  "rate_mae_hz": 0.34038004750593814,
+  "active_union_rate_pearson_r": 0.9997303195146239,
+  "mn9_actual_mean_hz": 66.93333333333334,
+  "mn9_reference_mean_hz": 67.03333333333333,
+  "mn9_mean_difference_hz": -0.09999999999999432,
+  "mn9_actual_std_hz": 5.865935168606864,
+  "mn9_reference_std_hz": 6.708118258849693,
+  "generic_reference_first_stimulated_grn_hz": 198.33333333333334,
+  "limitations": "Descriptive stochastic rerun comparison; no prespecified equivalence margin. Reference seed and generating software revision are not recorded. Correlation is across the union of active neurons, not thousands of shared inactive neurons. No new biological replication or empirical validation is implied.",
+  "upstream_discrepancy": "The generic reference's measured GRN rate is consistent with approximately 200 Hz, whereas current example code inherits 150 Hz despite prose saying 200 Hz. The separately named 100 Hz file is used here with the published Figure 1D condition."
+}

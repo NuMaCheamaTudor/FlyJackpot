@@ -1,0 +1,149 @@
+{
+  "source": "https://github.com/NeLy-EPFL/flygym/blob/2931ed7500ab0bb490f9dd34772385fa9eae37a4/flygym/examples/locomotion/cpg_controller.py",
+  "upstream_commit": "2931ed7500ab0bb490f9dd34772385fa9eae37a4",
+  "controller": "official six-oscillator tripod CPG, 12 Hz; upstream run_cpg_simulation",
+  "python": "3.11.14",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "seed": 0,
+  "timestep_seconds": 0.0001,
+  "requested_seconds": 1.0,
+  "software": {
+    "flygym": "1.1.0",
+    "mujoco": "3.2.3",
+    "dm-control": "1.0.23",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "numba": "0.60.0"
+  },
+  "rendering": {
+    "enabled": true,
+    "window": [
+      640,
+      480
+    ],
+    "fps": 30,
+    "play_speed": 0.1,
+    "MUJOCO_GL": "platform default"
+  },
+  "scope": "locomotion and default mechanosensation; vision/olfaction tested separately",
+  "runs": [
+    {
+      "steps": 10000,
+      "simulation_seconds": 1.0,
+      "wall_seconds_including_initialization_and_render": 22.722240000000056,
+      "simulated_seconds_per_wall_second": 0.044009745518047406,
+      "displacement_mm": [
+        13.790666580200195,
+        2.7359707355499268,
+        -0.754253625869751
+      ],
+      "observations": {
+        "joints": {
+          "shape": [
+            3,
+            42
+          ],
+          "dtype": "float32"
+        },
+        "fly": {
+          "shape": [
+            4,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "contact_forces": {
+          "shape": [
+            30,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "end_effectors": {
+          "shape": [
+            6,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "fly_orientation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float32"
+        },
+        "cardinal_vectors": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float32"
+        }
+      },
+      "trajectory_sha256": "1625f12c4dbd91e3fe7a694dfff9588c87eb43f5f0ebcb9c32e1f96c19e2f58d",
+      "termination": "requested duration; no terminated/truncated flags",
+      "rendered_frames": 300
+    },
+    {
+      "steps": 10000,
+      "simulation_seconds": 1.0,
+      "wall_seconds_including_initialization_and_render": 17.627667167000254,
+      "simulated_seconds_per_wall_second": 0.05672900393036934,
+      "displacement_mm": [
+        13.790666580200195,
+        2.7359707355499268,
+        -0.754253625869751
+      ],
+      "observations": {
+        "joints": {
+          "shape": [
+            3,
+            42
+          ],
+          "dtype": "float32"
+        },
+        "fly": {
+          "shape": [
+            4,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "contact_forces": {
+          "shape": [
+            30,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "end_effectors": {
+          "shape": [
+            6,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "fly_orientation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float32"
+        },
+        "cardinal_vectors": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float32"
+        }
+      },
+      "trajectory_sha256": "1625f12c4dbd91e3fe7a694dfff9588c87eb43f5f0ebcb9c32e1f96c19e2f58d",
+      "termination": "requested duration; no terminated/truncated flags",
+      "rendered_frames": 0
+    }
+  ],
+  "same_seed_identical_trajectory": true,
+  "status": "PASS",
+  "total_wall_seconds": 74.52954804100045,
+  "process_peak_rss_bytes": 1260961792
+}

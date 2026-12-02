@@ -1,0 +1,24 @@
+[project]
+name = "flyjackpot-shiu-reproduction"
+version = "0.1.0"
+description = "Isolated Shiu et al. original numerical stack; native macOS build"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "brian2==2.5.1",
+  "numpy==1.22.3",
+  "scipy==1.8.1",
+  "pandas==1.4.3",
+  "pyarrow==11.0.0",
+  "joblib==1.2.0",
+  "Cython==0.29.33",
+  "sympy==1.12",
+  "matplotlib==3.6.3",
+  "setuptools==67.8.0",
+  "psutil==5.9.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.extra-build-dependencies]
+brian2 = ["numpy==1.22.3", "Cython==0.29.33"]

@@ -1,0 +1,49 @@
+{
+  "source": "https://github.com/NeLy-EPFL/flygym/blob/2931ed7500ab0bb490f9dd34772385fa9eae37a4/flygym/examples/locomotion/cpg_controller.py",
+  "upstream_commit": "2931ed7500ab0bb490f9dd34772385fa9eae37a4",
+  "controller": "official six-oscillator tripod CPG, 12 Hz; upstream run_cpg_simulation",
+  "python": "3.11.14",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "seed": 0,
+  "timestep_seconds": 0.0001,
+  "requested_seconds": 0.005,
+  "software": {
+    "flygym": "1.1.0",
+    "mujoco": "3.2.3",
+    "dm-control": "1.0.23",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "numba": "0.60.0"
+  },
+  "rendering": {
+    "enabled": true,
+    "mode": "offscreen eye cameras; no external camera/video",
+    "MUJOCO_GL": "platform default"
+  },
+  "scope": "50-step vision and odor observation probe; no locomotion claim",
+  "sensory_probe": {
+    "vision": {
+      "shape": [
+        2,
+        721,
+        2
+      ],
+      "finite": true,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "odor_intensity": {
+      "shape": [
+        1,
+        4
+      ],
+      "finite": true,
+      "min": 0.011281764134764671,
+      "max": 0.012121738865971565
+    }
+  },
+  "steps": 50,
+  "status": "PASS",
+  "total_wall_seconds": 3.768920999999864,
+  "process_peak_rss_bytes": 921616384
+}
