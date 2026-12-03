@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "dataset_version": 630,
+  "reference_model_sha256": "fc45837d7122c6ce2a7f3f2f23c515992e4b232aadb919efabb72337fac88e4e",
+  "reference": "Unmodified pinned Shiu create_model/poi, original signed internal weights, linear integration, dt=0.1 ms",
+  "selection": {
+    "threshold": 5,
+    "sensitivity_thresholds": [
+      5,
+      10,
+      20,
+      50
+    ],
+    "upstream_depths": [
+      1,
+      2
+    ],
+    "output_max_hops": 6
+  },
+  "candidates": [
+    "C0",
+    "C1",
+    "C2_d1",
+    "C2_d2",
+    "C3",
+    "C4"
+  ],
+  "conditions": {
+    "sugar100": {
+      "source": "neu_sugar",
+      "hz": 100
+    },
+    "sugar200": {
+      "source": "neu_sugar",
+      "hz": 200
+    },
+    "water160": {
+      "source": "neu_water",
+      "hz": 160
+    }
+  },
+  "protocol_source": "Pinned upstream figures.ipynb frequency sweeps; frequencies and IDs match official conditions; shortened pilot and 3-trial comparisons are project experiments, not complete paper reproductions",
+  "pilot": {
+    "condition": "sugar100",
+    "seeds": [
+      10
+    ],
+    "duration_s": 0.1
+  },
+  "calibration": {
+    "conditions": [
+      "sugar100"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "duration_s": 1.0
+  },
+  "heldout": {
+    "conditions": [
+      "sugar200",
+      "water160"
+    ],
+    "seeds": [
+      11,
+      12,
+      13
+    ],
+    "duration_s": 1.0,
+    "rule": "Evaluate C0 and simplest calibration-passing candidate; if none passes, C4 is a fixed diagnostic challenger and is ineligible for promotion"
+  },
+  "boundary_replay": {
+    "candidate": "C4",
+    "condition": "sugar100",
+    "seed": 0,
+    "duration_s": 1.0,
+    "purpose": "Calibration diagnostic only; recorded outside-neuron spikes with original boundary weights/delays; full-brain-dependent; excluded from autonomous selection"
+  },
+  "evaluation_populations": [
+    "sensory",
+    "sugar",
+    "water",
+    "KC",
+    "PAM",
+    "PPL1",
+    "APL",
+    "MBON",
+    "MN9",
+    "DN"
+  ],
+  "evaluation_policy": "All version-consistent annotated members, including silent and omitted neurons; omitted responses are zero, with counts separately reported. Undefined correlations and onsets are null, never perfect agreement.",
+  "metrics": [
+    "rate_rmse_hz",
+    "rate_mae_hz",
+    "pearson",
+    "spearman",
+    "mean_rate_delta_hz",
+    "count_delta",
+    "onset_mae_s",
+    "temporal_rmse_hz",
+    "population_rate_quantiles",
+    "initialization_s",
+    "compile_s",
+    "simulation_s",
+    "total_s",
+    "peak_rss_bytes",
+    "steps_per_s",
+    "real_time_factor"
+  ],
+  "input_matching": "C0 original PoissonInput measured with v monitors. Candidate receives identical exogenous pulse schedule via zero-delay stimulus SpikeGeneratorGroup; before/after v measurement must match by ID/time. This schedule contains no neural activity or state. Original same-seed attempt failed and is retained under pilot_native.",
+  "acceptance": {
+    "required_population_coverage": [
+      "sugar",
+      "water",
+      "MN9"
+    ],
+    "core_rmse_max_hz": 2.0,
+    "mn9_absolute_error_hz": 5.0,
+    "mn9_relative_error": 0.1,
+    "mn9_onset_max_s": 0.005,
+    "eval_count_relative_error": 0.1,
+    "eval_count_absolute_error": 20,
+    "minimum_speedup": 2.0,
+    "maximum_memory_ratio": 0.75,
+    "rule": "Each calibration trial must satisfy accuracy and coverage; mean comparable total runtime and peak RSS must satisfy performance. Freeze selected challenger before heldout. Apply same accuracy criteria to each heldout trial.",
+    "justification": "Project engineering tolerances, not biological validity: MN9 5 Hz absolute tolerance is near Phase1 computational trial SD 5.87 Hz; 10% relative, 2 Hz core RMSE, 5 ms onset, 2x runtime and 25% memory reduction are explicit project targets."
+  },
+  "statistics": {
+    "unit": "independent seeded computational trial, not neuron, timestep or biological specimen",
+    "confidence": 0.95,
+    "method": "Student t intervals on trial means; paired differences only after actual input equality; paired standardized effect undefined for zero SD; n=3 is exploratory"
+  },
+  "selection_rule": "Smallest neuron count then edge count among calibration candidates passing all criteria. Heldout confirms or rejects, never retunes. If none passes, retain C0. Pareto dimensions: accuracy, retained core input weight, total runtime, peak RSS, neurons.",
+  "budget": {
+    "serial_processes": 1,
+    "maximum_worker_rss_bytes": 6442450944,
+    "worker_timeout_s": 180,
+    "total_neural_wall_budget_s": 3600,
+    "maximum_cases": 40,
+    "render_neural_graph_max_nodes": 20
+  },
+  "amendments": [
+    {
+      "id": "A1",
+      "stage": "after technical pilot, before calibration and all heldout evaluation",
+      "reason": "Seed10 pilot measured different exogenous Poisson pulses in C0 and C2_d1 despite equal seed; paired evaluation stopped. Failed native-input pilot retained locally.",
+      "change": "C0 remains unchanged original PoissonInput. Candidates receive only measured exogenous Bernoulli stimulus pulses, by original target ID/time, via zero-delay v increments in the same synapses scheduling slot. No endogenous reference spikes are used except explicitly marked calibration-only D3. Verify actual before/after v pulse arrays.",
+      "failed_cases": [
+        "pilot_C0_sugar100_10",
+        "pilot_C1_sugar100_10",
+        "pilot_C2_d1_sugar100_10"
+      ]
+    }
+  ]
+}

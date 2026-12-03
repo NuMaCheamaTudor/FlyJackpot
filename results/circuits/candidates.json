@@ -1,0 +1,1268 @@
+{
+  "C0": {
+    "nodes": 127400,
+    "edges": 14687178,
+    "internal_weight": 52793639,
+    "boundary_in_weight": 0,
+    "boundary_out_weight": 0,
+    "incoming_weight_retention": 1.0,
+    "outgoing_weight_retention": 1.0,
+    "removed_edge_rows": 0,
+    "node_retention": 1.0,
+    "edge_retention": 1.0,
+    "dataset_version": 630,
+    "threshold_used_for_selection": 5,
+    "physiological_edges": "all original internal signed rows; no threshold filtering",
+    "ids_sha256": "a659694cfe091ac64f31cdbeff270a914ee27168b06f7b4068d2781c4beea0e6",
+    "neurons_sha256": "e6b71e17671a9bdb05f55e4bc6774640a1418cb7a05125e0fc994ad40f9bfdfb",
+    "connections_sha256": "839457f0d241979c17dfdc834f81096f8d229cbd7fee8242c1e79d760c572b0b",
+    "selection_criteria": "All original v630 model neurons and connections",
+    "populations": {
+      "KC": {
+        "retained": 5177,
+        "omitted": 0
+      },
+      "ALPN": {
+        "retained": 685,
+        "omitted": 0
+      },
+      "ORN": {
+        "retained": 2274,
+        "omitted": 0
+      },
+      "visual": {
+        "retained": 7851,
+        "omitted": 0
+      },
+      "gustatory": {
+        "retained": 335,
+        "omitted": 0
+      },
+      "sensory": {
+        "retained": 9145,
+        "omitted": 0
+      },
+      "PAM": {
+        "retained": 293,
+        "omitted": 0
+      },
+      "PPL1": {
+        "retained": 16,
+        "omitted": 0
+      },
+      "APL": {
+        "retained": 2,
+        "omitted": 0
+      },
+      "DPM": {
+        "retained": 2,
+        "omitted": 0
+      },
+      "MBON": {
+        "retained": 97,
+        "omitted": 0
+      },
+      "DN": {
+        "retained": 1299,
+        "omitted": 0
+      },
+      "octopamine_predicted": {
+        "retained": 134,
+        "omitted": 0
+      },
+      "sugar": {
+        "retained": 21,
+        "omitted": 0
+      },
+      "water": {
+        "retained": 18,
+        "omitted": 0
+      },
+      "MN9": {
+        "retained": 2,
+        "omitted": 0
+      }
+    },
+    "graph": {
+      "nodes": 127400,
+      "edges": 14687178,
+      "weight": 52793639,
+      "weak_components": 56,
+      "strong_components": 1047,
+      "largest_scc": 126326,
+      "largest_wcc": 127247,
+      "reciprocal_directed_edges": 3899348,
+      "quantiles_levels": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        0.95,
+        1
+      ],
+      "edge_weight_quantiles": [
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        12.0,
+        2358.0
+      ],
+      "in_degree_quantiles": [
+        0.0,
+        42.0,
+        73.0,
+        136.0,
+        343.0,
+        10196.0
+      ],
+      "out_degree_quantiles": [
+        0.0,
+        50.0,
+        85.0,
+        134.0,
+        297.0,
+        9615.0
+      ],
+      "weighted_in_quantiles": [
+        0.0,
+        116.0,
+        206.0,
+        375.0,
+        1444.0499999999884,
+        68434.0
+      ],
+      "weighted_out_quantiles": [
+        0.0,
+        135.0,
+        239.0,
+        431.0,
+        1250.0,
+        98616.0
+      ]
+    },
+    "boundary_population_weights": {
+      "KC": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "ALPN": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "ORN": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "visual": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "gustatory": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "sensory": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "PAM": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "PPL1": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "APL": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "DPM": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "MBON": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "DN": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "octopamine_predicted": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "sugar": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "water": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "MN9": {
+        "incoming": 0,
+        "outgoing": 0
+      }
+    },
+    "unclassified_boundary_in_weight": 0,
+    "core_input_retention": 1.0
+  },
+  "C1": {
+    "nodes": 6270,
+    "edges": 553524,
+    "internal_weight": 1505796,
+    "boundary_in_weight": 759390,
+    "boundary_out_weight": 1149727,
+    "incoming_weight_retention": 0.6647560067914953,
+    "outgoing_weight_retention": 0.5670431022438894,
+    "removed_edge_rows": 14133654,
+    "node_retention": 0.04921507064364207,
+    "edge_retention": 0.03768756666529132,
+    "dataset_version": 630,
+    "threshold_used_for_selection": 5,
+    "physiological_edges": "all original internal signed rows; no threshold filtering",
+    "ids_sha256": "61e0d1108ae1fe85f29d5f5145f4a480de89151c74d99f34b601e9a9ac8a522a",
+    "neurons_sha256": "034ef8875e1bff869b04eeb4ae265e2f352d954faa4d22178e3d097236f838c5",
+    "connections_sha256": "5b7d7f06caef25f5caa56cb46fd006979a40bb75efcdb74aa8080e86d7dc2ba2",
+    "selection_criteria": "Annotated KC, ALPN, PAM, PPL1, APL, MBON",
+    "populations": {
+      "KC": {
+        "retained": 5177,
+        "omitted": 0
+      },
+      "ALPN": {
+        "retained": 685,
+        "omitted": 0
+      },
+      "ORN": {
+        "retained": 0,
+        "omitted": 2274
+      },
+      "visual": {
+        "retained": 0,
+        "omitted": 7851
+      },
+      "gustatory": {
+        "retained": 0,
+        "omitted": 335
+      },
+      "sensory": {
+        "retained": 0,
+        "omitted": 9145
+      },
+      "PAM": {
+        "retained": 293,
+        "omitted": 0
+      },
+      "PPL1": {
+        "retained": 16,
+        "omitted": 0
+      },
+      "APL": {
+        "retained": 2,
+        "omitted": 0
+      },
+      "DPM": {
+        "retained": 0,
+        "omitted": 2
+      },
+      "MBON": {
+        "retained": 97,
+        "omitted": 0
+      },
+      "DN": {
+        "retained": 0,
+        "omitted": 1299
+      },
+      "octopamine_predicted": {
+        "retained": 0,
+        "omitted": 134
+      },
+      "sugar": {
+        "retained": 0,
+        "omitted": 21
+      },
+      "water": {
+        "retained": 0,
+        "omitted": 18
+      },
+      "MN9": {
+        "retained": 0,
+        "omitted": 2
+      }
+    },
+    "graph": {
+      "nodes": 6270,
+      "edges": 553524,
+      "weight": 1505796,
+      "weak_components": 1,
+      "strong_components": 4,
+      "largest_scc": 6267,
+      "largest_wcc": 6270,
+      "reciprocal_directed_edges": 177416,
+      "quantiles_levels": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        0.95,
+        1
+      ],
+      "edge_weight_quantiles": [
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        12.0,
+        585.0
+      ],
+      "in_degree_quantiles": [
+        2.0,
+        57.0,
+        73.0,
+        87.0,
+        129.0,
+        3214.0
+      ],
+      "out_degree_quantiles": [
+        0.0,
+        68.0,
+        85.0,
+        100.0,
+        127.0,
+        2988.0
+      ],
+      "weighted_in_quantiles": [
+        3.0,
+        129.0,
+        170.0,
+        204.0,
+        265.0,
+        64989.0
+      ],
+      "weighted_out_quantiles": [
+        0.0,
+        125.0,
+        165.5,
+        211.0,
+        347.09999999999854,
+        58081.0
+      ]
+    },
+    "boundary_population_weights": {
+      "KC": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "ALPN": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "ORN": {
+        "incoming": 165976,
+        "outgoing": 3517
+      },
+      "visual": {
+        "incoming": 14862,
+        "outgoing": 4109
+      },
+      "gustatory": {
+        "incoming": 897,
+        "outgoing": 5
+      },
+      "sensory": {
+        "incoming": 188382,
+        "outgoing": 3795
+      },
+      "PAM": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "PPL1": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "APL": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "DPM": {
+        "incoming": 15550,
+        "outgoing": 92290
+      },
+      "MBON": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "DN": {
+        "incoming": 1957,
+        "outgoing": 11012
+      },
+      "octopamine_predicted": {
+        "incoming": 2874,
+        "outgoing": 4490
+      },
+      "sugar": {
+        "incoming": 10,
+        "outgoing": 0
+      },
+      "water": {
+        "incoming": 92,
+        "outgoing": 0
+      },
+      "MN9": {
+        "incoming": 0,
+        "outgoing": 0
+      }
+    },
+    "unclassified_boundary_in_weight": 535803,
+    "core_input_retention": 0.6647560067914953
+  },
+  "C2_d1": {
+    "nodes": 20856,
+    "edges": 1642530,
+    "internal_weight": 6040763,
+    "boundary_in_weight": 6513431,
+    "boundary_out_weight": 5357993,
+    "incoming_weight_retention": 0.4811748966122397,
+    "outgoing_weight_retention": 0.5299493207855314,
+    "removed_edge_rows": 13044648,
+    "node_retention": 0.16370486656200942,
+    "edge_retention": 0.11183428157539863,
+    "dataset_version": 630,
+    "threshold_used_for_selection": 5,
+    "physiological_edges": "all original internal signed rows; no threshold filtering",
+    "ids_sha256": "38e0e64fb16a3482b25c38c8e096f538ca3c2c6c0dfe9758e0c562391fd2802d",
+    "neurons_sha256": "d92c12e4eaaacb5772039059d55ae05229c4c5bc3a4e1e3ef53be255d57c15f8",
+    "connections_sha256": "5fd84cfc52924140c1abacc56d4272620e884cc591dc19128fe816ab12e5c9e7",
+    "selection_criteria": "C1 plus one-hop upstream neighbors; annotated ORN, visual projection, gustatory and official sugar/water inputs",
+    "populations": {
+      "KC": {
+        "retained": 5177,
+        "omitted": 0
+      },
+      "ALPN": {
+        "retained": 685,
+        "omitted": 0
+      },
+      "ORN": {
+        "retained": 2274,
+        "omitted": 0
+      },
+      "visual": {
+        "retained": 7851,
+        "omitted": 0
+      },
+      "gustatory": {
+        "retained": 335,
+        "omitted": 0
+      },
+      "sensory": {
+        "retained": 2713,
+        "omitted": 6432
+      },
+      "PAM": {
+        "retained": 293,
+        "omitted": 0
+      },
+      "PPL1": {
+        "retained": 16,
+        "omitted": 0
+      },
+      "APL": {
+        "retained": 2,
+        "omitted": 0
+      },
+      "DPM": {
+        "retained": 2,
+        "omitted": 0
+      },
+      "MBON": {
+        "retained": 97,
+        "omitted": 0
+      },
+      "DN": {
+        "retained": 35,
+        "omitted": 1264
+      },
+      "octopamine_predicted": {
+        "retained": 23,
+        "omitted": 111
+      },
+      "sugar": {
+        "retained": 21,
+        "omitted": 0
+      },
+      "water": {
+        "retained": 18,
+        "omitted": 0
+      },
+      "MN9": {
+        "retained": 0,
+        "omitted": 2
+      }
+    },
+    "graph": {
+      "nodes": 20856,
+      "edges": 1642530,
+      "weight": 6040763,
+      "weak_components": 2,
+      "strong_components": 20,
+      "largest_scc": 20833,
+      "largest_wcc": 20853,
+      "reciprocal_directed_edges": 535426,
+      "quantiles_levels": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        0.95,
+        1
+      ],
+      "edge_weight_quantiles": [
+        1.0,
+        1.0,
+        1.0,
+        3.0,
+        14.0,
+        1276.0
+      ],
+      "in_degree_quantiles": [
+        0.0,
+        30.0,
+        58.0,
+        87.0,
+        205.0,
+        3488.0
+      ],
+      "out_degree_quantiles": [
+        0.0,
+        37.0,
+        62.0,
+        93.0,
+        177.0,
+        3082.0
+      ],
+      "weighted_in_quantiles": [
+        0.0,
+        57.0,
+        136.0,
+        221.0,
+        948.25,
+        68055.0
+      ],
+      "weighted_out_quantiles": [
+        0.0,
+        83.0,
+        150.0,
+        241.0,
+        892.5,
+        59953.0
+      ]
+    },
+    "boundary_population_weights": {
+      "KC": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "ALPN": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "ORN": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "visual": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "gustatory": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "sensory": {
+        "incoming": 16146,
+        "outgoing": 3786
+      },
+      "PAM": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "PPL1": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "APL": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "DPM": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "MBON": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "DN": {
+        "incoming": 41039,
+        "outgoing": 310232
+      },
+      "octopamine_predicted": {
+        "incoming": 10434,
+        "outgoing": 12220
+      },
+      "sugar": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "water": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "MN9": {
+        "incoming": 4,
+        "outgoing": 18
+      }
+    },
+    "unclassified_boundary_in_weight": 6446587,
+    "core_input_retention": 0.9871070190262522
+  },
+  "C2_d2": {
+    "nodes": 44417,
+    "edges": 5634805,
+    "internal_weight": 22637290,
+    "boundary_in_weight": 6987844,
+    "boundary_out_weight": 5457915,
+    "incoming_weight_retention": 0.7641244761964621,
+    "outgoing_weight_retention": 0.8057349999759745,
+    "removed_edge_rows": 9052373,
+    "node_retention": 0.3486420722135008,
+    "edge_retention": 0.3836547088896179,
+    "dataset_version": 630,
+    "threshold_used_for_selection": 5,
+    "physiological_edges": "all original internal signed rows; no threshold filtering",
+    "ids_sha256": "1b1241aeb211ef3ceb5b473753ec7873be3455a239a13e0300ffaf23058087ca",
+    "neurons_sha256": "6ecb1022f736bebfa85eda81dc88ffad89ea221e248481fd8eac4f89fce5aaba",
+    "connections_sha256": "949e7e95a9bed0a715fb17f8351a6b363c880324073b56196122fab8f69865ad",
+    "selection_criteria": "C1 plus two-hop upstream neighbors; same sensory populations",
+    "populations": {
+      "KC": {
+        "retained": 5177,
+        "omitted": 0
+      },
+      "ALPN": {
+        "retained": 685,
+        "omitted": 0
+      },
+      "ORN": {
+        "retained": 2274,
+        "omitted": 0
+      },
+      "visual": {
+        "retained": 7851,
+        "omitted": 0
+      },
+      "gustatory": {
+        "retained": 335,
+        "omitted": 0
+      },
+      "sensory": {
+        "retained": 2989,
+        "omitted": 6156
+      },
+      "PAM": {
+        "retained": 293,
+        "omitted": 0
+      },
+      "PPL1": {
+        "retained": 16,
+        "omitted": 0
+      },
+      "APL": {
+        "retained": 2,
+        "omitted": 0
+      },
+      "DPM": {
+        "retained": 2,
+        "omitted": 0
+      },
+      "MBON": {
+        "retained": 97,
+        "omitted": 0
+      },
+      "DN": {
+        "retained": 451,
+        "omitted": 848
+      },
+      "octopamine_predicted": {
+        "retained": 47,
+        "omitted": 87
+      },
+      "sugar": {
+        "retained": 21,
+        "omitted": 0
+      },
+      "water": {
+        "retained": 18,
+        "omitted": 0
+      },
+      "MN9": {
+        "retained": 0,
+        "omitted": 2
+      }
+    },
+    "graph": {
+      "nodes": 44417,
+      "edges": 5634805,
+      "weight": 22637290,
+      "weak_components": 1,
+      "strong_components": 34,
+      "largest_scc": 44383,
+      "largest_wcc": 44417,
+      "reciprocal_directed_edges": 1466486,
+      "quantiles_levels": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        0.95,
+        1
+      ],
+      "edge_weight_quantiles": [
+        1.0,
+        1.0,
+        1.0,
+        3.0,
+        15.0,
+        2358.0
+      ],
+      "in_degree_quantiles": [
+        0.0,
+        49.0,
+        86.0,
+        149.0,
+        373.0,
+        3634.0
+      ],
+      "out_degree_quantiles": [
+        0.0,
+        63.0,
+        94.0,
+        144.0,
+        328.0,
+        3908.0
+      ],
+      "weighted_in_quantiles": [
+        0.0,
+        113.0,
+        218.0,
+        482.0,
+        1906.199999999997,
+        68141.0
+      ],
+      "weighted_out_quantiles": [
+        0.0,
+        161.0,
+        263.0,
+        497.0,
+        1726.0,
+        59991.0
+      ]
+    },
+    "boundary_population_weights": {
+      "KC": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "ALPN": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "ORN": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "visual": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "gustatory": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "sensory": {
+        "incoming": 149231,
+        "outgoing": 47209
+      },
+      "PAM": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "PPL1": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "APL": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "DPM": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "MBON": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "DN": {
+        "incoming": 90590,
+        "outgoing": 650191
+      },
+      "octopamine_predicted": {
+        "incoming": 6138,
+        "outgoing": 15378
+      },
+      "sugar": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "water": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "MN9": {
+        "incoming": 74,
+        "outgoing": 5047
+      }
+    },
+    "unclassified_boundary_in_weight": 6742555,
+    "core_input_retention": 0.9990420212733082
+  },
+  "C3": {
+    "nodes": 36912,
+    "edges": 4878032,
+    "internal_weight": 20196214,
+    "boundary_in_weight": 7402627,
+    "boundary_out_weight": 5044855,
+    "incoming_weight_retention": 0.7317776134149981,
+    "outgoing_weight_retention": 0.8001330688490254,
+    "removed_edge_rows": 9809146,
+    "node_retention": 0.28973312401883833,
+    "edge_retention": 0.3321286090493354,
+    "dataset_version": 630,
+    "threshold_used_for_selection": 5,
+    "physiological_edges": "all original internal signed rows; no threshold filtering",
+    "ids_sha256": "fb02e62886b25ddff5f51f77f42791c1fca222fdb971923a94e31f22a23ceb10",
+    "neurons_sha256": "388779944a36e44db20e110544573fc0a711d0dad2501212bd958cec55bf2b0e",
+    "connections_sha256": "46f4cf7be43416d4df92724de02f88af14cb82621700217dbb17988f2fb75fff",
+    "selection_criteria": "C2_d1 plus cells on return paths within two outgoing and two incoming hops of C1; named DPM",
+    "populations": {
+      "KC": {
+        "retained": 5177,
+        "omitted": 0
+      },
+      "ALPN": {
+        "retained": 685,
+        "omitted": 0
+      },
+      "ORN": {
+        "retained": 2274,
+        "omitted": 0
+      },
+      "visual": {
+        "retained": 7851,
+        "omitted": 0
+      },
+      "gustatory": {
+        "retained": 335,
+        "omitted": 0
+      },
+      "sensory": {
+        "retained": 2817,
+        "omitted": 6328
+      },
+      "PAM": {
+        "retained": 293,
+        "omitted": 0
+      },
+      "PPL1": {
+        "retained": 16,
+        "omitted": 0
+      },
+      "APL": {
+        "retained": 2,
+        "omitted": 0
+      },
+      "DPM": {
+        "retained": 2,
+        "omitted": 0
+      },
+      "MBON": {
+        "retained": 97,
+        "omitted": 0
+      },
+      "DN": {
+        "retained": 430,
+        "omitted": 869
+      },
+      "octopamine_predicted": {
+        "retained": 40,
+        "omitted": 94
+      },
+      "sugar": {
+        "retained": 21,
+        "omitted": 0
+      },
+      "water": {
+        "retained": 18,
+        "omitted": 0
+      },
+      "MN9": {
+        "retained": 0,
+        "omitted": 2
+      }
+    },
+    "graph": {
+      "nodes": 36912,
+      "edges": 4878032,
+      "weight": 20196214,
+      "weak_components": 1,
+      "strong_components": 11,
+      "largest_scc": 36902,
+      "largest_wcc": 36912,
+      "reciprocal_directed_edges": 1303094,
+      "quantiles_levels": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        0.95,
+        1
+      ],
+      "edge_weight_quantiles": [
+        1.0,
+        1.0,
+        1.0,
+        3.0,
+        15.0,
+        2358.0
+      ],
+      "in_degree_quantiles": [
+        1.0,
+        55.0,
+        90.0,
+        156.0,
+        379.0,
+        3627.0
+      ],
+      "out_degree_quantiles": [
+        0.0,
+        67.0,
+        98.0,
+        150.0,
+        341.0,
+        3119.0
+      ],
+      "weighted_in_quantiles": [
+        1.0,
+        133.0,
+        233.0,
+        527.0,
+        2005.0,
+        68140.0
+      ],
+      "weighted_out_quantiles": [
+        0.0,
+        171.0,
+        278.0,
+        538.0,
+        1850.0,
+        59990.0
+      ]
+    },
+    "boundary_population_weights": {
+      "KC": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "ALPN": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "ORN": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "visual": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "gustatory": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "sensory": {
+        "incoming": 146939,
+        "outgoing": 42306
+      },
+      "PAM": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "PPL1": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "APL": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "DPM": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "MBON": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "DN": {
+        "incoming": 90122,
+        "outgoing": 579631
+      },
+      "octopamine_predicted": {
+        "incoming": 6114,
+        "outgoing": 12741
+      },
+      "sugar": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "water": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "MN9": {
+        "incoming": 67,
+        "outgoing": 4641
+      }
+    },
+    "unclassified_boundary_in_weight": 7160921,
+    "core_input_retention": 0.9986548565989725
+  },
+  "C4": {
+    "nodes": 39588,
+    "edges": 5372508,
+    "internal_weight": 23062995,
+    "boundary_in_weight": 6933536,
+    "boundary_out_weight": 3977968,
+    "incoming_weight_retention": 0.7688554053133677,
+    "outgoing_weight_retention": 0.8528910379412153,
+    "removed_edge_rows": 9314670,
+    "node_retention": 0.3107378335949765,
+    "edge_retention": 0.36579579821256336,
+    "dataset_version": 630,
+    "threshold_used_for_selection": 5,
+    "physiological_edges": "all original internal signed rows; no threshold filtering",
+    "ids_sha256": "c55bb4b94b2962659504fc0708a0bfb7fb9384fbdffdd757c1258264aeeb94d2",
+    "neurons_sha256": "dec65ba48c463962b839b27c8655494b483f79dc0438648fbfcb792f3d2a39dc",
+    "connections_sha256": "25d999ce071a8f6b0c934c30e10cedfa63d8e40ffa5619d36d5e49adf456b251",
+    "selection_criteria": "C3 plus official sugar/water-to-MN9 corridors up to six hops, both MN9 cells, and annotated DNs within two downstream hops of MBONs",
+    "populations": {
+      "KC": {
+        "retained": 5177,
+        "omitted": 0
+      },
+      "ALPN": {
+        "retained": 685,
+        "omitted": 0
+      },
+      "ORN": {
+        "retained": 2274,
+        "omitted": 0
+      },
+      "visual": {
+        "retained": 7851,
+        "omitted": 0
+      },
+      "gustatory": {
+        "retained": 335,
+        "omitted": 0
+      },
+      "sensory": {
+        "retained": 3287,
+        "omitted": 5858
+      },
+      "PAM": {
+        "retained": 293,
+        "omitted": 0
+      },
+      "PPL1": {
+        "retained": 16,
+        "omitted": 0
+      },
+      "APL": {
+        "retained": 2,
+        "omitted": 0
+      },
+      "DPM": {
+        "retained": 2,
+        "omitted": 0
+      },
+      "MBON": {
+        "retained": 97,
+        "omitted": 0
+      },
+      "DN": {
+        "retained": 882,
+        "omitted": 417
+      },
+      "octopamine_predicted": {
+        "retained": 47,
+        "omitted": 87
+      },
+      "sugar": {
+        "retained": 21,
+        "omitted": 0
+      },
+      "water": {
+        "retained": 18,
+        "omitted": 0
+      },
+      "MN9": {
+        "retained": 2,
+        "omitted": 0
+      }
+    },
+    "graph": {
+      "nodes": 39588,
+      "edges": 5372508,
+      "weight": 23062995,
+      "weak_components": 1,
+      "strong_components": 14,
+      "largest_scc": 39575,
+      "largest_wcc": 39588,
+      "reciprocal_directed_edges": 1413150,
+      "quantiles_levels": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        0.95,
+        1
+      ],
+      "edge_weight_quantiles": [
+        1.0,
+        1.0,
+        1.0,
+        3.0,
+        16.0,
+        2358.0
+      ],
+      "in_degree_quantiles": [
+        1.0,
+        55.0,
+        91.0,
+        163.0,
+        391.0,
+        3630.0
+      ],
+      "out_degree_quantiles": [
+        0.0,
+        68.0,
+        100.0,
+        157.0,
+        349.0,
+        3119.0
+      ],
+      "weighted_in_quantiles": [
+        1.0,
+        134.0,
+        241.0,
+        566.0,
+        2161.6500000000015,
+        68140.0
+      ],
+      "weighted_out_quantiles": [
+        0.0,
+        176.0,
+        293.0,
+        585.0,
+        2002.6500000000015,
+        59992.0
+      ]
+    },
+    "boundary_population_weights": {
+      "KC": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "ALPN": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "ORN": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "visual": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "gustatory": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "sensory": {
+        "incoming": 127330,
+        "outgoing": 43534
+      },
+      "PAM": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "PPL1": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "APL": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "DPM": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "MBON": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "DN": {
+        "incoming": 21735,
+        "outgoing": 78739
+      },
+      "octopamine_predicted": {
+        "incoming": 5748,
+        "outgoing": 11646
+      },
+      "sugar": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "water": {
+        "incoming": 0,
+        "outgoing": 0
+      },
+      "MN9": {
+        "incoming": 0,
+        "outgoing": 0
+      }
+    },
+    "unclassified_boundary_in_weight": 6779710,
+    "core_input_retention": 0.9988376230472906
+  }
+}

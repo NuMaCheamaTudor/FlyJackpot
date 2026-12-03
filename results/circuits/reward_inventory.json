@@ -1,0 +1,247 @@
+{
+  "reward_data": {
+    "record_id": 7449214,
+    "url": "https://zenodo.org/records/7449214",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "files": [
+      {
+        "name": "Rajagopalan_2022_publicData.zip",
+        "bytes": 6492509340,
+        "publisher_checksum": "md5:ddf1498ec8250db16d77d02275cc779e"
+      }
+    ],
+    "downloaded_full": false,
+    "inventory_status": "ZIP64-aware central directory inspected",
+    "entries": 6898,
+    "extensions": {
+      "": 206,
+      ".fig": 4211,
+      ".mat": 2100,
+      ".1(215)": 8,
+      ".svg": 200,
+      ".jpg": 38,
+      ".m": 2,
+      ".png": 5,
+      ".5": 2,
+      ".csv": 14,
+      ".txt": 42,
+      ".xml": 28,
+      ".ufmf": 14,
+      ".json": 14,
+      ".xlsx": 14
+    },
+    "range_bytes_transferred": 1480450
+  },
+  "data_figure_groups": {
+    "Fig1_B_C_D_SuppFig1_D": 225,
+    "Fig1_F_G_SuppFig1_G": 519,
+    "SuppFig1_B_E_F": 342,
+    "Fig2_Fig4_SuppFig2_SuppFig3_G_SuppFig7": 1306,
+    "SuppFig1_C": 2620,
+    "Fig5_C_D_E_F_SuppFig8_C_D": 684,
+    "SuppFig9": 196,
+    "Fig5_G_H_J_K": 1005
+  },
+  "reward_code": {
+    "record_id": 7986372,
+    "url": "https://zenodo.org/records/7986372",
+    "license": {
+      "id": "other-open"
+    },
+    "files": [
+      {
+        "name": "Rajagopalan_2023_PNAS_Code.zip",
+        "bytes": 268719257,
+        "publisher_checksum": "md5:59e081224768e408413c36013a9aa9e7"
+      }
+    ],
+    "downloaded_full": false,
+    "inventory_status": "ZIP64-aware central directory inspected",
+    "entries": 3984,
+    "extensions": {
+      "": 1440,
+      ".md": 6,
+      ".DS_Store": 11,
+      ".m": 1797,
+      ".mat": 112,
+      ".json": 6,
+      ".bat": 4,
+      ".swo": 1,
+      ".swp": 1,
+      ".m~": 6,
+      ".xlsx": 2,
+      ".asv": 3,
+      ".txt": 78,
+      ".sample": 11,
+      ".dll": 38,
+      ".exe": 2,
+      ".db": 4,
+      ".png": 10,
+      ".jpg": 2,
+      ".tif": 4,
+      ".fig": 64,
+      ".rst": 2,
+      ".jar": 2,
+      ".sh": 14,
+      ".desktop": 2,
+      ".cfg": 2,
+      ".mime": 2,
+      ".in": 2,
+      ".py": 190,
+      ".entitlements": 4,
+      ".c": 28,
+      ".pyx": 4,
+      ".cpp": 8,
+      ".h": 22,
+      ".template": 2,
+      ".nsh": 2,
+      ".pyd": 8,
+      ".pl": 2,
+      ".bmp": 26,
+      ".xrc": 32,
+      ".ico": 16,
+      ".glade": 2,
+      ".conf": 2,
+      ".icns": 8
+    },
+    "range_bytes_transferred": 765389
+  },
+  "repository": {
+    "commit": "248a226ae1617776534ec3f179c53228b8761d39",
+    "files": 757,
+    "extensions": {
+      "": 5,
+      ".m": 175,
+      ".mat": 21,
+      ".m~": 2,
+      ".fig": 520,
+      ".svg": 20,
+      ".md": 2,
+      ".jpg": 8,
+      ".txt": 1,
+      ".xlsx": 1,
+      ".asv": 1,
+      ".lnk": 1
+    },
+    "license_files": [
+      "Analysis/Ran_Code/license.txt"
+    ]
+  },
+  "inspected_code": [
+    {
+      "path": "Analysis/Rajagopalan2022_main.m",
+      "lines": 1941,
+      "data_access_lines": [
+        "[p_staying_g_Nreward,p_staying_g_reward,p_switching_g_Nreward,p_switching_g_reward] = plotting_PIs_multConts_v3(save_fig,lookback);",
+        "% the instantaneous Choice Ratio and Reward Ratio as a function of trial",
+        "% Additional analysis of calculating time taken per trial calculation uses this",
+        "[p_r_OCT,choice_time_full, choice_time_from_entry, choice_time_full_OCT, choice_time_full_MCH, choice_time_from_entry_OCT, choice_time_from_entry_MCH] = plotting_turns_choiceSpeed_multconts()",
+        "% Logisitc regression analysis to assign weights to past choices and",
+        "% rewards makes use of the following code :",
+        "learning_rule_ID = input('1 - S-E(S); 2 - R-E(R) both odors present at reward; 3 - R-E(R) one odor present at reward; 4 - R*S; 5 - [R-E(R)]*[S-E(S)]; 6 - R*S depression one odor present at reward; 7 - R-E(R)*S depression one odor present at reward : ');",
+        "comp_frac_trials = input('Enter p of trials where both odors are presented to choose b/w : ');",
+        "Tp = input('Enter Total Reward Probability : ');",
+        "reward_smoothing = input('Enter how to calculate E(R) - 1 = flat 10 trial average; 2 - exponential smoothing based on logisitic regression : ');",
+        "[I1(count),I2(count),C1(count),C2(count)] = Loewenstein_Seung_preprint_v1(p1,p2,noisy_inputs,learning_rule_ID,comp_frac_trials,noisy_behavior,reward_smoothing);",
+        "% experience one odor at a time and the behavioral choice in that case will",
+        "tottrial = input('input the number of trials per expt - 2000 has previously been used : ');",
+        "In1 = nan(n_expts,1); % variable of size k,1 containing the number of times option 1 was rewarded to calculate IR",
+        "In2 = nan(n_expts,1); % variable of size k,1 containing the number of times option 2 was rewarded to calculate RR",
+        "p2 = 1*rand(3,1); % Probability of reward for odor 1",
+        "p1 = 1-p2; % Probability of reward for odor 2",
+        "[In1(k),In2(k),C1_1000(k),C2_1000(k),y_vec{k},R_vec{k},W_vec{k},S_vec{k},S_vec_noiseless{k},y_cont{k},R_chosen_vec{k},S_chosen_vec{k},S_chosen_vec_noiseless{k},block_switch_ID(k,:)] = Loewenstein_Seung_FlyVersion(p1,p2,noisy_inputs,alpha,c,sigma2,learning_rule_ID,tottrial); % simulate the behavior",
+        "%             yhat = glmval(B.Coefficients.Estimate,I,'logit'); % predicted choices",
+        "Pc(i)=(prob_i); % This can be interpreted as the probability of the choice made.",
+        "LossLOU(k)=mean(Pc(1:end)); % calculating average probability of choice made",
+        "filename = sprintf('fit_timecourse_data_%dtrials_reg_ER%d*ES%d_V2_noise_%d_beta%d_nullModel.fig',length(R),ER,ES,noisy_stimuli,beta);",
+        "y = transpose(y_vec{k}); % tranposing choice history",
+        "X = S_vec{k}(2:end,:); % stimulus history on all trials including turn away trials",
+        "X = S_vec_noiseless{k}(2:end,:); % stimulus history on all trials including turn away trials",
+        "R_chosen = R_chosen_vec{k}(2:end);% reward history",
+        "Y = y; % copying choice history",
+        "Y_cont = transpose(y_cont{k}); % transposing choice variable prior to non-linearity",
+        "% VERSION 1 : Compute the average reward in an odor independent manner",
+        "% Here the average reward is calculated as global signal common for",
+        "%     yhat = glmval(B.Coefficients.Estimate,I,'logit'); % predicted choices",
+        "Pc(i)=(prob_i); % This can be interpreted as the probability of the choice made.",
+        "LossLOU(k)=mean(Pc(1:end)); % calculating average probability of choice made",
+        "filename = sprintf('fit_timecourse_sim_R_V2_noisy_tau_3_5_%dtrials_reg_ER%d*ES%d_V2_noise_%d_beta02_%d_tau_%d.fig',length(R),ER,ES,noisy_stimuli,k,tau);",
+        "%             yhat = glmval(B.Coefficients.Estimate,I,'logit'); % predicted choices"
+      ]
+    },
+    {
+      "path": "BaitedReward_operantMatching.m",
+      "lines": 324,
+      "data_access_lines": [
+        "load('C:\\Users\\rajagopalana\\Documents\\MATLAB\\Y-Arena_Code\\binary_masks.mat')",
+        "% trialMovieName = [handles.expDataSubdir{i}, '\\movie_', '.', handles.movieFormat];",
+        "% flyBowl_camera_control(handles.hComm.flea3(1),'start', trialMovieName);",
+        "% od_state = 0;        % defines odorized state; 0 - first trial or just after feeding has taken place actual odorized state could be 1, 2 or 3",
+        "% reward = [];",
+        "n_trials = 1",
+        "x = input('Enter intial reward probability for OCT - Range 0 to 1')",
+        "while n_trials < 361 && time<21600",
+        "n_trials = 400;",
+        "if n_trials == 41",
+        "[n_trials,time_n,vidobj2] = run_section_expt(n_trials,dataPath,x,ave_background,binarymask1,binarymask2,binarymask3,binarymask4,binarymask5,binarymask6,binarymask7,binarymask8,binarymask9,valvedio1,valvedio2,valvedio3,hComm,vidobj2)",
+        "elseif n_trials == 121",
+        "[n_trials,time_n,vidobj2] = run_section_expt(n_trials,dataPath,1-x,ave_background,binarymask1,binarymask2,binarymask3,binarymask4,binarymask5,binarymask6,binarymask7,binarymask8,binarymask9,valvedio1,valvedio2,valvedio3,hComm,vidobj2)",
+        "elseif n_trials == 201",
+        "[n_trials,time_n,vidobj2] = run_section_expt(n_trials,dataPath,x-0.2,ave_background,binarymask1,binarymask2,binarymask3,binarymask4,binarymask5,binarymask6,binarymask7,binarymask8,binarymask9,valvedio1,valvedio2,valvedio3,hComm,vidobj2)",
+        "elseif n_trials == 281",
+        "[n_trials,time_n,vidobj2] = run_section_expt(n_trials,dataPath,1.2-x,ave_background,binarymask1,binarymask2,binarymask3,binarymask4,binarymask5,binarymask6,binarymask7,binarymask8,binarymask9,valvedio1,valvedio2,valvedio3,hComm,vidobj2)",
+        "elseif n_trials < 41",
+        "[n_trials,time_n,vidobj2] = run_naive_section_expt(n_trials,dataPath,ave_background,binarymask1,binarymask2,binarymask3,binarymask4,binarymask5,binarymask6,binarymask7,binarymask8,binarymask9,valvedio1,valvedio2,valvedio3,hComm,vidobj2)"
+      ]
+    }
+  ],
+  "data_samples": [
+    {
+      "archive_path": "Rajagopalan_2022_publicData/Fig1_B_C_D_SuppFig1_D/20211020T112717_Y-Arena1_Cam0M100O0_fly4_gr64f/odor_crossing_1.750000e+00.mat",
+      "local_path": "data/raw/reward_samples/odor_crossing_1.750000e+00.mat",
+      "bytes": 2504,
+      "sha256": "20317d9cdf4e3164d1e8cd55b24d15839de8fbad20f220f0e36c43a7b508cca0",
+      "zip_crc_verified": true,
+      "variables": [
+        {
+          "name": "odor_crossing",
+          "shape": [
+            1,
+            136
+          ],
+          "type": "struct"
+        }
+      ],
+      "structure_fields": {
+        "odor_crossing": [
+          "time",
+          "type",
+          "time_pt_in_vector"
+        ]
+      }
+    },
+    {
+      "archive_path": "Rajagopalan_2022_publicData/SuppFig9/R58E02/MCH+/20220722T134906_olfactoryArena1_Cam0_1x60sTest1minMCH+_58E02_C18/protocol.csv",
+      "local_path": "data/raw/reward_samples/protocol.csv",
+      "bytes": 726,
+      "sha256": "c0c3152fbdd792fc7b71220ee8196e9dbeb3c727c1eb32db7c043a13714ad55f",
+      "zip_crc_verified": true,
+      "first_lines": [
+        "step, Mode(0==pause), LED 1, LED 2, LED 3, LED 4, CHR_intesity(0-100), pulseWidth(1~30000ms), pulsePeriod(1~30000ms), PulseNum, offTime(0-30000ms),LED_delay(0-120s), iterationNum, Valve 1, Valve 2, Valve 3, Valve 4, valve_delay(Sec), valve_on_time(Sec), duration(Sec), Video, Video Name",
+        "1, 1, 1111, 1111, 1111, 1111, 3, 1000, 1000, 1, 2000, 65, 20, 4, 4, 4, 4, 60, 60, 130, 0, ",
+        "2, 1, 0000, 0000, 0000, 0000, 0, 500, 1000, 1, 1000, 0, 1, 0, 0, 0, 0, 0, 50, 50, 0, "
+      ]
+    }
+  ],
+  "archive_directories_local": [
+    "results/local/circuits/reward_data_archive_inventory.json",
+    "results/local/circuits/reward_code_archive_inventory.json"
+  ],
+  "future_use": {
+    "assessment": "Per-fly session and figure-group files can support future behavioral calibration and validation split by animal/session and reward contingency, after reviewing exclusions and field semantics. MAT/CSV samples are accessible and checked. No neural release-ID mapping or near-miss assay is established.",
+    "fitted_models": false,
+    "archive_integrity": "Publisher MD5 recorded; complete archives not downloaded, whole-file checksums not independently verified."
+  }
+}

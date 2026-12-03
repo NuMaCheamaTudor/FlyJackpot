@@ -1,0 +1,39 @@
+{
+  "calibration": {
+    "C1": {
+      "accuracy_pass": false,
+      "mean_speedup": 2.9254380331732994,
+      "mean_memory_ratio": 0.14408718148492203,
+      "pass": false
+    },
+    "C2_d1": {
+      "accuracy_pass": false,
+      "mean_speedup": 2.2904172660225797,
+      "mean_memory_ratio": 0.21514188966467893,
+      "pass": false
+    },
+    "C2_d2": {
+      "accuracy_pass": false,
+      "mean_speedup": 1.7756622949677514,
+      "mean_memory_ratio": 0.502891732342453,
+      "pass": false
+    },
+    "C3": {
+      "accuracy_pass": false,
+      "mean_speedup": 1.994045800124053,
+      "mean_memory_ratio": 0.44866550797598714,
+      "pass": false
+    },
+    "C4": {
+      "accuracy_pass": false,
+      "mean_speedup": 1.8776487450561357,
+      "mean_memory_ratio": 0.48282690559667574,
+      "pass": false
+    }
+  },
+  "calibration_selected": null,
+  "heldout_challenger": "C4",
+  "rule": "Smallest neuron count then edge count among calibration candidates passing all criteria. Heldout confirms or rejects, never retunes. If none passes, retain C0. Pareto dimensions: accuracy, retained core input weight, total runtime, peak RSS, neurons.",
+  "frozen_before_heldout": true,
+  "final_selected": "C0"
+}

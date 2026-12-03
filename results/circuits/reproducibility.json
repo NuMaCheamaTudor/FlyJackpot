@@ -1,0 +1,32 @@
+{
+  "candidate": "C4",
+  "condition": "sugar100",
+  "seed": 0,
+  "event_hash_equal": true,
+  "input_hash_equal": true,
+  "event_hash": "c2e751625cecb0c996e072e69a90aae703d765543d4ef97be90f957dac9b8ce1",
+  "input_hash": "7c3ee57b25620ea23faf98add7083a74f448575f99c0dec2360ddd858dbf886d",
+  "independent_worker_repeat": true,
+  "supplementary_stimulus_only_probe": {
+    "condition": "water160",
+    "seed": 11,
+    "matched_original_rng_stream": false,
+    "description": "A same-size source-only NeuronGroup without original model construction did not reproduce the original Poisson stream. This rejected probe is not used to drive any comparison. Experimental matching uses measured exogenous voltage increments, never endogenous reference spikes; retained pulse arrays are verified exactly."
+  },
+  "rejected_native_seed_pilot": {
+    "reference_path": "results/local/circuits/pilot_native_C0_sugar100_10",
+    "candidate_path": "results/local/circuits/pilot_native_C2_d1_sugar100_10",
+    "equal_seed": true,
+    "actual_input_hashes_equal": false
+  },
+  "boundary_replay_retained_events_exact": true,
+  "reproduction_source_sha256": {
+    "configs/circuit_protocol.json": "29ee1e7dd7a5ce12ce421ae51be9707a9a4559d69c1e159d5ff6bb6feb74f5c6",
+    "experiments/circuit_prepare.py": "3cb2b6970f70f2be223aca59c7a7bcb5c2ccc0825582adcf6f999ca1079a1ad3",
+    "experiments/circuit_neural.py": "1ab62f3aad3b6cedb64a5e4bd88fe56b4d41644446798b3e848356564aef9edc",
+    "experiments/circuit_validate.py": "60158058166a4267d2c0ba29e459e6be993ec95b7a50355450458d2117947323",
+    "experiments/circuit_sources.py": "557763567b57ab9b896abb518255460577e1ef246c4d28fc30decf56a025cf6b",
+    "src/circuits.py": "69447c284f1290e77b56cce89c6a91b680a863f3a7d52893f89dce41787258ab",
+    "src/circuit_metrics.py": "09474ba6adce564a69bc243a51de88e35429441bbd64ab75f0e7e516433803d6"
+  }
+}

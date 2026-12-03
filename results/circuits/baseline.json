@@ -1,0 +1,124 @@
+{
+  "git_head": "2f97718296abe85a8c97e512c5e15ce2cd64c4f2",
+  "original_files": {
+    ".external/shiu/LICENSE": "3621f6d6476189190e2960fa43f11b275ba4eca848fdac50a1ba2925de6223e8",
+    ".external/shiu/environment_full.yml": "402fcef4968c99397b0e908b3323ab9e6ef86af5583e46e6427f96f3d1091adf",
+    ".external/shiu/example.ipynb": "1737c3043af700504c4791c4bfc02d1856bbeb0d36c469832e4b9399dfddda3a",
+    ".external/shiu/figures.ipynb": "33cd73c0b4b4a291c51b7bab639c4fa28978e49e111ff0d6adbca5687addb84c",
+    ".external/shiu/model.py": "fc45837d7122c6ce2a7f3f2f23c515992e4b232aadb919efabb72337fac88e4e",
+    ".external/shiu/utils.py": "f378cf0b464f2ac5e1daf3609ba25fd51c7e34f294846281707ffe006c3e9ef1",
+    "configs/neural/pyproject.toml": "b18036779c191d3379cf550c38c1f663348e0eef145ea20663ebf0c9c64d8bcd",
+    "configs/neural/uv.lock": "b5c1bf80c77a0ef32e9983ae2895a9a0642527d20ebb5ce2812dd6b06f5f0f8f",
+    "experiments/flygym_live.py": "717cecf227d5f7e0cb543753a27a3a2416b7d7d8a81eacae07185f5184fb3d6a",
+    "experiments/flygym_smoke.py": "c46a045919c32e0a8adadf5b818ba87eed15384c7585ac5c9934c5b5df2001b7",
+    "pyproject.toml": "fd22cbc3840870e5c5f43bb897ce88a750c6a0e068a5f935955f4d538e5cefaf",
+    "results/eda.json": "c24aa63706d0c500eaf1c8a63aa34db58d1c12918681f54d5ebd468f6e13373a",
+    "results/environment.json": "b5cac402c74045c1e0c0e8fc0ac6a29f3511166e543f260ee5f223f80198adf3",
+    "results/flygym/locomotion.png": "99953661cef968ba345bdd518c0dcf57e06aa34da36e7067005f0f11f18436b7",
+    "results/flygym/metadata.json": "2151ec4352d7768b374dc90e308ff05f26baf1aacd0f133cc4c724f3bd7555fb",
+    "results/sensory/metadata.json": "873684ee1e3bf35efb79eb24ffa7c24af05d487bf84394b83e88b43300d5db06",
+    "results/shiu100/comparison.json": "4fe425ffb4193fab7348c0f48dba6cdb95532d20963165b21663273466e64e73",
+    "results/shiu100/metadata.json": "9aa52c0a8eb6985e8209f18268a1b3c4fa518d62c15b19e9dee44b7bc83c1927",
+    "results/shiu100/rates.csv": "b1f5ca0de9831815d3e236dd5e523c703d8556c58a62afc01b2c01137e9f8bd3",
+    "results/shiu150/metadata.json": "52473218610680ee3f0d25d43140db6ace1182280e307b8728b71dece2e9ccfb",
+    "results/shiu150/rates.csv": "7321d83fa200b2734f6403fec63ccbf8f232f5cec1d0ea2a4949ad34e6dc3dff",
+    "src/connectome.py": "0965338c3b676f05a0828c2abc6566c892a38fef249f8d17a0485f2264385913",
+    "uv.lock": "443dac41249e6c9e2d154fecc344be40b7fed7acedca2dbfc85b459a8cd5458a"
+  },
+  "baseline_tests": {
+    "passed": 13,
+    "wall_s": 41.25
+  },
+  "viewer": {
+    "window_running": true,
+    "paused_time": 0.11340000000000222,
+    "pause_holds_time": true,
+    "reset_time": 0.0,
+    "resumed_time": 0.070800000000001,
+    "cleanup_returned": true
+  },
+  "final_tests": {
+    "command": ".venv/bin/mjpython -m pytest -q",
+    "passed": 23,
+    "warnings": 14,
+    "wall_s": 45.43
+  },
+  "original_files_unchanged_after_phase2": true,
+  "verified_acquired_files": [
+    {
+      "id": "proofread_root_ids_783",
+      "bytes": 1114168,
+      "sha256": "7c7b7e818e9232e5ab64793d52ba20574dbe9da3a6509fbc74193b0f259a01be"
+    },
+    {
+      "id": "proofread_connections_783",
+      "bytes": 852022274,
+      "sha256": "24f960ae3e7d4f8cd30db3b62e99fb5179cc3d1e76d8c155bfb441e9737d3faf"
+    },
+    {
+      "id": "per_neuron_neuropil_count_pre_783",
+      "bytes": 16853770,
+      "sha256": "35442a46f076892dff91bd6e55fa1489b3acc64fda1d35cee7dbbbbc509a3dff"
+    },
+    {
+      "id": "annotations783",
+      "bytes": 27015208,
+      "sha256": "30be6c73975a70c56d930e27911f36455d3886e15abf383b78edd2a5d679e0b6"
+    },
+    {
+      "id": "shiu_model_py",
+      "bytes": 11900,
+      "sha256": "fc45837d7122c6ce2a7f3f2f23c515992e4b232aadb919efabb72337fac88e4e"
+    },
+    {
+      "id": "shiu_utils_py",
+      "bytes": 2176,
+      "sha256": "f378cf0b464f2ac5e1daf3609ba25fd51c7e34f294846281707ffe006c3e9ef1"
+    },
+    {
+      "id": "shiu_LICENSE",
+      "bytes": 1085,
+      "sha256": "3621f6d6476189190e2960fa43f11b275ba4eca848fdac50a1ba2925de6223e8"
+    },
+    {
+      "id": "shiu_environment_full_yml",
+      "bytes": 3445,
+      "sha256": "402fcef4968c99397b0e908b3323ab9e6ef86af5583e46e6427f96f3d1091adf"
+    },
+    {
+      "id": "shiu_example_ipynb",
+      "bytes": 10282,
+      "sha256": "1737c3043af700504c4791c4bfc02d1856bbeb0d36c469832e4b9399dfddda3a"
+    },
+    {
+      "id": "shiu_figures_ipynb",
+      "bytes": 33229,
+      "sha256": "33cd73c0b4b4a291c51b7bab639c4fa28978e49e111ff0d6adbca5687addb84c"
+    },
+    {
+      "id": "shiu_2023_03_23_completeness_630_final_csv",
+      "bytes": 3057611,
+      "sha256": "e6b71e17671a9bdb05f55e4bc6774640a1418cb7a05125e0fc994ad40f9bfdfb"
+    },
+    {
+      "id": "shiu_2023_03_23_connectivity_630_final_parquet",
+      "bytes": 86630944,
+      "sha256": "94db8c650533bc36ffa3223f2e62325d5648b8d6bd31c3a4e1c804628c7557b3"
+    },
+    {
+      "id": "reference_sugarR_parquet",
+      "bytes": 948526,
+      "sha256": "83921d50089d966785e402d6c0e3be5ab3eba5beb680410a09c557b0f22dcc28"
+    },
+    {
+      "id": "reference_sugarR_100Hz_parquet",
+      "bytes": 557849,
+      "sha256": "93722ec03c3faa5a85790d77ed16bdd7f1e38a7c847ed0bc3af3dc2e4d0c3d34"
+    },
+    {
+      "id": "annotations630",
+      "bytes": 21714061,
+      "sha256": "55c99c61eecf8db6cc36f1a684b35e4c4208afbab02197d753ccc8dc2a6e2e76"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "nodes": 127400,
+  "edges": 14687178,
+  "weight": 52793639,
+  "weak_components": 56,
+  "strong_components": 1047,
+  "largest_scc": 126326,
+  "largest_wcc": 127247,
+  "reciprocal_directed_edges": 3899348,
+  "quantiles_levels": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    0.95,
+    1
+  ],
+  "edge_weight_quantiles": [
+    1.0,
+    1.0,
+    2.0,
+    3.0,
+    12.0,
+    2358.0
+  ],
+  "in_degree_quantiles": [
+    0.0,
+    42.0,
+    73.0,
+    136.0,
+    343.0,
+    10196.0
+  ],
+  "out_degree_quantiles": [
+    0.0,
+    50.0,
+    85.0,
+    134.0,
+    297.0,
+    9615.0
+  ],
+  "weighted_in_quantiles": [
+    0.0,
+    116.0,
+    206.0,
+    375.0,
+    1444.0499999999884,
+    68434.0
+  ],
+  "weighted_out_quantiles": [
+    0.0,
+    135.0,
+    239.0,
+    431.0,
+    1250.0,
+    98616.0
+  ]
+}

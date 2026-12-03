@@ -49,7 +49,7 @@ def download(item):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("group", choices=["flywire", "shiu", "all"])
+    parser.add_argument("group", choices=["flywire", "shiu", "phase2", "all"])
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text())
     records = []

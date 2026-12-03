@@ -311,6 +311,51 @@
         "exp_name": "experiment name"
       },
       "sha256": "93722ec03c3faa5a85790d77ed16bdd7f1e38a7c847ed0bc3af3dc2e4d0c3d34"
+    },
+    {
+      "id": "annotations630",
+      "group": "phase2",
+      "url": "https://raw.githubusercontent.com/flyconnectome/flywire_annotations/df6bb136f5b3d91c3992df4e8de2642329e2a384/supplemental_files/Supplemental_file1_annotations.tsv",
+      "local_path": "data/raw/shiu630/annotations_v1.1.tsv",
+      "dataset_version": "FAFB 630; annotation release v1.1.0",
+      "upstream_commit": "df6bb136f5b3d91c3992df4e8de2642329e2a384",
+      "bytes": 21714061,
+      "sha256": "55c99c61eecf8db6cc36f1a684b35e4c4208afbab02197d753ccc8dc2a6e2e76",
+      "license": "No standalone license in pinned annotation tree; local analysis only pending supplemental-data license clarification",
+      "authentication": "none",
+      "provenance": "Official flywire_annotations v1.1.0; column documentation explicitly materialization630; duplicate anchors consolidated by consensus, not arbitrary first row",
+      "format": "TSV",
+      "download": true
+    },
+    {
+      "id": "reward_data",
+      "group": "phase2",
+      "url": "https://zenodo.org/api/records/7449214/files/Rajagopalan_2022_publicData.zip/content",
+      "local_path": "data/raw/reward/Rajagopalan_2022_publicData.zip",
+      "bytes": 6492509340,
+      "md5": "ddf1498ec8250db16d77d02275cc779e",
+      "dataset_version": "Rajagopalan Zenodo record 7449214",
+      "license": "cc-by-4.0",
+      "license_url": "https://zenodo.org/records/7449214",
+      "download": false,
+      "format": "ZIP",
+      "provenance": "Archive directory remotely inspected; full checksum is publisher metadata and not independently verified; bounded empirical samples checked separately",
+      "exclusion_reason": "Full archive unnecessary for this phase; no reward-model fitting"
+    },
+    {
+      "id": "reward_code",
+      "group": "phase2",
+      "url": "https://zenodo.org/api/records/7986372/files/Rajagopalan_2023_PNAS_Code.zip/content",
+      "local_path": "data/raw/reward/Rajagopalan_2023_PNAS_Code.zip",
+      "bytes": 268719257,
+      "md5": "59e081224768e408413c36013a9aa9e7",
+      "dataset_version": "Rajagopalan Zenodo record 7986372",
+      "license": "other-open",
+      "license_url": "https://zenodo.org/records/7986372",
+      "download": false,
+      "format": "ZIP",
+      "provenance": "Archive directory remotely inspected; full checksum is publisher metadata and not independently verified; bounded empirical samples checked separately",
+      "exclusion_reason": "Full archive unnecessary for this phase; no reward-model fitting"
     }
   ]
 }

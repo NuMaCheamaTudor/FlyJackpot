@@ -2,7 +2,7 @@
 
 ## Objective and current scope
 
-University computational neuroscience research on food-reward learning in an embodied adult *Drosophila melanogaster* model. Phase 1 verifies scientific sources, biomechanics, connectome inputs and one published neural experiment. It does not implement a reward device, gambling mechanics, new learning agents or transmitter/metabolic dynamics.
+University computational neuroscience research on food-reward learning in an embodied adult *Drosophila melanogaster* model. Phase 1 verifies scientific sources, biomechanics, connectome inputs and one published neural experiment. Phase 2 tests version-consistent anatomical circuit reductions against the unchanged full-brain reference. It does not implement a reward device, gambling mechanics, new learning agents or transmitter/metabolic dynamics.
 
 Verified bibliographic records and evidence limitations are in [the literature matrix](research/literature_matrix.csv) and [BibTeX bibliography](research/references.bib). These are research notes for independent review, not a final academic report. Four published computational approaches are identified (Shiu, Bennett, Springer, Jiang); only the original Shiu implementation is exercised here.
 
@@ -76,12 +76,38 @@ The neural command runs 30 one-second trials of the original 100 Hz sugar-sensin
 
 Experiment JSON metadata, compact rate tables and the rendering screenshot are in `results/flygym`, `results/sensory`, `results/shiu100` and `results/shiu150`; the environment audit and connectome metrics are in `results`. Videos and spike-event Parquet files stay local and ignored by Git. The executed notebook contains actual tables and plots. The full brain has 127,400 neurons and 14,687,178 model connections; run one neural process at a time on memory-constrained machines. Measured resource use is recorded per experiment rather than promised for other hardware.
 
+## Circuit extraction and validation (Phase 2)
+
+```sh
+.venv/bin/python experiments/acquire.py phase2
+.venv/bin/python experiments/circuit_sources.py
+.venv/bin/python experiments/circuit_prepare.py
+.venv/bin/python experiments/circuit_validate.py --stage pilot
+.venv/bin/python experiments/circuit_validate.py --stage all
+JUPYTER_RUNTIME_DIR="$PWD/.cache/jupyter" IPYTHONDIR="$PWD/.cache/ipython" \
+  .venv/bin/jupyter nbconvert --to notebook --execute notebooks/02_circuit_reduction.ipynb \
+  --inplace --ExecutePreprocessor.timeout=300
+.venv/bin/mjpython -m pytest -q
+```
+
+[The saved protocol](configs/circuit_protocol.json) defines candidates, seeds, conditions, engineering tolerances and resource limits. Extraction uses official v630 annotation release v1.1.0; v783 anatomy remains separate. Thresholds 5/10/20/50 affect anatomical node selection only. Functional candidates preserve original node order, IDs, internal edges and signed weights. C1 is the annotated core; C2 adds one or two upstream hops and sensory populations; C3 adds return-path intermediates; C4 adds input-to-MN9 corridors and anatomically downstream descending candidates. These graph criteria do not establish walking control.
+
+Six 0.1-second pilots, eighteen 1-second calibration trials, twelve 1-second held-out trials and one calibration-only boundary replay were completed serially, plus an independent exact candidate repeat. Calibration uses sugar100 seeds 0/1/2; held-out conditions are sugar200 and water160 seeds 11/12/13. These are selected official stimulus conditions with fewer trials, not complete paper reproductions. Phase 1's verified 30-trial results remain unchanged.
+
+The first same-seed pilot failed actual input equality. Amendment A1 was recorded before calibration: C0 still uses original PoissonInput, while candidates receive its measured exogenous stimulus pulses by original ID/time through zero-delay voltage increments. These pulses are external experimental stimulation, not brain spikes or states. All retained stimulus pulses are verified from before/after voltage measurements. The monitored C0 seed-0 trial exactly matches saved Phase 1 events. Recorded endogenous boundary activity is supplied only in the explicitly labeled calibration replay, never to autonomous held-out candidates.
+
+No candidate passed all predeclared criteria; C0 remains selected. C4 contains 39,588 neurons and 5,372,508 internal connections, retains 99.884% of incoming core synaptic weight, and achieves calibration evaluation-rate RMSE 0.151 Hz (trial SD 0.021; 95% t interval 0.099–0.202). It fails one MN9 rate tolerance and the 2× total-runtime target (observed 1.878×, approximately 52% lower peak RSS). Held-out sugar200 passes the accuracy criteria, but all water160 trials fail MN9 onset criteria. Calibration-only recorded boundary replay gives zero error on the predefined evaluation set; this full-brain-dependent diagnostic is ineligible for selection. Three computational trials give limited uncertainty estimates, not biological replication. All 6,270 core neurons are silent in the sugar calibration reference; zero core error and undefined correlations do not validate active Mushroom Body processing. The informative responses in these assays are sensory, descending and MN9 activity.
+
+[The executed notebook](notebooks/02_circuit_reduction.ipynb) contains actual population, boundary, threshold, connectivity, anatomical-anchor, activity, performance and Pareto figures. Compact outputs are in `results/circuits`; per-neuron inventories, sparse matrices and exact candidate inputs remain ignored under `data/processed/circuits`, with spike events and logs in `results/local/circuits`. Validation resumes completed cases only after checking protocol and data/output checksums. Workers are serial, limited to 6 GiB RSS and 180 seconds each; preparation peaked near 3.9 GiB. Initialization, compilation and simulation times are separate; first-frequency compilation must not be interpreted as steady-state speedup.
+
+Official shared annotation anchors cover 99.858% of original v630 model IDs, but anchor correspondence does not validate whole-neuron identity after splits/merges. No complete validated v630↔v783 mapping was acquired; none is applied to functional experiments. Missing annotation fields remain unresolved. The reward-data inventory checks public ZIP64 directories and two small empirical MAT/CSV samples (CRC/SHA256); it avoids the 6.49 GB full archive. Those data may support future behavior-only calibration with held-out animals and contingencies after schema/exclusion review. No reward-learning model was fitted.
+
 ## Essential scientific limitations
 
 FAFB is one 7-day-old female specimen. Segmentation v783 and annotation release v2.1.0 match by exact root-ID sets; v630 reproduction inputs remain separate. Counts reconstructed from EM are anatomical evidence; transmitter classifications are predictions. Neither establishes receptor dynamics, release concentrations or functional synaptic conductance. Simulation seeds are computational repeats, not biological replicates.
 
-The extracted labelled MB core is an anatomical candidate set, not a validated functional reduction. Its excluded boundary connections are quantified. ALPNs do not exhaust MB sensory inputs; feedback, descending pathways and internal-state circuitry require review before dynamical reduction.
+The anatomical MB cores and expanded candidates are not biologically validated reductions. Phase 2 quantifies their boundaries and computational response errors; no reduced candidate meets all engineering acceptance criteria. ALPNs do not exhaust MB sensory inputs, and a high retained synaptic-weight fraction does not guarantee response preservation.
 
 Shiu's fixed-weight model has no learning, neuromodulation or metabolism. FlyGym odor intensity is not gustatory spiking, and feeding motor-neuron output is not a walking command. The brain connectome lacks a complete VNC-to-muscle mapping. Although the selected physics and neural timesteps both equal 0.1 ms, stateful synchronization, calibrated sensory encoders and motor decoding remain unimplemented and unvalidated. Real-time execution is not established.
 
-Reward-prediction errors are model quantities, not direct dopamine measurements. Hunger/satiety require independent biological justification. Rat/human near-miss findings do not establish near-miss responses or addiction in flies. Phase 1 ends here; advancing requires explicit approval.
+Reward-prediction errors are model quantities, not direct dopamine measurements. Hunger/satiety require independent biological justification. Rat/human near-miss findings do not establish near-miss responses or addiction in flies. Phase 2 ends here; advancing to plasticity, brain–body integration or a reward environment requires explicit approval.

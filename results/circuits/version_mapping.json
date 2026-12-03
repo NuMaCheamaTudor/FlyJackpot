@@ -1,0 +1,13 @@
+{
+  "status": "No validated complete release mapping acquired; functional versions remain isolated",
+  "official_mechanism": "CAVE chunkedgraph get_roots(timestamp) and lineage_graph; authentication and release timestamp validation required",
+  "documentation": "https://www.caveconnecto.me/CAVEclient/api/chunkedgraph/",
+  "shared_anchor_pairs": 127860,
+  "source_ids_with_shared_anchor": 127860,
+  "model_630_coverage": 0.9985792778649921,
+  "model_630_missing_anchors": 181,
+  "validated_full_neuron_pairs_for_functional_use": 0,
+  "anchor_one_to_many_sources": 0,
+  "anchor_many_to_one_targets": 0,
+  "warning": "Partial anchor correspondence is not a validated full-neuron mapping; zero cross-version functional joins"
+}

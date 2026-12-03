@@ -1,0 +1,8 @@
+{
+  "raw_rows": 128824,
+  "unique_raw_ids": 128775,
+  "duplicate_extra_rows": 49,
+  "unannotated_model_nodes": 78,
+  "conflicting_model_nodes": 0,
+  "identity_policy": "One model node per original ID; distinct annotation anchors consolidated by non-null consensus, conflicting fields unknown"
+}
