@@ -1,5 +1,7 @@
 **Midterm audit evidence package**
 
+> **Update (Phase 2.1, 2026-12-17):** Requirement 3 (four distinct models) is now addressed by the completed MN9 benchmark. See `audit/phase_2_1/AUDIT.md` and `audit/phase_2_1/RESULTS.md`. Apart from this note, the folder remains the Phase 2.0 record.
+
 Start with [the prioritized audit](/Users/itservice/Documents/FlyJackpot/audit/midterm_2026-12-17/AUDIT.md). The [manual report outline](/Users/itservice/Documents/FlyJackpot/audit/midterm_2026-12-17/REPORT_OUTLINE.md) provides section prompts and asset choices. The [distinct-model benchmark plan](/Users/itservice/Documents/FlyJackpot/audit/midterm_2026-12-17/MODEL_BENCHMARK_PLAN.md) is a proposal only: no new model results were fabricated or implemented.
 
 | Requirement | Status |
