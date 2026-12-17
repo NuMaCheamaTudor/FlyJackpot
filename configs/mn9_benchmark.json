@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "frozen_date": "2026-12-17",
+  "dataset_version": 630,
+  "simulation_tick_s": 0.0001,
+  "duration_s": 1.0,
+  "predict_step_ticks": 50,
+  "evaluation_bin_ticks": 200,
+  "mn9_ids": ["720575940660219265", "720575940645521262"],
+  "conditions": {
+    "sugar80": {"source": "neu_sugar", "hz": 80},
+    "sugar120": {"source": "neu_sugar", "hz": 120},
+    "water120": {"source": "neu_water", "hz": 120},
+    "sugar160": {"source": "neu_sugar", "hz": 160}
+  },
+  "split": {
+    "train": {
+      "sugar80": [101,102,103,104,105,106,107,108,109,110],
+      "sugar120": [111,112,113,114,115,116,117,118,119,120],
+      "water120": [121,122,123,124,125,126,127,128,129,130]
+    },
+    "validation": {
+      "sugar80": [201,202,203,204,205],
+      "sugar120": [206,207,208,209,210],
+      "water120": [211,212,213,214,215]
+    },
+    "test": {
+      "sugar80": [301,302,303,304,305],
+      "water120": [306,307,308,309,310],
+      "sugar160": [311,312,313,314,315]
+    }
+  },
+  "reference": "Unmodified pinned full v630 Shiu LIF (C0) with original PoissonInput. Candidates receive only measured exogenous pulses, with exact C4 pulse delivery verified. No biological ground truth.",
+  "models": {
+    "M1": {"candidate": "C4", "fit": false},
+    "M2": {
+      "graph": "C4 signed graph, four shortest-path distance bands to either MN9 (1, 2, 3, 4), plus 5+/unreachable, split by presynaptic sign. Separate fixed stimulus populations and separate MN9 states. Distance graph uses edges of at least five synapses. Simulation aggregation uses all internal signed edges.",
+      "tau_ms": [10,30,60],
+      "recurrent_gain": [0.4,0.8],
+      "input_gain": [1.0,4.0],
+      "readout_l2": 0.0001
+    },
+    "M3": {
+      "tau_ms_by_bank": [[20],[5,60],[5,20,60,160]],
+      "readout_l2": [0.001,0.1,1.0]
+    },
+    "M4": {
+      "lag_windows_steps": [[[1,1],[2,4],[5,12]],[[1,1],[2,4],[5,12],[13,24]]],
+      "coefficient_l2": [0.001,0.01,0.1],
+      "intercept_bounds": [-20,3],
+      "coefficient_bounds": [-6,6]
+    }
+  },
+  "input": "Exogenous pulse times and IDs only. M2 pools by receptor modality. M2/M3/M4 use modality means in 5 ms, divided by 0.5 pulses/receptor (100 Hz), and predict each 5 ms interval from completed prior blocks. M1 uses exact 0.1 ms inputs.",
+  "selection": "Fit numerical coefficients on train only. Select each model grid entry by pooled validation 20 ms bin-count RMSE with equal trial/cell/bin weights. Resolve ties by the first lexicographic grid index. Retain fitted train parameters. Freeze train/validation artifacts, code and fitted specifications before generating test target files.",
+  "metrics": {
+    "rate": "Per trial RMSE and MAE over both one-second cell rates in Hz",
+    "temporal": "Per trial RMSE and MAE over both cells x 50 counts, with temporal Hz RMSE equal to count RMSE divided by 0.020 s",
+    "count": "Absolute and signed error in total expected/observed one-second counts per cell, averaged across cells",
+    "onset": "Start of the first 20 ms bin with count or expected count >= 1. Report conditional absolute timing error for jointly detected cell-trials, missing/extra detections, and absolute onset error with undetected responses assigned the 1000 ms window endpoint",
+    "cost": "Serial isolated processes, 1 BLAS thread, shared pre-existing Cython cache, inference core and end to end times and process peak RSS. Record runtime and peak RSS for calibration separately.",
+    "uncertainty": "Trial mean, SD and stratified percentile 95% bootstrap intervals with 10000 resamples using seed 91281. Independent units are trial seeds, stratified by condition. Paired differences vs M1 use the same test key and resample indices. Conditional onset MAE is summarized at cell-trial level with coverage counts.",
+    "bootstrap_reps": 10000,
+    "bootstrap_seed": 91281
+  },
+  "diagnostic": "Training-only per-modality, per-cell constant expected count, computed across time and trials.",
+  "worker_budget": {"timeout_s": 180, "maximum_rss_bytes": 6442450944}
+}
