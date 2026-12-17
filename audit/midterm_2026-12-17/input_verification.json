@@ -1,0 +1,136 @@
+[
+  {
+    "id": "proofread_root_ids_783",
+    "status": "PASS",
+    "path": "data/raw/fafb783/proofread_root_ids_783.npy",
+    "bytes": 1114168,
+    "sha256": "7c7b7e818e9232e5ab64793d52ba20574dbe9da3a6509fbc74193b0f259a01be"
+  },
+  {
+    "id": "proofread_connections_783",
+    "status": "PASS",
+    "path": "data/raw/fafb783/proofread_connections_783.feather",
+    "bytes": 852022274,
+    "sha256": "24f960ae3e7d4f8cd30db3b62e99fb5179cc3d1e76d8c155bfb441e9737d3faf"
+  },
+  {
+    "id": "per_neuron_neuropil_count_pre_783",
+    "status": "PASS",
+    "path": "data/raw/fafb783/per_neuron_neuropil_count_pre_783.feather",
+    "bytes": 16853770,
+    "sha256": "35442a46f076892dff91bd6e55fa1489b3acc64fda1d35cee7dbbbbc509a3dff"
+  },
+  {
+    "id": "flywire_synapses_783",
+    "status": "EXCLUDED_BY_DESIGN",
+    "path": "data/raw/fafb783/flywire_synapses_783.feather"
+  },
+  {
+    "id": "annotations783",
+    "status": "PASS",
+    "path": "data/raw/fafb783/annotations_v2.1.tsv",
+    "bytes": 27015208,
+    "sha256": "30be6c73975a70c56d930e27911f36455d3886e15abf383b78edd2a5d679e0b6"
+  },
+  {
+    "id": "shiu_model_py",
+    "status": "PASS",
+    "path": ".external/shiu/model.py",
+    "bytes": 11900,
+    "sha256": "fc45837d7122c6ce2a7f3f2f23c515992e4b232aadb919efabb72337fac88e4e"
+  },
+  {
+    "id": "shiu_utils_py",
+    "status": "PASS",
+    "path": ".external/shiu/utils.py",
+    "bytes": 2176,
+    "sha256": "f378cf0b464f2ac5e1daf3609ba25fd51c7e34f294846281707ffe006c3e9ef1"
+  },
+  {
+    "id": "shiu_LICENSE",
+    "status": "PASS",
+    "path": ".external/shiu/LICENSE",
+    "bytes": 1085,
+    "sha256": "3621f6d6476189190e2960fa43f11b275ba4eca848fdac50a1ba2925de6223e8"
+  },
+  {
+    "id": "shiu_environment_full_yml",
+    "status": "PASS",
+    "path": ".external/shiu/environment_full.yml",
+    "bytes": 3445,
+    "sha256": "402fcef4968c99397b0e908b3323ab9e6ef86af5583e46e6427f96f3d1091adf"
+  },
+  {
+    "id": "shiu_example_ipynb",
+    "status": "PASS",
+    "path": ".external/shiu/example.ipynb",
+    "bytes": 10282,
+    "sha256": "1737c3043af700504c4791c4bfc02d1856bbeb0d36c469832e4b9399dfddda3a"
+  },
+  {
+    "id": "shiu_figures_ipynb",
+    "status": "PASS",
+    "path": ".external/shiu/figures.ipynb",
+    "bytes": 33229,
+    "sha256": "33cd73c0b4b4a291c51b7bab639c4fa28978e49e111ff0d6adbca5687addb84c"
+  },
+  {
+    "id": "shiu_2023_03_23_completeness_630_final_csv",
+    "status": "PASS",
+    "path": "data/raw/shiu630/2023_03_23_completeness_630_final.csv",
+    "bytes": 3057611,
+    "sha256": "e6b71e17671a9bdb05f55e4bc6774640a1418cb7a05125e0fc994ad40f9bfdfb"
+  },
+  {
+    "id": "shiu_2023_03_23_connectivity_630_final_parquet",
+    "status": "PASS",
+    "path": "data/raw/shiu630/2023_03_23_connectivity_630_final.parquet",
+    "bytes": 86630944,
+    "sha256": "94db8c650533bc36ffa3223f2e62325d5648b8d6bd31c3a4e1c804628c7557b3"
+  },
+  {
+    "id": "reference_sugarR_parquet",
+    "status": "PASS",
+    "path": "data/raw/shiu630/reference_sugarR.parquet",
+    "bytes": 948526,
+    "sha256": "83921d50089d966785e402d6c0e3be5ab3eba5beb680410a09c557b0f22dcc28"
+  },
+  {
+    "id": "reference_sugarR_100Hz_parquet",
+    "status": "PASS",
+    "path": "data/raw/shiu630/reference_sugarR_100Hz.parquet",
+    "bytes": 557849,
+    "sha256": "93722ec03c3faa5a85790d77ed16bdd7f1e38a7c847ed0bc3af3dc2e4d0c3d34"
+  },
+  {
+    "id": "annotations630",
+    "status": "PASS",
+    "path": "data/raw/shiu630/annotations_v1.1.tsv",
+    "bytes": 21714061,
+    "sha256": "55c99c61eecf8db6cc36f1a684b35e4c4208afbab02197d753ccc8dc2a6e2e76"
+  },
+  {
+    "id": "reward_data",
+    "status": "EXCLUDED_BY_DESIGN",
+    "path": "data/raw/reward/Rajagopalan_2022_publicData.zip"
+  },
+  {
+    "id": "reward_code",
+    "status": "EXCLUDED_BY_DESIGN",
+    "path": "data/raw/reward/Rajagopalan_2023_PNAS_Code.zip"
+  },
+  {
+    "id": "odor_crossing_1.750000e+00.mat",
+    "status": "PASS",
+    "path": "data/raw/reward_samples/odor_crossing_1.750000e+00.mat",
+    "bytes": 2504,
+    "sha256": "20317d9cdf4e3164d1e8cd55b24d15839de8fbad20f220f0e36c43a7b508cca0"
+  },
+  {
+    "id": "protocol.csv",
+    "status": "PASS",
+    "path": "data/raw/reward_samples/protocol.csv",
+    "bytes": 726,
+    "sha256": "c0c3152fbdd792fc7b71220ee8196e9dbeb3c727c1eb32db7c043a13714ad55f"
+  }
+]

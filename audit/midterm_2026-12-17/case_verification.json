@@ -1,0 +1,248 @@
+[
+  {
+    "folder": "results/local/circuits/calibration_C0_sugar100_0",
+    "status": "PASS",
+    "events": 9609,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C0_sugar100_1",
+    "status": "PASS",
+    "events": 9668,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C0_sugar100_2",
+    "status": "PASS",
+    "events": 9574,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C1_sugar100_0",
+    "status": "PASS",
+    "events": 0,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C1_sugar100_1",
+    "status": "PASS",
+    "events": 0,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C1_sugar100_2",
+    "status": "PASS",
+    "events": 0,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C2_d1_sugar100_0",
+    "status": "PASS",
+    "events": 2326,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C2_d1_sugar100_1",
+    "status": "PASS",
+    "events": 2194,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C2_d1_sugar100_2",
+    "status": "PASS",
+    "events": 2286,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C2_d2_sugar100_0",
+    "status": "PASS",
+    "events": 4841,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C2_d2_sugar100_1",
+    "status": "PASS",
+    "events": 4536,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C2_d2_sugar100_2",
+    "status": "PASS",
+    "events": 4516,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C3_sugar100_0",
+    "status": "PASS",
+    "events": 4153,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C3_sugar100_1",
+    "status": "PASS",
+    "events": 3883,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C3_sugar100_2",
+    "status": "PASS",
+    "events": 4030,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C4_sugar100_0",
+    "status": "PASS",
+    "events": 9755,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C4_sugar100_1",
+    "status": "PASS",
+    "events": 9311,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/calibration_C4_sugar100_2",
+    "status": "PASS",
+    "events": 9510,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/heldout_C0_sugar200_11",
+    "status": "PASS",
+    "events": 16690,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/heldout_C0_sugar200_12",
+    "status": "PASS",
+    "events": 17548,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/heldout_C0_sugar200_13",
+    "status": "PASS",
+    "events": 16427,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/heldout_C0_water160_11",
+    "status": "PASS",
+    "events": 5578,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/heldout_C0_water160_12",
+    "status": "PASS",
+    "events": 5621,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/heldout_C0_water160_13",
+    "status": "PASS",
+    "events": 5500,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/heldout_C4_sugar200_11",
+    "status": "PASS",
+    "events": 16268,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/heldout_C4_sugar200_12",
+    "status": "PASS",
+    "events": 16867,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/heldout_C4_sugar200_13",
+    "status": "PASS",
+    "events": 16169,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/heldout_C4_water160_11",
+    "status": "PASS",
+    "events": 5578,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/heldout_C4_water160_12",
+    "status": "PASS",
+    "events": 5586,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/heldout_C4_water160_13",
+    "status": "PASS",
+    "events": 5359,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/pilot_C0_sugar100_10",
+    "status": "PASS",
+    "events": 856,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/pilot_C1_sugar100_10",
+    "status": "PASS",
+    "events": 0,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/pilot_C2_d1_sugar100_10",
+    "status": "PASS",
+    "events": 231,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/pilot_C2_d2_sugar100_10",
+    "status": "PASS",
+    "events": 459,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/pilot_C3_sugar100_10",
+    "status": "PASS",
+    "events": 386,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/pilot_C4_sugar100_10",
+    "status": "PASS",
+    "events": 900,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/pilot_native_C0_sugar100_10",
+    "status": "PASS",
+    "events": 856,
+    "protocol_matches_current": false
+  },
+  {
+    "folder": "results/local/circuits/pilot_native_C1_sugar100_10",
+    "status": "PASS",
+    "events": 0,
+    "protocol_matches_current": false
+  },
+  {
+    "folder": "results/local/circuits/pilot_native_C2_d1_sugar100_10",
+    "status": "PASS",
+    "events": 230,
+    "protocol_matches_current": false
+  },
+  {
+    "folder": "results/local/circuits/replay_C4_sugar100_0",
+    "status": "PASS",
+    "events": 9333,
+    "protocol_matches_current": true
+  },
+  {
+    "folder": "results/local/circuits/repro_C4_sugar100_0",
+    "status": "PASS",
+    "events": 9755,
+    "protocol_matches_current": true
+  }
+]

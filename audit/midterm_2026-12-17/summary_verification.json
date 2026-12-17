@@ -1,0 +1,6 @@
+{
+  "all_trial_population_intervals_and_paired_statistics_match": true,
+  "all_performance_intervals_match": true,
+  "all_pareto_rows_and_nondominance_match": true,
+  "all_24_threshold_candidate_rows_match": true
+}

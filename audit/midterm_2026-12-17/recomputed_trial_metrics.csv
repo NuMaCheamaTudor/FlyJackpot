@@ -1,0 +1,23 @@
+stage,candidate,condition,seed,evaluation_nodes,reference_active,candidate_active,active_union_nodes,all_evaluation_rmse_hz,active_union_rmse_hz,mn9_max_error_hz,mn9_onset_mae_ms,core_reference_active,input_matched,accuracy_pass,failures
+calibration,C1,sugar100,0,16716,92,0,92,4.005567135685991,53.992853794456586,73.0,,0,False,False,missing sugar; missing water; missing MN9; MN9 rate; MN9 onset/response; evaluation spike count
+calibration,C2_d1,sugar100,0,16716,92,23,92,1.7610282188688937,23.73769704224833,73.0,,0,True,False,missing MN9; MN9 rate; MN9 onset/response; evaluation spike count
+calibration,C2_d2,sugar100,0,16716,92,42,93,1.4625622375256504,19.608260273867796,73.0,,0,True,False,missing MN9; MN9 rate; MN9 onset/response; evaluation spike count
+calibration,C3,sugar100,0,16716,92,34,93,1.4766265401989458,19.796817382969003,73.0,,0,True,False,missing MN9; MN9 rate; MN9 onset/response; evaluation spike count
+calibration,C4,sugar100,0,16716,92,93,94,0.14817224153343742,1.9759188543938073,4.0,0.0,0,True,True,
+calibration,C1,sugar100,1,16716,89,0,89,3.8105406635228096,52.22251440936136,66.0,,0,False,False,missing sugar; missing water; missing MN9; MN9 rate; MN9 onset/response; evaluation spike count
+calibration,C2_d1,sugar100,1,16716,89,23,90,1.7272086096472339,23.53909277964826,66.0,,0,True,False,missing MN9; MN9 rate; MN9 onset/response; evaluation spike count
+calibration,C2_d2,sugar100,1,16716,89,43,91,1.4371244320398389,19.47779801170079,66.0,,0,True,False,missing MN9; MN9 rate; MN9 onset/response; evaluation spike count
+calibration,C3,sugar100,1,16716,89,35,90,1.4475763837997198,19.72815247305231,66.0,,0,True,False,missing MN9; MN9 rate; MN9 onset/response; evaluation spike count
+calibration,C4,sugar100,1,16716,89,88,89,0.1312592935895408,1.7988760535900674,1.0,0.05000000000000143,0,True,True,
+calibration,C1,sugar100,2,16716,91,0,91,3.9526995146329025,53.57217581896429,65.0,,0,False,False,missing sugar; missing water; missing MN9; MN9 rate; MN9 onset/response; evaluation spike count
+calibration,C2_d1,sugar100,2,16716,91,23,91,1.7577299964353197,23.82306574600468,65.0,,0,True,False,missing MN9; MN9 rate; MN9 onset/response; evaluation spike count
+calibration,C2_d2,sugar100,2,16716,91,37,92,1.4594708072072606,19.672868096198755,65.0,,0,True,False,missing MN9; MN9 rate; MN9 onset/response; evaluation spike count
+calibration,C3,sugar100,2,16716,91,34,92,1.463993136365794,19.733826619373097,65.0,,0,True,False,missing MN9; MN9 rate; MN9 onset/response; evaluation spike count
+calibration,C4,sugar100,2,16716,91,90,93,0.17242967638962992,2.3117279298190296,7.0,0.30000000000000165,0,True,False,MN9 rate
+heldout,C4,sugar200,11,16716,96,99,101,0.18172026339344152,2.337808061978884,6.0,0.04999999999999796,0,True,True,
+heldout,C4,sugar200,12,16716,95,96,98,0.17823011171164818,2.3277386766857604,2.0,0.0,0,True,True,
+heldout,C4,sugar200,13,16716,99,93,100,0.22416791983111017,2.898275349237888,2.0,0.0,0,True,True,
+heldout,C4,water160,11,16716,61,72,75,0.2875330957781095,4.292629341868066,2.0,114.10000000000004,3,True,False,MN9 onset/response
+heldout,C4,water160,12,16716,46,43,46,0.2904312707746712,5.53644054542659,0.0,5.899999999999989,3,True,False,MN9 onset/response
+heldout,C4,water160,13,16716,67,57,68,0.2919720310337248,4.577759534198053,4.0,264.2,3,True,False,MN9 onset/response
+replay,C4,sugar100,0,16716,92,92,92,0.0,0.0,0.0,0.0,0,True,,

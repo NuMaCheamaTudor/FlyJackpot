@@ -1,0 +1,13 @@
+{
+  "all_saved_eda_values_match": true,
+  "node_table_exact": true,
+  "core_edge_table_exact": true,
+  "v630_graph_raw_rebuild_exact": true,
+  "both_graph_summaries_match": true,
+  "new_figures": [
+    "annotation_quality",
+    "degree_strength_ecdf",
+    "c4_validation"
+  ],
+  "raw_table_dimensions": 11
+}

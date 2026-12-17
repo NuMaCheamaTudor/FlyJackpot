@@ -1,0 +1,141 @@
+[
+  {
+    "path": "notebooks/01_fafb783.ipynb",
+    "code_cells": 5,
+    "cells": [
+      {
+        "cell_index_zero_based": 1,
+        "execution_count": 1,
+        "source": "%matplotlib inline\nfrom pathlib import Path\nimport sys, json\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nROOT = Path.cwd() if (Path.cwd()/\"configs/datasets.json\").exists() else Path.cwd().parent\nsys.path.insert(0,str(ROOT))\nfrom src.connectome import analyze, GROUPS\nresult = analyze()\nnodes = pd.read_parquet(ROOT/\"data/processed/fafb783/node_metrics.parquet\")\npd.Series({k:result[k] for k in [\"proofread_ids\",\"connectivity_rows\",\"unique_directed_neuron_pairs\",\"total_synapses\",\"invalid_connections\",\"duplicate_pair_neuropil_rows\",\"autapse_rows\",\"rows_with_unavailable_nt_predictions\"]},name=\"observed count\").to_frame()",
+        "errors": [],
+        "figures": []
+      },
+      {
+        "cell_index_zero_based": 3,
+        "execution_count": 2,
+        "source": "display(pd.DataFrame({\"missing values\":result[\"annotation_missing_values\"]}).sort_values(\"missing values\",ascending=False))\ndisplay(pd.DataFrame({\"missing values\":result[\"connectivity_missing_values\"]}))\ndisplay(pd.DataFrame({\"Arrow dtype\":result[\"connectivity_schema\"]}))",
+        "errors": [],
+        "figures": []
+      },
+      {
+        "cell_index_zero_based": 4,
+        "execution_count": 3,
+        "source": "fig, axes = plt.subplots(2,2,figsize=(13,9),layout=\"constrained\")\npd.Series(result[\"cell_class_counts\"]).head(15).sort_values().plot.barh(ax=axes[0,0],color=\"#39798d\")\naxes[0,0].set(title=\"Most frequent anatomical cell classes\",xlabel=\"Annotated neurons\")\npd.Series(result[\"predicted_nt_counts\"]).sort_values().plot.barh(ax=axes[0,1],color=\"#a77945\")\naxes[0,1].set(title=\"EM-predicted neuron transmitter identity\",xlabel=\"Neurons (predictions, not release)\")\nbins=np.geomspace(1,max(nodes.in_degree.max(),nodes.out_degree.max())+1,45)\naxes[1,0].hist(nodes.in_degree,bins=bins,histtype=\"step\",label=\"In-degree\")\naxes[1,0].hist(nodes.out_degree,bins=bins,histtype=\"step\",label=\"Out-degree\")\naxes[1,0].set(xscale=\"log\",yscale=\"log\",xlabel=\"Unique partner neurons (nonzero)\",ylabel=\"Neurons per bin\",title=\"Directed anatomical degree\");axes[1,0].legend()\nx=np.array([int(v) for v in result[\"row_synapse_count_histogram\"]]);y=np.array(list(result[\"row_synapse_count_histogram\"].values()))\naxes[1,1].loglog(x,y,\".\",markersize=3)\naxes[1,1].set(xlabel=\"Synapses per neuron-pair-neuropil row\",ylabel=\"Rows at that count\",title=\"Anatomical synaptic count distribution\")\nplt.show()\ndisplay(nodes[[\"in_degree\",\"out_degree\",\"in_synapses\",\"out_synapses\"]].describe())",
+        "errors": [],
+        "figures": [
+          "01_fafb783_cell4_output0.png"
+        ]
+      },
+      {
+        "cell_index_zero_based": 6,
+        "execution_count": 4,
+        "source": "matrix=pd.DataFrame(result[\"population_synapses\"]).T.reindex(index=GROUPS,columns=GROUPS)\ndisplay(nodes.population.value_counts().rename(\"neurons\").to_frame())\nfig,ax=plt.subplots(figsize=(8,6),layout=\"constrained\")\nim=ax.imshow(np.log10(matrix.to_numpy()+1),cmap=\"viridis\")\nax.set(xticks=range(len(GROUPS)),xticklabels=GROUPS,yticks=range(len(GROUPS)),yticklabels=GROUPS,xlabel=\"Postsynaptic population\",ylabel=\"Presynaptic population\",title=\"Anatomical connectivity: log10(synaptic count + 1)\")\nfig.colorbar(im,ax=ax,label=\"log10(count + 1)\");plt.show()\nboundary=pd.DataFrame({\"direction\":[\"Incoming to core\",\"Outgoing from core\"],\"crossing_synapses\":[result[\"core_incoming_boundary_synapses\"],result[\"core_outgoing_boundary_synapses\"]],\"all_core_synapses\":[result[\"core_total_incoming_synapses\"],result[\"core_total_outgoing_synapses\"]]})\nboundary[\"fraction_crossing\"]=boundary.crossing_synapses/boundary.all_core_synapses\ndisplay(boundary)\ndisplay(pd.read_csv(ROOT/\"data/processed/fafb783/boundary_candidates.csv\",dtype={\"root_id\":\"string\"}).head(20))",
+        "errors": [],
+        "figures": [
+          "01_fafb783_cell6_output1.png"
+        ]
+      },
+      {
+        "cell_index_zero_based": 7,
+        "execution_count": 5,
+        "source": "# Graph structure is descriptive anatomy, not proof of functional sufficiency.\nimport networkx as nx\nedges=pd.read_parquet(ROOT/\"data/processed/fafb783/mb_core_edges.parquet\",columns=[\"pre_pt_root_id\",\"post_pt_root_id\"])\ngraph=nx.DiGraph()\ngraph.add_nodes_from(map(int,nodes.loc[nodes.population.ne(\"other\"),\"root_id\"]))\ngraph.add_edges_from(edges.itertuples(index=False,name=None))\ndisplay(pd.Series({\"selected neurons\":graph.number_of_nodes(),\"unique directed internal pairs\":graph.number_of_edges(),\"weak components\":nx.number_weakly_connected_components(graph),\"strong components\":nx.number_strongly_connected_components(graph),\"isolated selected neurons\":nx.number_of_isolates(graph)},name=\"labelled core anatomy\").to_frame())\ndel graph, edges",
+        "errors": [],
+        "figures": []
+      }
+    ]
+  },
+  {
+    "path": "notebooks/02_circuit_reduction.ipynb",
+    "code_cells": 10,
+    "cells": [
+      {
+        "cell_index_zero_based": 1,
+        "execution_count": 1,
+        "source": "import os, sys, json\nfrom pathlib import Path\nROOT = Path.cwd()\nif ROOT.name == 'notebooks': ROOT = ROOT.parent\nos.environ.setdefault('MPLBACKEND', 'Agg')\nos.environ.setdefault('MPLCONFIGDIR', str(ROOT/'.cache/matplotlib'))\nsys.path.insert(0, str(ROOT))\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport networkx as nx\nfrom IPython.display import display\nfrom src.circuits import populations\nfrom src.circuit_metrics import responses\nR = ROOT/'results/circuits'\nP = ROOT/'data/processed/circuits'\nL = ROOT/'results/local/circuits'\nload = lambda f: json.loads((R/f).read_text())\ncandidates = load('candidates.json')\nmetrics = load('trial_metrics.json')\nperf = pd.read_csv(R/'performance.csv')\nselection = load('selection.json')\ninventories = {v: pd.read_parquet(P/f'inventory_{v}.parquet') for v in [630,783]}\nplt.rcParams.update({'figure.dpi': 110, 'font.size': 10})\nprint('Final reference:', selection['final_selected'])\nprint('Completed protocol trials:', len(load('cases.json')), '; additional independent reproducibility trial: 1')\ndisplay(pd.DataFrame({v: load(f'graph{v}.json') for v in [630,783]}).loc[['nodes','edges','weight','weak_components','strong_components','largest_scc']])\ndisplay(pd.Series(load('annotation_quality630.json')))\ndisplay(pd.Series(load('version_mapping.json')))",
+        "errors": [],
+        "figures": []
+      },
+      {
+        "cell_index_zero_based": 3,
+        "execution_count": 2,
+        "source": "fig, ax = plt.subplots(figsize=(11,4))\ntables = [pd.read_csv(R/f'populations_{v}.csv').set_index('population').nodes.rename(str(v)) for v in [630,783]]\npd.concat(tables,axis=1).fillna(0).plot.bar(ax=ax)\nax.set(ylabel='Annotated neurons', title='Population inventory by materialization (overlapping memberships)', yscale='symlog')\nplt.tight_layout(); plt.show()\ndisplay(pd.read_csv(R/'kc_subtypes_630.csv').fillna('unresolved'))",
+        "errors": [],
+        "figures": [
+          "02_circuit_reduction_cell3_output0.png"
+        ]
+      },
+      {
+        "cell_index_zero_based": 4,
+        "execution_count": 3,
+        "source": "fig, axes = plt.subplots(1,2,figsize=(11,3.8))\nnames=list(candidates)\naxes[0].bar(names,[candidates[k]['nodes'] for k in names]); axes[0].set(ylabel='Neurons',title='v630 induced candidates')\naxes[1].bar(names,[candidates[k]['edges']/1e6 for k in names]); axes[1].set(ylabel='Original internal edges (millions)',title='No internal weight/filter changes')\nplt.tight_layout(); plt.show()\ndisplay(pd.DataFrame({k:{field:v[field] for field in ['nodes','edges','internal_weight','boundary_in_weight','boundary_out_weight','core_input_retention']} for k,v in candidates.items()}).T)",
+        "errors": [],
+        "figures": [
+          "02_circuit_reduction_cell4_output0.png"
+        ]
+      },
+      {
+        "cell_index_zero_based": 5,
+        "execution_count": 4,
+        "source": "fig, axes = plt.subplots(1,2,figsize=(12,5))\nfor ax, version in zip(axes,[630,783]):\n    m=pd.read_csv(R/f'population_matrix_{version}.csv',index_col=0)\n    im=ax.imshow(np.log10(1+m.to_numpy()),cmap='viridis')\n    ax.set_xticks(range(len(m)),m.columns,rotation=70); ax.set_yticks(range(len(m)),m.index)\n    ax.set(xlabel='Postsynaptic population',ylabel='Presynaptic population',title=f'v{version}: log10(1 + anatomical synapse count)')\nfig.colorbar(im,ax=axes,shrink=.7,label='log10(1 + synapses)'); plt.show()",
+        "errors": [],
+        "figures": [
+          "02_circuit_reduction_cell5_output0.png"
+        ]
+      },
+      {
+        "cell_index_zero_based": 6,
+        "execution_count": 5,
+        "source": "fig, axes=plt.subplots(1,2,figsize=(11,3.8))\nx=np.arange(len(names)); w=.38\naxes[0].bar(x-w/2,[1-candidates[k]['incoming_weight_retention'] for k in names],w,label='Incoming boundary')\naxes[0].bar(x+w/2,[1-candidates[k]['outgoing_weight_retention'] for k in names],w,label='Outgoing boundary')\naxes[0].set_xticks(x,names); axes[0].set(ylabel='Fraction of candidate incident weight outside',title='Boundary loss in v630');axes[0].legend()\nsensitivity=pd.read_csv(R/'threshold_sensitivity.csv')\nfor k in ['C2_d1','C2_d2','C3','C4']:\n    rows=sensitivity[sensitivity.candidate==k]\n    axes[1].plot(rows.threshold,rows.nodes,'o-',label=k)\naxes[1].set(xlabel='Node-selection threshold (synapses)',ylabel='Retained neurons',title='Engineering threshold sensitivity');axes[1].legend()\nplt.tight_layout();plt.show()",
+        "errors": [],
+        "figures": [
+          "02_circuit_reduction_cell6_output0.png"
+        ]
+      },
+      {
+        "cell_index_zero_based": 8,
+        "execution_count": 6,
+        "source": "m=pd.read_csv(R/'population_matrix_630.csv',index_col=0)\nlabels=['ALPN','KC','PAM','PPL1','APL','MBON','DN','MN9']\ng=nx.DiGraph();g.add_nodes_from(labels)\nlinks=sorted([(float(m.loc[a,b]),a,b) for a in labels for b in labels if a!=b],reverse=True)[:12]\nfor weight,a,b in links:\n    if weight:g.add_edge(a,b,weight=weight)\npos=nx.circular_layout(g)\nfig,ax=plt.subplots(figsize=(9,6))\nnx.draw_networkx(g,pos,ax=ax,node_size=1500,node_color='#d9e7f2',font_size=10,arrowsize=15,width=[1+2*np.log10(1+d['weight'])/6 for *_,d in g.edges(data=True)],connectionstyle='arc3,rad=.08')\nnx.draw_networkx_edge_labels(g,pos,edge_labels={(a,b):f'{d[\"weight\"]:,.0f}' for a,b,d in g.edges(data=True)},font_size=8,ax=ax)\nax.set_title('v630 population graph \u2014 abstract circular layout'); ax.axis('off');plt.show()\ndisplay(pd.read_csv(R/'path_candidates630.csv').head(10))\nprint('Bounded shortest-path participation is a structural candidate score, not a causal bottleneck test.')",
+        "errors": [],
+        "figures": [
+          "02_circuit_reduction_cell8_output0.png"
+        ]
+      },
+      {
+        "cell_index_zero_based": 9,
+        "execution_count": 7,
+        "source": "fig,axes=plt.subplots(1,2,figsize=(12,4),sharex=True,sharey=True)\nfor ax,version in zip(axes,[630,783]):\n    a=inventories[version]\n    pops=populations(a,version)\n    for k,color in [('KC','#aaaaaa'),('ALPN','#3182bd'),('PAM','#31a354'),('PPL1','#756bb1'),('MBON','#de2d26')]:\n        rows=a.loc[pops[k]].dropna(subset=['pos_x','pos_z'])\n        ax.scatter(rows.pos_x*.004,rows.pos_z*.04,s=2,alpha=.55,color=color,label=k)\n    ax.set(title=f'v{version}: reconstructed annotation anchors',xlabel='FAFB14.1 x (\u00b5m)',ylabel='FAFB14.1 z (\u00b5m)')\naxes[0].invert_yaxis()\naxes[1].legend(markerscale=3,loc='center left',bbox_to_anchor=(1,0.5))\nplt.tight_layout();plt.show()\nprint('Anchor coordinates are not guaranteed somata; this is not a neuron morphology rendering. Versions are projected separately.')",
+        "errors": [],
+        "figures": [
+          "02_circuit_reduction_cell9_output0.png"
+        ]
+      },
+      {
+        "cell_index_zero_based": 11,
+        "execution_count": 8,
+        "source": "a=inventories[630];ids=a.index.to_numpy(dtype=np.int64);pop=populations(a,630)\nprotocol=json.loads((ROOT/'configs/circuit_protocol.json').read_text())\nevalmask=np.logical_or.reduce([pop[k] for k in protocol['evaluation_populations']]+[pop['ALPN']])\nr=responses(np.load(L/'calibration_C0_sugar100_0/spikes.npz'),ids,1)\nc=responses(np.load(L/'calibration_C4_sugar100_0/spikes.npz'),ids,1)\nfig,axes=plt.subplots(1,2,figsize=(11,4))\naxes[0].scatter(r[0][evalmask],c[0][evalmask],s=7,alpha=.5)\nlim=max(r[0][evalmask].max(),c[0][evalmask].max())\naxes[0].plot([0,lim],[0,lim],'k--'); axes[0].set(xlabel='C0 firing rate (Hz)',ylabel='C4 firing rate (Hz)',title='Sugar100, seed0; all predefined neurons')\nrows=[m for m in metrics if m['stage']=='calibration' and m['candidate']=='C4']\nlabels=['sensory','KC','PAM','PPL1','APL','MBON','MN9','DN']\naxes[1].bar(labels,[np.mean([m[k]['rate_rmse_hz'] for m in rows]) for k in labels]);axes[1].set(ylabel='Mean per-trial rate RMSE (Hz)',title='C4 population-specific errors (3 trials)')\nplt.tight_layout();plt.show()\ndisplay(pd.DataFrame([{'condition':m['condition'],'seed':m['seed'],'MN9_max_error_Hz':m['mn9_max_absolute_error_hz'],'MN9_onset_MAE_ms':None if m['MN9']['onset_mae_s'] is None else m['MN9']['onset_mae_s']*1000,'evaluation_RMSE_Hz':m['evaluation']['rate_rmse_hz'],'passes':m['acceptance']['pass'],'failure':', '.join(m['acceptance']['reasons'])} for m in metrics if m['candidate']=='C4' and m['stage']!='replay']))\ndisplay(pd.DataFrame([{'population':k,'nodes':rows[0][k]['nodes'],'reference_active_by_trial':[m[k]['reference_active'] for m in rows],'mean_RMSE_Hz':np.mean([m[k]['rate_rmse_hz'] for m in rows]),'mean_MAE_Hz':np.mean([m[k]['rate_mae_hz'] for m in rows]),'Pearson_by_trial':[m[k]['pearson'] for m in rows]} for k in ['sensory','core','KC','PAM','PPL1','APL','MBON','MN9','DN']]))\nprint('All 6,270 core neurons are silent in the sugar calibration reference. Zero core error does not validate active Mushroom Body processing; correlations are undefined.')",
+        "errors": [],
+        "figures": [
+          "02_circuit_reduction_cell11_output0.png"
+        ]
+      },
+      {
+        "cell_index_zero_based": 12,
+        "execution_count": 9,
+        "source": "fig,axes=plt.subplots(3,1,figsize=(10,8),sharex=True)\nfor ax,condition,stage,seeds in zip(axes,['sugar100','sugar200','water160'],['calibration','heldout','heldout'],[[0,1,2],[11,12,13],[11,12,13]]):\n    for candidate,color in [('C0','#222222'),('C4','#e6550d')]:\n        hist=[]\n        for seed in seeds:\n            sp=np.load(L/f'{stage}_{candidate}_{condition}_{seed}/spikes.npz')\n            hist.append(responses(sp,np.array([720575940660219265],dtype=np.int64),1)[2][0])\n        ax.plot(np.arange(50)*.02+.01,np.mean(hist,axis=0),label=candidate,color=color)\n    ax.set(ylabel='MN9 rate (Hz)',title=f'{condition}: 20 ms bins, mean of 3 seeded trials');ax.legend()\naxes[-1].set_xlabel('Simulation time (s)');plt.tight_layout();plt.show()\nreplay=next(m for m in metrics if m['stage']=='replay')\nprint('Calibration-only recorded boundary replay:', {k:replay[k] for k in ['autonomous','mn9_max_absolute_error_hz']}, 'evaluation RMSE:',replay['evaluation']['rate_rmse_hz'])\nprint('Replay is full-brain dependent and supplies no evidence of autonomous held-out generalization.')",
+        "errors": [],
+        "figures": [
+          "02_circuit_reduction_cell12_output0.png"
+        ]
+      },
+      {
+        "cell_index_zero_based": 13,
+        "execution_count": 10,
+        "source": "cal=perf[perf.stage=='calibration']\nmeans=cal.groupby('candidate').mean(numeric_only=True).reindex(names)\nfig,axes=plt.subplots(1,3,figsize=(13,4))\nmeans[['initialization_s','compile_s','simulation_s']].plot.bar(stacked=True,ax=axes[0]);axes[0].set(ylabel='Wall time (s)',title='Calibration trial components')\naxes[1].bar(names,means.peak_rss_bytes/1024**3);axes[1].set(ylabel='Process peak RSS (GiB)',title='Separate serial worker processes')\npareto=pd.read_csv(R/'pareto.csv')\nfor row in pareto.itertuples():\n    axes[2].scatter(row.total_s,row.rate_rmse_hz,s=row.nodes/200,alpha=.7)\n    axes[2].annotate(row.candidate,(row.total_s,row.rate_rmse_hz),xytext=(4,4),textcoords='offset points')\naxes[2].set(xlabel='Mean total wall time (s)',ylabel='Evaluation rate RMSE (Hz)',title='Pareto projection; area = neurons')\naxes[2].margins(x=.18,y=.15)\nplt.tight_layout();plt.show()\ndisplay(pareto)\ndisplay(pd.DataFrame(selection['calibration']).T)\nprint('Cold compilation is reported separately. Heldout first-frequency trials incur compilation and must not be interpreted as steady-state speedups.')\ndisplay(pd.DataFrame([{'stage':v['stage'],'condition':v['condition'],'candidate':v['candidate'],'n':v['evaluation_rmse_hz']['n_trials'],'RMSE_mean':v['evaluation_rmse_hz']['mean'],'RMSE_SD':v['evaluation_rmse_hz']['sd'],'RMSE_CI95':v['evaluation_rmse_hz']['ci95']} for v in load('statistics.json')]))",
+        "errors": [],
+        "figures": [
+          "02_circuit_reduction_cell13_output0.png"
+        ]
+      }
+    ]
+  }
+]

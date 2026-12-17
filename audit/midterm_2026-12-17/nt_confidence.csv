@@ -1,0 +1,3 @@
+version,observed_n,missing_n,min,p05,median,p95,max,below_0_5,below_0_8,interpretation
+630,127164,236,0.2013437151908874,0.41683619022369384,0.6942493617534637,0.9025947839021683,0.999999701976776,18857,92966,Descriptive confidence bins; neither validated probability calibration nor a new inclusion rule.
+783,138654,601,0.2095917456645623,0.3967309611903368,0.6859815621098109,0.9054875465844074,1.0,23711,101423,Descriptive confidence bins; neither validated probability calibration nor a new inclusion rule.
