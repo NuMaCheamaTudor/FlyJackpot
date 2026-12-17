@@ -1,0 +1,6 @@
+requirement,description,status,evidence,qualification
+1,Five scientific papers and related-work analysis,PASS,research/literature_matrix.csv; research/references.bib,23 analytical records; narrative integration in academic report remains
+2,"Dataset provenance, validity, collection, diversity, dimensions and EDA",PASS,configs/datasets.json; notebooks/01_fafb783.ipynb; results/eda.json; results/circuits/version_mapping.json,Pass for anatomical Phase 2 dataset; one specimen; reward snippets are not a validated behavioral cohort
+3,Four distinct computational models compared,FAIL,src/circuits.py:176; experiments/circuit_neural.py:30; .external/shiu/model.py:15,Six circuit variants of one LIF family; three additional distinct alternatives proposed only
+4,Two evaluation and comparison methods,PASS,src/circuit_metrics.py; results/circuits/trial_metrics.json; results/circuits/performance.csv; results/circuits/pareto.csv,"Functional fidelity, held-out design and computational efficiency have actual outputs"
+5,"Written report, runnable code, datasets and results",PARTIAL,README.md; tests/; results/; audit/midterm_2026-12-17/runtime_verification.json,Code/data/results verified; no standalone preliminary academic report

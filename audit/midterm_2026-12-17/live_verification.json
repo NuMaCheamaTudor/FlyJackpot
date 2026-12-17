@@ -1,0 +1,18 @@
+{
+  "launcher": ".venv/bin/mjpython experiments/flygym_live.py",
+  "native_access_required": true,
+  "window_visually_observed": true,
+  "pause_observed_at_seconds": 6.6897,
+  "repeated_paused_times": [
+    0.0,
+    6.6897
+  ],
+  "reset_paused_at_seconds": 0.0,
+  "resumed_and_time_advanced": true,
+  "quit_and_cleanup_exit_code": 0,
+  "running_rtf_samples": 128,
+  "running_rtf_min": 0.035,
+  "running_rtf_median": 0.059,
+  "running_rtf_max": 0.068,
+  "limits": "Observed live locomotion, Space pause/resume, R reset and Q exit. Camera drag/zoom and Escape/Backspace not separately exercised. No brain-body coupling or real-time claim."
+}

@@ -1,0 +1,28 @@
+{
+  "git_head": "50d1da9d764af85517752a0f1f5f1915accb0815",
+  "inventory_files": 335,
+  "case_archives_verified": 41,
+  "protocol_cases": {
+    "pilot": 6,
+    "calibration": 18,
+    "heldout": 12,
+    "replay": 1
+  },
+  "comparison_records_recomputed": 22,
+  "phase1_spike_tables_verified": 3,
+  "notebook_code_cells": [
+    5,
+    10
+  ],
+  "notebook_png_figures": 11,
+  "baseline_seed0_event_equality": true,
+  "all_existing_reproduction_source_hashes_match": true,
+  "scope": "Stored evidence verification; does not itself rerun neural dynamics or prove biological validity.",
+  "manifest_files_verified": 15,
+  "reward_samples_verified": 2,
+  "excluded_downloads": [
+    "flywire_synapses_783",
+    "reward_data",
+    "reward_code"
+  ]
+}

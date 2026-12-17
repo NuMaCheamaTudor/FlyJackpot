@@ -1,0 +1,42 @@
+[
+  {
+    "case": "calibration_C0_sugar100_0",
+    "events": 9609,
+    "input_arrays_equal": true,
+    "spike_id_tick_arrays_equal": true,
+    "event_hash": "638adf7f98c5d94d9d9fef82adf262767e22a1db08e7cd4b3933133f784fc325",
+    "total_s": 7.617749332999665,
+    "peak_rss_bytes": 1630208000,
+    "status": "PASS"
+  },
+  {
+    "case": "calibration_C4_sugar100_0",
+    "events": 9755,
+    "input_arrays_equal": true,
+    "spike_id_tick_arrays_equal": true,
+    "event_hash": "c2e751625cecb0c996e072e69a90aae703d765543d4ef97be90f957dac9b8ce1",
+    "total_s": 2.932285666000098,
+    "peak_rss_bytes": 1063419904,
+    "status": "PASS"
+  },
+  {
+    "case": "heldout_C0_water160_11",
+    "events": 5578,
+    "input_arrays_equal": true,
+    "spike_id_tick_arrays_equal": true,
+    "event_hash": "0b3490c69c35e7961fbbab676ff755ad8ee47e0977bf093917ef54db122eff60",
+    "total_s": 5.211250333999487,
+    "peak_rss_bytes": 2186854400,
+    "status": "PASS"
+  },
+  {
+    "case": "heldout_C4_water160_11",
+    "events": 5578,
+    "input_arrays_equal": true,
+    "spike_id_tick_arrays_equal": true,
+    "event_hash": "d8e755bcc916e1ddf570b3ba8f8a59da9db13e9e1b34b5d8186cda9e59d0ba62",
+    "total_s": 2.814033709000796,
+    "peak_rss_bytes": 1060552704,
+    "status": "PASS"
+  }
+]

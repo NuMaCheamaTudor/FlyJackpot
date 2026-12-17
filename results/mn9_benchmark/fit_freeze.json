@@ -1,0 +1,50 @@
+{
+  "frozen_at_utc": "2026-12-17T19:41:29Z",
+  "protocol_sha256": "7acd7a0ac1c9a2624270106d9530d8dca9f254d21bf5932ba2653e238fbb8362",
+  "inputs": {
+    ".external/shiu/model.py": "fc45837d7122c6ce2a7f3f2f23c515992e4b232aadb919efabb72337fac88e4e",
+    ".external/shiu/figures.ipynb": "33cd73c0b4b4a291c51b7bab639c4fa28978e49e111ff0d6adbca5687addb84c",
+    "data/raw/shiu630/2023_03_23_completeness_630_final.csv": "e6b71e17671a9bdb05f55e4bc6774640a1418cb7a05125e0fc994ad40f9bfdfb",
+    "data/raw/shiu630/2023_03_23_connectivity_630_final.parquet": "94db8c650533bc36ffa3223f2e62325d5648b8d6bd31c3a4e1c804628c7557b3",
+    "data/processed/circuits/C4/neurons.csv": "dec65ba48c463962b839b27c8655494b483f79dc0438648fbfcb792f3d2a39dc",
+    "data/processed/circuits/C4/connections.parquet": "25d999ce071a8f6b0c934c30e10cedfa63d8e40ffa5619d36d5e49adf456b251"
+  },
+  "source_sha256": {
+    "src/mn9_protocol.py": "e4bfd9a4bd86c40737c1edef951869e4e1cd934841722186532f1f75dc639225",
+    "src/mn9_models.py": "fe3f32bb7b97bfd772e8c3d9999b0e094f95a88bacb53721bfa869a0c09cd5e2",
+    "src/mn9_metrics.py": "623af214ad1f847cde1c0dc013bb5e159458e75b52a04d1535482cfdd03c1d73",
+    "src/mn9_benchmark.py": "9922c527f6dad89be151c4d9186663d7e918a5ca34bd90a3ede06acec25eb849",
+    "experiments/mn9_model_worker.py": "13b220869137e0d2ee5af4808ec17d23b3d0f271daac6b0ca71f6d1d48b47d0b",
+    "experiments/mn9_benchmark.py": "068566c8a4e01c4efb82ffc24dd43ae9a26ef1a015cbe134bbe651ed029dc292",
+    "experiments/circuit_neural.py": "1ab62f3aad3b6cedb64a5e4bd88fe56b4d41644446798b3e848356564aef9edc",
+    "src/circuits.py": "69447c284f1290e77b56cce89c6a91b680a863f3a7d52893f89dce41787258ab",
+    "uv.lock": "443dac41249e6c9e2d154fecc344be40b7fed7acedca2dbfc85b459a8cd5458a",
+    "configs/neural/uv.lock": "b5c1bf80c77a0ef32e9983ae2895a9a0642527d20ebb5ce2812dd6b06f5f0f8f"
+  },
+  "frozen_files": {
+    "fitted_models.json": "2c91f3a09fc545b56425b293247fc8649de6c70dbb9025b440b94f7cff535f54",
+    "calibration_manifest.json": "d88a8501fd84ea70edd76f0489eeeb69b486b459c43f33e0f592c27aa2c9ab86"
+  },
+  "diagnostic_per_step_mean": {
+    "neu_sugar": [
+      0.334,
+      0.23675
+    ],
+    "neu_water": [
+      0.0025,
+      0.0
+    ]
+  },
+  "training_environment": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.11.14",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  }
+}

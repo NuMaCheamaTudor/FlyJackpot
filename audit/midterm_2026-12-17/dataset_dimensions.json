@@ -1,0 +1,200 @@
+[
+  {
+    "path": "data/raw/fafb783/annotations_v2.1.tsv",
+    "bytes": 27015208,
+    "rows": 139255,
+    "columns": 27,
+    "fields": [
+      "supervoxel_id",
+      "root_id",
+      "pos_x",
+      "pos_y",
+      "pos_z",
+      "soma_x",
+      "soma_y",
+      "soma_z",
+      "nucleus_id",
+      "flow",
+      "super_class",
+      "cell_class",
+      "cell_sub_class",
+      "cell_type",
+      "hemibrain_type",
+      "ito_lee_hemilineage",
+      "hartenstein_hemilineage",
+      "morphology_group",
+      "top_nt",
+      "top_nt_conf",
+      "known_nt",
+      "known_nt_source",
+      "side",
+      "nerve",
+      "vfb_id",
+      "fbbt_id",
+      "status"
+    ]
+  },
+  {
+    "path": "data/raw/fafb783/per_neuron_neuropil_count_pre_783.feather",
+    "bytes": 16853770,
+    "rows": 2781037,
+    "columns": 3,
+    "fields": [
+      "pre_pt_root_id",
+      "neuropil",
+      "count"
+    ]
+  },
+  {
+    "path": "data/raw/fafb783/proofread_connections_783.feather",
+    "bytes": 852022274,
+    "rows": 16847997,
+    "columns": 10,
+    "fields": [
+      "pre_pt_root_id",
+      "post_pt_root_id",
+      "neuropil",
+      "syn_count",
+      "gaba_avg",
+      "ach_avg",
+      "glut_avg",
+      "oct_avg",
+      "ser_avg",
+      "da_avg"
+    ]
+  },
+  {
+    "path": "data/raw/fafb783/proofread_root_ids_783.npy",
+    "bytes": 1114168,
+    "shape": [
+      139255
+    ],
+    "dtype": "uint64"
+  },
+  {
+    "path": "data/raw/reward_samples/odor_crossing_1.750000e+00.mat",
+    "bytes": 2504,
+    "variables": [
+      {
+        "name": "odor_crossing",
+        "shape": [
+          1,
+          136
+        ],
+        "type": "struct"
+      }
+    ]
+  },
+  {
+    "path": "data/raw/reward_samples/protocol.csv",
+    "bytes": 726,
+    "rows": 5,
+    "columns": 22,
+    "fields": [
+      "step",
+      " Mode(0==pause)",
+      " LED 1",
+      " LED 2",
+      " LED 3",
+      " LED 4",
+      " CHR_intesity(0-100)",
+      " pulseWidth(1~30000ms)",
+      " pulsePeriod(1~30000ms)",
+      " PulseNum",
+      " offTime(0-30000ms)",
+      "LED_delay(0-120s)",
+      " iterationNum",
+      " Valve 1",
+      " Valve 2",
+      " Valve 3",
+      " Valve 4",
+      " valve_delay(Sec)",
+      " valve_on_time(Sec)",
+      " duration(Sec)",
+      " Video",
+      " Video Name"
+    ]
+  },
+  {
+    "path": "data/raw/shiu630/2023_03_23_completeness_630_final.csv",
+    "bytes": 3057611,
+    "rows": 127400,
+    "columns": 2,
+    "fields": [
+      "Unnamed: 0",
+      "Completed"
+    ]
+  },
+  {
+    "path": "data/raw/shiu630/2023_03_23_connectivity_630_final.parquet",
+    "bytes": 86630944,
+    "rows": 14687178,
+    "columns": 8,
+    "fields": [
+      "Presynaptic_ID",
+      "Postsynaptic_ID",
+      "Presynaptic_Index",
+      "Postsynaptic_Index",
+      "Connectivity",
+      "Excitatory",
+      "Excitatory x Connectivity",
+      "__index_level_0__"
+    ]
+  },
+  {
+    "path": "data/raw/shiu630/annotations_v1.1.tsv",
+    "bytes": 21714061,
+    "rows": 128824,
+    "columns": 24,
+    "fields": [
+      "supervoxel_id",
+      "root_id",
+      "pos_x",
+      "pos_y",
+      "pos_z",
+      "soma_x",
+      "soma_y",
+      "soma_z",
+      "nucleus_id",
+      "flow",
+      "super_class",
+      "cell_class",
+      "cell_sub_class",
+      "cell_type",
+      "hemibrain_type",
+      "ito_lee_hemilineage",
+      "hartenstein_hemilineage",
+      "morphology_group",
+      "top_nt",
+      "top_nt_conf",
+      "side",
+      "nerve",
+      "fbbt_id",
+      "status"
+    ]
+  },
+  {
+    "path": "data/raw/shiu630/reference_sugarR.parquet",
+    "bytes": 948526,
+    "rows": 511566,
+    "columns": 4,
+    "fields": [
+      "t",
+      "trial",
+      "flywire_id",
+      "exp_name"
+    ]
+  },
+  {
+    "path": "data/raw/shiu630/reference_sugarR_100Hz.parquet",
+    "bytes": 557849,
+    "rows": 289073,
+    "columns": 4,
+    "fields": [
+      "t",
+      "trial",
+      "flywire_id",
+      "exp_name"
+    ]
+  }
+]

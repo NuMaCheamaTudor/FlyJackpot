@@ -1,0 +1,20 @@
+[
+  {
+    "run": "shiu100",
+    "events": 289390,
+    "trials": 30,
+    "status": "PASS"
+  },
+  {
+    "run": "shiu150",
+    "events": 409401,
+    "trials": 30,
+    "status": "PASS"
+  },
+  {
+    "run": "local/shiu_probe",
+    "events": 13698,
+    "trials": 1,
+    "status": "PASS"
+  }
+]

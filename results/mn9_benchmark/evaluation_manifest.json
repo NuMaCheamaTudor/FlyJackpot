@@ -1,0 +1,21 @@
+{
+  "fit_freeze_sha256": "abe6d2c57de35a05522b6a7fafd02cc9f2e3a615a7751fa279667debb843e6e8",
+  "protocol_sha256": "7acd7a0ac1c9a2624270106d9530d8dca9f254d21bf5932ba2653e238fbb8362",
+  "completed_at_utc": "2026-12-17T19:46:44Z",
+  "counts": {
+    "train": 30,
+    "validation": 15,
+    "test": 15
+  },
+  "artifacts": {
+    "case_manifest.csv": "1b1f73487ec1e56bc3269d3366954ed17e8b971b99f383ea06c8d555df8337d8",
+    "stimulus_pulses.csv.gz": "016806f646fe2312705b136ad7b6deded8873878649e8b105bff7e73e2e1e0f9",
+    "mn9_events.csv.gz": "13c624bd7b68527e45e2d576fb826afc052481c785e9bec90f347c2f81c46041",
+    "counts_5ms.csv.gz": "a3b3ae0447c6681c77fbf9cf0b4165c6bf553c9680c016af18d8db9e1f181e5e",
+    "trial_metrics.csv": "f58e8d96b9701463be2477bd6bb4552a2b8c5bb224f112afab3bda4c3f6251f1",
+    "onsets.csv": "7225f0078da8fcf957feb08c964f598833d69758bd3a4a4e916a40a6b226921c",
+    "summary.csv": "5a6b365a4cc2d99520e74523a416684d39a86854bbe8edb8e71cfeff42d69342",
+    "paired_vs_m1.csv": "293f74db051e43aa57f9d6065f1a49d7a2dfc2d516a0fe20eeebeda7b3834cd2",
+    "reference_runtime.csv": "375ef682617e675ff70897ece1305f6f6de2329c011fe3a82adeafc6fafa5316"
+  }
+}

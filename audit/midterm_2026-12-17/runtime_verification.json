@@ -1,0 +1,16 @@
+{
+  "existing_tests": {
+    "passed": 23,
+    "skipped": 0,
+    "warnings": 14,
+    "seconds": 46.61,
+    "launcher": ".venv/bin/mjpython",
+    "native": true
+  },
+  "sandbox_mjpython_exit_code": 134,
+  "fresh_sensory_mjpython_exit_code": 134,
+  "fresh_sensory_mjpython_error": "NSWindow should only be instantiated on the main thread",
+  "fresh_sensory_python_exit_code": 0,
+  "fresh_sensory_python_status": "PASS",
+  "sensory_observations_exactly_match_saved": true
+}
