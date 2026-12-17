@@ -1,0 +1,9 @@
+{
+  "trials": 60,
+  "exact_stimulus_files_reconstructed": 60,
+  "count_series_checked": 360,
+  "test_scores_checked": 75,
+  "aggregate_and_paired_rows_checked": 288,
+  "stimulus_design_sha256": "5830ac7ceb62d93389d2cd312b8a7e3e917b9a2d3c768144805f3cde73355388",
+  "from_tracked_artifacts": true
+}
