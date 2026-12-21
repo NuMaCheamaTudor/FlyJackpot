@@ -1,0 +1,29 @@
+{
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "brian2": "2.5.1",
+  "graph": [
+    127400,
+    14687178
+  ],
+  "threads": 1,
+  "flags": [
+    "-O3",
+    "-std=c++11",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "sim_seconds": 1.0,
+  "setup_s": 1.1913008330000139,
+  "codegen_compilation_s": 6.398842208999895,
+  "executable_wall_s": 2.414168416999928,
+  "engine_reported_s": 1.73764,
+  "largest_child_peak_rss_bytes": 814219264,
+  "exact_frozen_spikes": true,
+  "spike_sha256": "638adf7f98c5d94d9d9fef82adf262767e22a1db08e7cd4b3933133f784fc325",
+  "spikes": 9609,
+  "exact_terminal_state": false,
+  "terminal_state_sha256": "87cc0c615bb41571b88695e000ff32529c67c9692de517003d1581fce0a8e2d8",
+  "prescribed_pulse_sha256": "7c3ee57b25620ea23faf98add7083a74f448575f99c0dec2360ddd858dbf886d",
+  "interactive_io": false,
+  "deterministic_checkpoint_validated": false
+}

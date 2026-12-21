@@ -1,0 +1,156 @@
+{
+  "replay": {
+    "recordings": [
+      "sweep5.npz",
+      "sweep10.npz",
+      "sweep20.npz"
+    ],
+    "common_tick_count": 51,
+    "exact_all_spike_ids_and_ticks": true,
+    "exact_mujoco_state_at_common_ticks": true,
+    "exact_terminal_c0_state": true,
+    "profiles": [
+      {
+        "window_ms": 5,
+        "ticks": 10000,
+        "wall_s": 19.794239750000088,
+        "latency": {
+          "brain": {
+            "sum_s": 2.7642584979989806,
+            "p50_ms": 13.601416500023333,
+            "p95_ms": 15.414102400040969
+          },
+          "physics": {
+            "sum_s": 19.749868248996336,
+            "p50_ms": 96.85647900005279,
+            "p95_ms": 125.76932645038133
+          },
+          "bridge": {
+            "sum_s": 0.03350258600721645,
+            "p50_ms": 0.163250000014159,
+            "p95_ms": 0.21880334988964018
+          },
+          "window": {
+            "sum_s": 19.78339275600456,
+            "p50_ms": 97.039062499789,
+            "p95_ms": 125.92090900002395
+          }
+        },
+        "recording_latency": {
+          "sum_s": 0.0028712939993056352,
+          "p50_ms": 0.011624999842752004,
+          "p95_ms": 0.024583999675087398
+        },
+        "simulation_seconds_per_wall_second": 0.05051974779683042,
+        "postwarm_rss_growth": {
+          "host": {
+            "first_bytes": 664600576,
+            "peak_bytes": 666648576,
+            "fraction": 0.0030815501429839465
+          },
+          "brain": {
+            "first_bytes": 1027964928,
+            "peak_bytes": 1028112384,
+            "fraction": 0.0001434445825763131
+          }
+        }
+      },
+      {
+        "window_ms": 10,
+        "ticks": 10000,
+        "wall_s": 20.57005845799995,
+        "latency": {
+          "brain": {
+            "sum_s": 2.6062344239994673,
+            "p50_ms": 25.120375499909642,
+            "p95_ms": 28.075687800151172
+          },
+          "physics": {
+            "sum_s": 20.54027579599733,
+            "p50_ms": 199.69208299994534,
+            "p95_ms": 269.60654020008405
+          },
+          "bridge": {
+            "sum_s": 0.0236337820024346,
+            "p50_ms": 0.23089499973139027,
+            "p95_ms": 0.30808715007424325
+          },
+          "window": {
+            "sum_s": 20.56392087500035,
+            "p50_ms": 199.94085400003314,
+            "p95_ms": 269.83179309982
+          }
+        },
+        "recording_latency": {
+          "sum_s": 0.00183608800307411,
+          "p50_ms": 0.014334000297822058,
+          "p95_ms": 0.02700000004551839
+        },
+        "simulation_seconds_per_wall_second": 0.04861434895976621,
+        "postwarm_rss_growth": {
+          "host": {
+            "first_bytes": 635191296,
+            "peak_bytes": 636747776,
+            "fraction": 0.0024504114111789654
+          },
+          "brain": {
+            "first_bytes": 1058111488,
+            "peak_bytes": 1058242560,
+            "fraction": 0.00012387352513076877
+          }
+        }
+      },
+      {
+        "window_ms": 20,
+        "ticks": 10000,
+        "wall_s": 20.902697624999746,
+        "latency": {
+          "brain": {
+            "sum_s": 2.473668833000829,
+            "p50_ms": 47.676374500042584,
+            "p95_ms": 57.669272550083406
+          },
+          "physics": {
+            "sum_s": 20.882216955999866,
+            "p50_ms": 401.8430210001043,
+            "p95_ms": 546.4021598999577
+          },
+          "bridge": {
+            "sum_s": 0.01691313000037553,
+            "p50_ms": 0.33545899987075245,
+            "p95_ms": 0.44179810001878644
+          },
+          "window": {
+            "sum_s": 20.89913712400039,
+            "p50_ms": 402.2375834997547,
+            "p95_ms": 546.7509249999238
+          }
+        },
+        "recording_latency": {
+          "sum_s": 0.0011283369985903846,
+          "p50_ms": 0.015458999769180082,
+          "p95_ms": 0.03604199991968926
+        },
+        "simulation_seconds_per_wall_second": 0.04784071500914763,
+        "postwarm_rss_growth": {
+          "host": {
+            "first_bytes": 663322624,
+            "peak_bytes": 664551424,
+            "fraction": 0.0018524922195326532
+          },
+          "brain": {
+            "first_bytes": 1067810816,
+            "peak_bytes": 1067859968,
+            "fraction": 4.6030625709736483e-05
+          }
+        }
+      }
+    ]
+  },
+  "faults": {
+    "invalid_id_rejected_by_real_worker": true,
+    "saturated_motor_clamped_at_commit_and_held_next_window": true,
+    "injected_gym_termination_stopped_both_engines_at_last_commit": true,
+    "transport_timeout_injected_by": "pytest tests/test_phase31_bridge.py"
+  }
+}

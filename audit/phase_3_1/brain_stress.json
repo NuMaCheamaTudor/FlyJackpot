@@ -1,0 +1,18 @@
+{
+  "seconds": 20.0,
+  "window_ticks": 200,
+  "warmup_seconds": 2.0,
+  "final_tick": 200000,
+  "spike_events": 197682,
+  "duplicate_events": 0,
+  "finite_at_each_boundary": true,
+  "elapsed_s": 53.6509189999997,
+  "sim_seconds_per_wall_second": 0.37278019412864316,
+  "p50_step_ms": 51.15583299971149,
+  "p95_step_ms": 62.07027920006565,
+  "warm_rss_bytes": 961331200,
+  "max_postwarm_rss_bytes": 961658880,
+  "last_rss_bytes": 766590976,
+  "max_postwarm_rss_growth_fraction": 0.00034086067319982955,
+  "max_postwarm_rss_growth_under_10_percent": true
+}

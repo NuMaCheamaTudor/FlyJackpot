@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1:-}" in
+    simulate) shift; export MUJOCO_GL=${MUJOCO_GL:-disable} MPLBACKEND=${MPLBACKEND:-Agg} MPLCONFIGDIR=${MPLCONFIGDIR:-"$PWD/.cache/matplotlib"}; exec .venv/bin/python -m src.phase31.simulate "$@" ;;
+    replay) shift; exec .venv/bin/mjpython -m src.phase31.replay "$@" ;;
+    *) printf '%s\n' 'Usage: ./phase31 simulate --output RECORDING.npz [--duration 10 --window-ms 20 --verify-restart]' '       ./phase31 replay RECORDING.npz --output VIDEO.mp4'; exit 2 ;;
+esac

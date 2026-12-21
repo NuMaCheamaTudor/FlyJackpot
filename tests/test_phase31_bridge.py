@@ -108,7 +108,7 @@ def test_worker_timeout_kills_transport_and_does_not_commit():
 import json, sys, time
 r = json.loads(sys.stdin.readline())
 print(json.dumps(dict(v=1, op='start', episode=r['episode'], ok=True,
-                      neurons=127400, connections=14687178, tick=0)), flush=True)
+                      neurons=127400, connections=14687178, tick=0, dt_s=.0001)), flush=True)
 sys.stdin.readline()
 time.sleep(30)
 """]
@@ -118,3 +118,17 @@ time.sleep(30)
             bridge.step(50, [], (1, 1))
         assert worker.process.poll() is not None
         assert bridge.tick == 0
+
+
+def test_transport_write_timeout_if_worker_stops_reading():
+    command = [sys.executable, "-u", "-c", """
+import json, sys, time
+r = json.loads(sys.stdin.readline())
+print(json.dumps(dict(v=1, op='start', episode=r['episode'], ok=True,
+                      neurons=127400, connections=14687178, tick=0, dt_s=.0001)), flush=True)
+time.sleep(30)
+"""]
+    with LocalBrain(command=command, timeout_s=.08) as worker:
+        with pytest.raises(BridgeFault, match="write timeout"):
+            worker.send("step", data="x" * (1024 * 1024))
+        assert worker.failed

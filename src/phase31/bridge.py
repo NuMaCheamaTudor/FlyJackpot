@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 from queue import Empty, Queue
 import shutil
+import select
 import subprocess
 import threading
 import time
@@ -42,12 +43,14 @@ class LocalBrain:
         self.timeout_s = timeout_s
         self.pending = None
         self.failed = False
+        self.closed = False
         self.inbox = Queue()
         python = os.environ.get("FLYJACKPOT_BRIAN_PYTHON",
                                 str(ROOT / "configs/neural/.venv/bin/python"))
         args = command or [python, "-m", "src.phase31.worker"]
         self.process = subprocess.Popen(args, cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                         stderr=log, bufsize=-1)
+        os.set_blocking(self.process.stdin.fileno(), False)
         self.reader = threading.Thread(target=self._read, daemon=True)
         self.reader.start()
         try:
@@ -55,7 +58,7 @@ class LocalBrain:
                       refractory_free=list(refractory_free))
             self.hello = self.receive()
             if ((self.hello.get("neurons"), self.hello.get("connections")) != GRAPH
-                    or self.hello.get("tick") != 0):
+                    or self.hello.get("tick") != 0 or self.hello.get("dt_s") != TICK_S):
                 raise BridgeFault("worker did not initialize unmodified full C0 at tick zero")
         except BaseException:
             self.close()
@@ -83,12 +86,24 @@ class LocalBrain:
         if len(data) > MAX_FRAME:
             raise BridgeFault("oversized request")
         started = time.perf_counter()
-        self.pending = (op, started + (timeout_s or self.timeout_s))
+        deadline = started + (timeout_s or self.timeout_s)
+        self.pending = (op, deadline)
+        fd = self.process.stdin.fileno()
+        remaining = memoryview(data)
         try:
-            self.process.stdin.write(data)
-            self.process.stdin.flush()
-        except (OSError, ValueError) as exc:
+            while remaining:
+                available = deadline - time.perf_counter()
+                if available <= 0 or not select.select([], [fd], [], available)[1]:
+                    raise BridgeFault(f"brain {op} write timeout")
+                try:
+                    written = os.write(fd, remaining)
+                except BlockingIOError:
+                    continue
+                remaining = remaining[written:]
+        except (OSError, ValueError, BridgeFault) as exc:
             self.failed = True
+            if isinstance(exc, BridgeFault):
+                raise
             raise BridgeFault("brain write failed") from exc
 
     def receive(self):
@@ -122,7 +137,9 @@ class LocalBrain:
             self.pending = None
 
     def close(self):
-        self.failed = True
+        if self.closed:
+            return
+        self.closed = self.failed = True
         if self.process.poll() is None:
             self.process.terminate()
             try:
@@ -217,7 +234,8 @@ class Lockstep:
             physics_s = time.perf_counter() - physics_start
             reply = self.brain.receive()
             wait_end = time.perf_counter()
-            if tuple(reply.get(k) for k in ("seq", "start", "end")) != (self.seq, start, end):
+            identity = tuple(reply.get(k) for k in ("seq", "start", "end"))
+            if any(type(value) is not int for value in identity) or identity != (self.seq, start, end):
                 raise BridgeFault("stale, duplicate, or noncontiguous step reply")
             if reply.get("finite") is not True or self.body.tick != end:
                 raise BridgeFault("nonfinite brain state or body tick drift")

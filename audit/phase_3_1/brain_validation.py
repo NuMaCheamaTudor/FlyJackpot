@@ -151,6 +151,37 @@ def invoke(*args):
     return json.loads(subprocess.check_output([sys.executable, "-m", __spec__.name, *args], cwd=ROOT, text=True))
 
 
+def stress(seconds):
+    """Run sustained native activity and inspect RSS after a two-second warmup."""
+    brain = Brain(seed=0, mode="sugar100")
+    process = psutil.Process()
+    warm_tick = 20_000
+    stop = int(round(seconds / DT))
+    if seconds <= warm_tick * DT or stop % 200:
+        raise ValueError("Stress must last more than 2 s and use integral 20 ms windows")
+    samples, times = [], []
+    events = 0
+    began = time.perf_counter()
+    for _, end in windows("200", stop=stop):
+        row = brain.advance(end)
+        assert len(set(zip(row["ticks"], row["ids"]))) == len(row["ids"])
+        events += len(row["ids"])
+        times.append(row["brain_s"])
+        if end >= warm_tick:
+            samples.append(process.memory_info().rss)
+    elapsed = time.perf_counter() - began
+    growth = (max(samples) - samples[0]) / samples[0]
+    return {"seconds": seconds, "window_ticks": 200, "warmup_seconds": warm_tick * DT,
+            "final_tick": brain.tick, "spike_events": events, "duplicate_events": 0,
+            "finite_at_each_boundary": True, "elapsed_s": elapsed,
+            "sim_seconds_per_wall_second": seconds / elapsed,
+            "p50_step_ms": 1000 * float(np.quantile(times, 0.50)),
+            "p95_step_ms": 1000 * float(np.quantile(times, 0.95)),
+            "warm_rss_bytes": samples[0], "max_postwarm_rss_bytes": max(samples),
+            "last_rss_bytes": samples[-1], "max_postwarm_rss_growth_fraction": growth,
+            "max_postwarm_rss_growth_under_10_percent": growth <= 0.10}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=HERE / "brain_validation.json")
@@ -158,7 +189,12 @@ def main():
     parser.add_argument("--schedule")
     parser.add_argument("--restart", choices=("store", "restore"))
     parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--stress", type=float, metavar="SECONDS")
     args = parser.parse_args()
+    if args.stress:
+        summary = stress(args.stress)
+        args.output.write_text(json.dumps(summary, indent=2) + "\n")
+        return int(not summary["max_postwarm_rss_growth_under_10_percent"])
     if args.restart:
         print(json.dumps(restart(args.restart, args.checkpoint)))
         return
@@ -186,4 +222,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
