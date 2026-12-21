@@ -1,0 +1,77 @@
+{
+  "format": "flyjackpot-phase31-v1",
+  "mode": "Scripted CPG + recorded C0",
+  "graph": {
+    "neurons": 127400,
+    "connections": 14687178
+  },
+  "ticks": 100000,
+  "dt_s": 0.0001,
+  "window_ms": 20,
+  "frames": 501,
+  "windows": 500,
+  "spikes": 30494,
+  "lost_or_suppressed_pulses": 0,
+  "duplicate_spikes": 0,
+  "acknowledged_pulses": 9768,
+  "tick_drift": 0,
+  "invalid_motors": 0,
+  "nonfinite_states": 0,
+  "saturated_commands": 0,
+  "initialization_s": 3.3367869169999267,
+  "checkpoint_s": 0.025177125000027445,
+  "wall_s": 204.78838754199978,
+  "simulation_seconds_per_wall_second": 0.0488308937827303,
+  "latency": {
+    "brain": {
+      "sum_s": 23.945097009994925,
+      "p50_ms": 45.95081249999566,
+      "p95_ms": 58.55510145001972
+    },
+    "physics": {
+      "sum_s": 204.644680318994,
+      "p50_ms": 399.1652295001131,
+      "p95_ms": 532.073044399783
+    },
+    "bridge": {
+      "sum_s": 0.08802427500199883,
+      "p50_ms": 0.10114549991158128,
+      "p95_ms": 0.3788815997495474
+    },
+    "window": {
+      "sum_s": 204.7327618679983,
+      "p50_ms": 399.3201455000417,
+      "p95_ms": 532.1653756499927
+    }
+  },
+  "recording_latency": {
+    "sum_s": 0.00830145100030677,
+    "p50_ms": 0.012792000006811577,
+    "p95_ms": 0.02491700001883146
+  },
+  "postwarm_rss_growth": {
+    "host": {
+      "first_bytes": 280625152,
+      "peak_bytes": 281001984,
+      "fraction": 0.0013428304530593849
+    },
+    "brain": {
+      "first_bytes": 528531456,
+      "peak_bytes": 529776640,
+      "fraction": 0.0023559316779813155
+    }
+  },
+  "restart": {
+    "requested": true,
+    "checkpoint_tick": 50000,
+    "exact_spikes_and_all_recorded_body_states": true,
+    "exact_terminal_c0_state": true,
+    "exact_commands_and_sensory_frames": true,
+    "suffix_ticks": 50000,
+    "restart_and_replay_s": 109.27017595799998
+  },
+  "final_state_sha256": "bd3880e816b164567f382fdf2e2b32c0dc5180dea0aeef78e5ba01fefb2c2479",
+  "terminal_c0_state_sha256": "f9cb1069f1263f229254d1dc7ee6ff9cf12213ad897448904c9bc9d27efd8898",
+  "spike_stream_sha256": "e803c834796eff70450b9de181fa1a958b7e7d67051a139f34d059a713d46dc6",
+  "pose_stream_sha256": "b8d0eb2210afd83258a1f6639f15c15e6c6ff2cc31177a104a1e8326ef5b5ee7"
+}

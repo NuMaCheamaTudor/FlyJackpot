@@ -8,8 +8,10 @@ import json
 import math
 import os
 from pathlib import Path
+import resource
 import shutil
 import subprocess
+import sys
 import time
 
 os.environ.setdefault("MPLBACKEND", "Agg")
@@ -327,6 +329,7 @@ def render(recording_path, output, camera="montage", fps=60, speed=1.0, preview=
         body.close()
         tmp.unlink(missing_ok=True)
     elapsed = time.perf_counter() - started
+    rss_scale = 1 if sys.platform == "darwin" else 1024
     return {
         "recording_sha256": sha(recording_path), "mp4_sha256": sha(output), "frames": len(indices),
         "recording_manifest_verified": recording.manifest_verified,
@@ -336,6 +339,9 @@ def render(recording_path, output, camera="montage", fps=60, speed=1.0, preview=
         "frame_tick_sha256": hashlib.sha256(np.asarray(footage_ticks, dtype="<i8").tobytes()).hexdigest(),
         "spike_events": len(recording.spike_ids), "stimulus_events": len(recording.stimulus_ticks),
         "mode": recording.mode, "wall_s": elapsed, "video_frames_per_wall_s": len(indices) / elapsed,
+        "sim_seconds_per_render_wall_second": recording.ticks[-1] * TICK_SECONDS / elapsed,
+        "replay_peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * rss_scale,
+        "encoder_peak_rss_bytes": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss * rss_scale,
         "profile": {str(name): {"total_s": float(np.sum(values)),
                                  "p50_ms": 1000 * float(np.quantile(values, 0.5)),
                                  "p95_ms": 1000 * float(np.quantile(values, 0.95))}

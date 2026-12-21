@@ -1,0 +1,13 @@
+{
+  "ticks": 100000,
+  "spike_count": 30494,
+  "pulse_count": 9768,
+  "exact_monolithic_spike_and_pulse_ledgers": true,
+  "terminal_c0_state_sha256": "f9cb1069f1263f229254d1dc7ee6ff9cf12213ad897448904c9bc9d27efd8898",
+  "monolithic_wall_s_with_init": 23.078018208999765,
+  "unique_tarsal_contact_edges": 776,
+  "max_contact_sampling_lag_ticks": 199,
+  "duplicate_tarsal_contact_edges": 0,
+  "recording_sha256": "ffc62a0efbf397916d4e64662d310d1b5ae33ed2d2ab0f63db1bb7eda2740bd3",
+  "window_ledger_sha256": "ffc0c4e7ffe169bf6913b7eebc592ee1a3cdeaba35b56e25a9fb5eacd3d12c84"
+}

@@ -1,0 +1,43 @@
+{
+  "recording_sha256": "ffc62a0efbf397916d4e64662d310d1b5ae33ed2d2ab0f63db1bb7eda2740bd3",
+  "mp4_sha256": "c6a657e6a7b46771297ad4feae9e54445df62c2d0cf191b0cd2daade1470908e",
+  "frames": 501,
+  "recording_manifest_verified": true,
+  "fps": 50,
+  "playback_speed": 1.0,
+  "views": [
+    "close",
+    "top",
+    "tracking"
+  ],
+  "body_sample_count": 501,
+  "first_frame_tick": 0,
+  "last_frame_tick": 100000,
+  "distinct_frame_ticks": 501,
+  "frame_tick_sha256": "7e2a9856e1838762ada3a2b00920cddfb18361123198bf1639a8795ce4f21460",
+  "spike_events": 30494,
+  "stimulus_events": 784,
+  "mode": "Scripted CPG + recorded C0",
+  "wall_s": 7.526999541999885,
+  "video_frames_per_wall_s": 66.5603866726006,
+  "sim_seconds_per_render_wall_second": 1.3285506321876368,
+  "replay_peak_rss_bytes": 1056538624,
+  "encoder_peak_rss_bytes": 175751168,
+  "profile": {
+    "physics_state_render": {
+      "total_s": 5.044069753002077,
+      "p50_ms": 9.69783299979099,
+      "p95_ms": 12.596916999882524
+    },
+    "hud": {
+      "total_s": 1.8205904930009638,
+      "p50_ms": 3.4875000001193257,
+      "p95_ms": 4.313459000059083
+    },
+    "encoder_pipe": {
+      "total_s": 0.32893545999922935,
+      "p50_ms": 0.6002079999234411,
+      "p95_ms": 0.8791669997663121
+    }
+  }
+}
