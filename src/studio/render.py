@@ -240,13 +240,15 @@ def preset_camera(preset, pos, heading, t=0.0, base=None):
     """Camera parameters for a named preset (shared by export; mirrored in JS)."""
     base = base or {}
     x, y = float(pos[0]), float(pos[1])
+    z = float(pos[2]) if len(pos) > 2 and math.isfinite(float(pos[2])) else 0.9
     behind = math.degrees(heading)  # MuJoCo azimuth = viewing direction
     if preset == "top":
         return {"azimuth": 90.0, "elevation": -89.9, "distance": base.get("distance", 30.0),
                 "lookat": [x, y, 0.0]}
     if preset == "close":
         return {"azimuth": math.degrees(heading) + 145, "elevation": -18.0, "distance": 4.2,
-                "lookat": [x + 0.7 * math.cos(heading), y + 0.7 * math.sin(heading), 0.5]}
+                "lookat": [x + 0.7 * math.cos(heading), y + 0.7 * math.sin(heading),
+                           max(0.5, z - 0.4)]}
     if preset == "orbit":
         return {"azimuth": base.get("azimuth", 135.0) + 12.0 * t, "elevation": -32.0,
                 "distance": base.get("distance", 14.0), "lookat": [x, y, 0.3]}

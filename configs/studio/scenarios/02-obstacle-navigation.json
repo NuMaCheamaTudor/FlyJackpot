@@ -2,7 +2,7 @@
   "schema": "flyjackpot-studio-scenario-v1",
   "id": "obstacle-navigation",
   "name": "Obstacle navigation",
-  "description": "A slalom of pillars and blocks between three waypoints. The scripted controller steers with a potential field (goal attraction + obstacle repulsion) and stops briefly at each waypoint.",
+  "description": "A slalom of pillars and blocks between three waypoints. The scripted controller heads for each waypoint, follows obstacle boundaries on a committed side when something blocks the way, and stops briefly at each waypoint.",
   "expected_behavior": "Avoidance manoeuvres near obstacles, brief stops at intermediate waypoints, resumption toward the next one.",
   "seed": 5,
   "duration_s": 4.0,
