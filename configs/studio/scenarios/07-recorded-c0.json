@@ -1,0 +1,13 @@
+{
+  "schema": "flyjackpot-studio-scenario-v1",
+  "id": "recorded-c0",
+  "name": "Recorded full-C0 playback (Phase 3.1)",
+  "description": "Read-only replay of the verified Phase 3.1 integrated episode: 10 s of FlyGym physics in lockstep with the full C0 model (127,400 neurons, 14,687,178 connections). The body was driven by a scripted CPG schedule; the brain received frozen published stimulus pulses. Spikes did not steer the body.",
+  "expected_behavior": "Straight walking with scripted gait-amplitude changes; synchronized recorded population spike counts and runtime measurements.",
+  "seed": 0,
+  "duration_s": 10.0,
+  "arena": {"half_size_mm": [20, 20], "walls": false},
+  "controller": {"mode": "recorded-c0"},
+  "recording": "results/phase31/integrated20.npz",
+  "accent": "#ff7b72"
+}

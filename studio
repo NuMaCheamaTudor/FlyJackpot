@@ -1,0 +1,29 @@
+#!/bin/sh
+# FlyJackpot Research Studio launcher.
+#   ./studio                      start the application and open it in the browser
+#   ./studio serve [--port N]     start the server only
+#   ./studio run SCENARIO...      compute scenarios headlessly into saved episodes
+#   ./studio export EPISODE --output FILE.mp4 [--camera cinematic]
+set -eu
+cd "$(dirname "$0")"
+export PYTHONPATH="$PWD" MPLBACKEND=Agg MPLCONFIGDIR="$PWD/.cache/matplotlib"
+PY=.venv/bin/python
+[ -x "$PY" ] || { echo "Missing .venv: run 'uv sync --locked' first (see README)." >&2; exit 1; }
+case "${1:-open}" in
+    open)
+        shift 2>/dev/null || true
+        PORT=8765
+        "$PY" -m src.studio.server --port "$PORT" "$@" &
+        SERVER=$!
+        trap 'kill $SERVER 2>/dev/null' INT TERM
+        for _ in $(seq 1 120); do
+            curl -sf "http://127.0.0.1:$PORT/api/state" >/dev/null 2>&1 && break
+            sleep 0.5
+        done
+        open "http://127.0.0.1:$PORT/?scenario=multi-object" 2>/dev/null || true
+        wait $SERVER ;;
+    serve) shift; exec "$PY" -m src.studio.server "$@" ;;
+    run) shift; exec "$PY" -m src.studio.cli "$@" ;;
+    export) shift; exec "$PY" -m src.studio.export "$@" ;;
+    *) sed -n '2,6p' "$0"; exit 2 ;;
+esac

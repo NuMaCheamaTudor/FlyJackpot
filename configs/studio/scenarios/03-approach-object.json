@@ -1,0 +1,23 @@
+{
+  "schema": "flyjackpot-studio-scenario-v1",
+  "id": "approach-object",
+  "name": "Approach a virtual object",
+  "description": "A single bead off to the side. The scripted forage controller turns toward it, slows on the final approach and stops at a fixed distance.",
+  "expected_behavior": "An initial turn toward the bead, deceleration, a full stop within ~1 mm of its surface and a short diagnostic probe.",
+  "seed": 1,
+  "duration_s": 2.2,
+  "arena": {"half_size_mm": [12, 12], "walls": true, "terrain": "flat",
+            "floor_rgb": [0.25, 0.30, 0.38], "floor_rgb2": [0.31, 0.36, 0.45]},
+  "start": {"x": -4, "y": -3, "heading_deg": 0},
+  "objects": [
+    {"id": "bead", "kind": "bead", "x": 2.5, "y": 2.5, "size": 0.45}
+  ],
+  "controller": {"mode": "scripted-forage", "targets": ["bead"], "probe_s": 0.5},
+  "validation": [
+    {"check": "interactions", "min": 1},
+    {"check": "stopped", "min_s": 0.25},
+    {"check": "modes", "include": ["approach", "stop", "probe"]},
+    {"check": "no_flip"}
+  ],
+  "accent": "#5aa0fa"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "flyjackpot-studio-scenario-v1",
+  "id": "randomized-layout",
+  "name": "Randomized arena layout",
+  "description": "Obstacles and two probe targets are placed by a seeded generator on pebble terrain. Changing the seed changes the layout deterministically; the same seed always gives the same layout and episode.",
+  "expected_behavior": "Avoidance among randomly placed obstacles, walking over low pebbles, approaches to generated targets.",
+  "seed": 11,
+  "duration_s": 4.0,
+  "arena": {"half_size_mm": [14, 14], "walls": true, "terrain": "pebbles",
+            "floor_rgb": [0.33, 0.33, 0.30], "floor_rgb2": [0.38, 0.38, 0.35]},
+  "start": {"x": 0, "y": 0, "heading_deg": 90},
+  "random_layout": {"obstacles": 7, "targets": 2, "min_gap_mm": 2.0, "keep_clear_mm": 4.0},
+  "controller": {"mode": "scripted-forage", "probe_s": 0.5},
+  "validation": [
+    {"check": "path_length", "min_mm": 5},
+    {"check": "no_flip"}, {"check": "in_arena"}
+  ],
+  "accent": "#c792ea"
+}

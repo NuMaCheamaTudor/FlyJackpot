@@ -1,0 +1,23 @@
+{
+  "schema": "flyjackpot-studio-scenario-v1",
+  "id": "stop-and-probe",
+  "name": "Stop and interact (diagnostic probe)",
+  "description": "A short post straight ahead. The fly approaches, stops, performs an explicitly scripted diagnostic foreleg probe (tapping animation) on the post, then turns around and walks away.",
+  "expected_behavior": "Approach, stop, foreleg probe with recorded foreleg-object contacts, a pivot away and resumed walking.",
+  "seed": 2,
+  "duration_s": 3.0,
+  "arena": {"half_size_mm": [12, 12], "walls": true, "terrain": "flat",
+            "floor_rgb": [0.36, 0.30, 0.33], "floor_rgb2": [0.42, 0.35, 0.39]},
+  "start": {"x": -3, "y": 0, "heading_deg": 0},
+  "objects": [
+    {"id": "post", "kind": "post", "x": 2.2, "y": 0.0, "size": 0.4, "height": 0.25}
+  ],
+  "controller": {"mode": "scripted-forage", "targets": ["post"], "probe_s": 1.0},
+  "validation": [
+    {"check": "interactions", "min": 1},
+    {"check": "probe_contact", "min": 1},
+    {"check": "modes", "include": ["approach", "stop", "probe", "resume"]},
+    {"check": "no_flip"}
+  ],
+  "accent": "#ffd23f"
+}

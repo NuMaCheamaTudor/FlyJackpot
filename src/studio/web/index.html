@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyJackpot Research Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">FlyJackpot <span>Research Studio</span></div>
+  <div id="provenance" class="badge muted" title="Where the data on screen comes from">NO EPISODE</div>
+  <div id="episode-title" class="episode-title">—</div>
+  <div class="spacer"></div>
+  <div id="sysinfo" class="sysinfo">—</div>
+</header>
+
+<main id="layout">
+  <!-- ============================ LEFT: scenarios & configuration -->
+  <aside id="left" class="panel">
+    <section>
+      <h2>Scenarios</h2>
+      <div id="scenario-list" class="scenario-list"></div>
+    </section>
+    <section id="scenario-detail">
+      <h3 id="sc-name">—</h3>
+      <div id="sc-controller" class="controller-tag">—</div>
+      <p id="sc-desc" class="small"></p>
+      <p class="small"><b>Expected software behaviour.</b> <span id="sc-expected"></span></p>
+    </section>
+    <section id="config">
+      <h2>Experiment configuration</h2>
+      <div class="row">
+        <label>Seed <input id="cfg-seed" type="number" min="0" step="1"></label>
+        <button id="cfg-seed-rand" class="icon" title="Random seed">⟳</button>
+        <label>Duration (s) <input id="cfg-duration" type="number" min="0.1" max="30" step="0.1"></label>
+      </div>
+      <div class="editor-head">
+        <span>Arena layout</span>
+        <span id="layout-hash" class="mono small muted"></span>
+      </div>
+      <div class="tools" id="tools">
+        <button data-tool="select" class="active" title="Drag the fly start marker">Start</button>
+        <button data-tool="bead" title="Add a bead (probe target)">+ Bead</button>
+        <button data-tool="post" title="Add a post (probe target)">+ Post</button>
+        <button data-tool="pillar" title="Add a pillar (obstacle)">+ Pillar</button>
+        <button data-tool="block" title="Add a block (obstacle)">+ Block</button>
+        <button data-tool="patch" title="Add a floor patch (visual)">+ Patch</button>
+        <button data-tool="remove" title="Click an object to remove it">Remove</button>
+      </div>
+      <canvas id="editor" width="560" height="560"></canvas>
+      <div class="small muted" id="editor-help">Click to place objects; probe targets are visited in placement order.</div>
+      <div id="cfg-error" class="error hidden"></div>
+      <div class="row buttons">
+        <button id="btn-start" class="primary" title="Run this configuration live (physics computed now)">▶ Start</button>
+        <button id="btn-reset" title="Reset configuration, layout and camera to the scenario defaults">Reset</button>
+      </div>
+    </section>
+    <section>
+      <h2>Saved simulations</h2>
+      <div id="episode-list" class="episode-list"></div>
+      <div class="row">
+        <input id="load-path" placeholder="results/local/studio/episodes/<id>  or  .npz">
+        <button id="btn-load">Load</button>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ============================ CENTER: viewport -->
+  <section id="center">
+    <div id="viewport">
+      <img id="frame" alt="3D viewport" draggable="false">
+      <div id="hud-top">
+        <div id="hud-time" class="hud-time">0.000 s</div>
+        <div id="hud-mode" class="mode-chip">—</div>
+        <div id="hud-label" class="hud-label"></div>
+      </div>
+      <div id="diag-banner" class="diag-banner hidden"></div>
+      <div id="live-banner" class="live-banner hidden">● LIVE COMPUTATION</div>
+      <div id="hud-cam" class="hud-cam">camera: follow</div>
+      <div id="viewport-msg" class="viewport-msg">Select a scenario or a saved simulation.</div>
+    </div>
+    <div id="camera-bar">
+      <div class="seg" id="camera-buttons">
+        <button data-cam="follow" title="Follow the fly (1)">Follow</button>
+        <button data-cam="orbit" title="Free orbit: drag to rotate, shift/right-drag to pan, wheel to zoom (2)">Free orbit</button>
+        <button data-cam="top" title="Top-down experimental view (3)">Top</button>
+        <button data-cam="close" title="Close-up interaction view (4)">Close-up</button>
+        <button data-cam="cinematic" title="Event-aware replay camera (5)">Cinematic</button>
+      </div>
+      <button id="cam-reset" title="Reset camera (R)">Reset camera</button>
+      <div class="seg toggles">
+        <label><input type="checkbox" id="ov-trajectory" checked> trajectory</label>
+        <label><input type="checkbox" id="ov-contacts" checked> object contacts</label>
+        <label><input type="checkbox" id="ov-all" > all contacts</label>
+        <label><input type="checkbox" id="ov-mode" checked> mode ring</label>
+      </div>
+      <div class="spacer"></div>
+      <span id="render-stats" class="mono small muted"></span>
+    </div>
+  </section>
+
+  <!-- ============================ RIGHT: telemetry -->
+  <aside id="right" class="panel">
+    <section>
+      <h2>Telemetry <span id="tele-source" class="small muted"></span></h2>
+      <div class="readouts" id="readouts"></div>
+    </section>
+    <section>
+      <h3>Trajectory (top view)</h3>
+      <canvas id="minimap" width="560" height="380"></canvas>
+    </section>
+    <section>
+      <h3>Speed (mm/s)</h3><canvas id="ch-speed" class="chart" width="560" height="120"></canvas>
+      <h3>Heading (deg)</h3><canvas id="ch-heading" class="chart" width="560" height="110"></canvas>
+      <h3 id="drive-title">Motor drive L / R</h3><canvas id="ch-drive" class="chart" width="560" height="110"></canvas>
+      <h3>Controller mode</h3><canvas id="ch-mode" class="chart" width="560" height="44"></canvas>
+      <div id="mode-legend" class="legend"></div>
+    </section>
+    <section id="population-section" class="hidden">
+      <h3>Recorded population activity <span class="small muted">(spikes / 50 ms, log colour)</span></h3>
+      <canvas id="ch-pop" class="chart" width="560" height="210"></canvas>
+      <h3>Recorded runtime per 20 ms window (s)</h3>
+      <canvas id="ch-runtime" class="chart" width="560" height="110"></canvas>
+    </section>
+    <section>
+      <h3>Events <label class="small"><input type="checkbox" id="ev-contacts"> contacts</label></h3>
+      <div id="events" class="events"></div>
+    </section>
+    <section id="validation-section">
+      <h3>Automated scenario checks</h3>
+      <div id="validation" class="small muted">—</div>
+    </section>
+  </aside>
+
+  <!-- ============================ BOTTOM: timeline -->
+  <footer id="timeline">
+    <div class="transport">
+      <button id="btn-play" title="Play / pause (space)">▶</button>
+      <button id="btn-stop" title="Stop">■</button>
+      <button id="btn-step-back" title="Previous frame (←)">⏮</button>
+      <button id="btn-step-fwd" title="Next frame (→)">⏭</button>
+      <button id="btn-replay" title="Replay from the beginning">↺ Replay</button>
+      <label class="small">Speed
+        <select id="speed">
+          <option value="0.05">0.05×</option><option value="0.1">0.1×</option>
+          <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+        </select>
+      </label>
+      <span id="time-readout" class="mono">0.000 / 0.000 s</span>
+      <span id="frame-readout" class="mono small muted"></span>
+      <div class="spacer"></div>
+      <button id="btn-pause-sim" class="hidden" title="Pause the live simulation">Pause sim</button>
+      <button id="btn-stop-sim" class="hidden danger" title="Stop the live simulation (keeps recorded frames)">Stop sim</button>
+      <span id="live-progress" class="mono small"></span>
+      <select id="export-camera" title="Camera for the exported video"></select>
+      <select id="export-fps"><option>24</option><option selected>30</option><option>60</option></select>
+      <button id="btn-export" title="Export the episode to MP4">⤓ Export video</button>
+      <span id="export-status" class="small"></span>
+    </div>
+    <div id="scrub-wrap">
+      <canvas id="scrub" width="1600" height="54"></canvas>
+    </div>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
