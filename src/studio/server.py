@@ -234,6 +234,8 @@ class Base(tornado.web.RequestHandler):
             self.send({"error": str(exc)}, 400)
         except (ValueError, KeyError, TypeError) as exc:
             self.send({"error": f"{type(exc).__name__}: {exc}"}, 400)
+        except OSError as exc:
+            self.send({"error": f"cannot read episode: {exc}"}, 400)
 
 
 def _json_default(value):
@@ -316,7 +318,10 @@ class EpisodeHandler(Base):
 class TelemetryHandler(Base):
     def get(self, episode_id):
         episode = STUDIO.episode(episode_id)
-        since = int(self.get_argument("since", "0"))
+        try:
+            since = int(self.get_argument("since", "0"))
+        except ValueError:
+            raise tornado.web.HTTPError(400, reason="since must be an integer") from None
         if since < 0:
             raise tornado.web.HTTPError(400, reason="since must be >= 0")
         data = episode.telemetry(since)

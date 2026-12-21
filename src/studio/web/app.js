@@ -398,7 +398,7 @@ function bindViewport() {
   img.addEventListener("wheel", (e) => {
     e.preventDefault();
     const f = Math.exp(e.deltaY * 0.0012);
-    if (S.cam.preset === "orbit") S.orbit.dist = clamp(S.orbit.dist * f, 1.2, 120);
+    if (S.cam.preset === "orbit") S.orbit.dist = clamp(S.orbit.dist * f, 1.2, 80);
     else S.zoom[S.cam.preset] = clamp((S.zoom[S.cam.preset] || 1) * f, 0.2, 6);
   }, { passive: false });
 }
@@ -831,7 +831,7 @@ async function exportVideo() {
       if (job.status === "running") status.textContent = `exporting… ${(job.progress * 100).toFixed(0)}%`;
       else {
         clearInterval(timer);
-        if (job.status === "done") status.innerHTML = `✓ <a href="/exports/${job.output}" target="_blank">${job.output}</a> (${job.meta.video_frames} frames)`;
+        if (job.status === "done") status.innerHTML = `✓ <a href="/exports/${job.output}" target="_blank" title="${job.output}">open MP4</a> (${job.meta.video_frames} frames, ${job.meta.camera})`;
         else status.textContent = `export failed: ${job.error}`;
       }
     }, 500);

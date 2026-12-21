@@ -48,6 +48,9 @@ class Scene:
         self.model.vis.global_.offwidth = max(self.model.vis.global_.offwidth, MAX_W)
         self.model.vis.global_.offheight = max(self.model.vis.global_.offheight, MAX_H)
         self.model.vis.quality.offsamples = 4
+        # Visual-only: keep the far clipping plane beyond the zoomed-out camera.
+        extent = max(float(self.model.stat.extent), 1e-3)
+        self.model.vis.map.zfar = max(float(self.model.vis.map.zfar), 600.0 / extent)
         self.data = mujoco.MjData(model)
         self.thorax = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, f"{prefix}/Thorax")
         self.fly_bodies = {b for b in range(model.nbody)
@@ -127,13 +130,22 @@ class Scene:
         self.set_frame(index)
         cam = mujoco.MjvCamera()
         cam.type = mujoco.mjtCamera.mjCAMERA_FREE
-        cam.azimuth = float(camera.get("azimuth", 135))
-        cam.elevation = float(np.clip(camera.get("elevation", -35), -89.9, 89.9))
-        cam.distance = float(np.clip(camera.get("distance", 9), 0.8, 150))
+        def finite(key, default):
+            try:
+                value = float(camera.get(key, default))
+            except (TypeError, ValueError):
+                return default
+            return value if math.isfinite(value) else default
+        cam.azimuth = finite("azimuth", 135.0) % 360.0
+        cam.elevation = float(np.clip(finite("elevation", -35.0), -89.9, 89.9))
+        cam.distance = float(np.clip(finite("distance", 9.0), 0.8, 150))
         lookat = camera.get("lookat")
-        if lookat is None:
-            lookat = self.data.xpos[self.thorax]
-        cam.lookat[:] = np.asarray(lookat, dtype=float)[:3]
+        if lookat is not None:
+            lookat = np.asarray(lookat, dtype=float).reshape(-1)  # malformed -> ValueError
+            if lookat.shape != (3,):
+                raise ValueError("camera lookat must be three numbers")
+        ok = lookat is not None and bool(np.all(np.isfinite(lookat)))
+        cam.lookat[:] = lookat if ok else self.data.xpos[self.thorax]
         touched = set(self.episode.frames["touching"][index] or [])
         target = self.episode.frames["target"][index]
         self.model.geom_rgba[:] = self.base_rgba

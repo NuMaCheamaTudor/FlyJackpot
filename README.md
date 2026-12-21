@@ -102,6 +102,23 @@ No candidate passed all predeclared criteria; C0 remains selected. C4 contains 3
 
 Official shared annotation anchors cover 99.858% of original v630 model IDs, but anchor correspondence does not validate whole-neuron identity after splits/merges. No complete validated v630↔v783 mapping was acquired; none is applied to functional experiments. Missing annotation fields remain unresolved. The reward-data inventory checks public ZIP64 directories and two small empirical MAT/CSV samples (CRC/SHA256); it avoids the 6.49 GB full archive. Those data may support future behavior-only calibration with held-out animals and contingencies after schema/exclusion review. No reward-learning model was fitted.
 
+## Research Studio (interactive application)
+
+```sh
+./studio                      # start the application and open http://127.0.0.1:8765/
+./studio serve --port 8765    # server only
+./studio run stop-and-probe   # compute a scenario headlessly into a saved episode
+./studio export results/local/studio/episodes/<id> --output demo.mp4 --camera cinematic
+```
+
+The studio is a local browser application (Tornado server bound to 127.0.0.1, MuJoCo offscreen rendering, no external services or new dependencies). Left: scenario selection, seed, duration and an arena layout editor (place/remove beads, posts, pillars, blocks and floor patches; drag the start marker, shift-drag to set heading). Centre: the 3D viewport with follow, free-orbit (drag, shift/right-drag pan, wheel zoom), top-down, close-up and event-aware cinematic cameras. Right: recorded telemetry (pose, speed, heading, drive, controller mode, ground/object contacts, compute throughput, memory, events and automated scenario checks); for the Phase 3.1 recording also exact recorded population spike counts and per-window brain/physics runtime. Bottom: play/pause, stop, frame stepping, replay, 0.05–4× speed, a scrubbable timeline with event and mode markers, live-simulation pause/resume/stop, and MP4 export. Keyboard: space, ←/→, 1–5 (cameras), R.
+
+Scenarios live in `configs/studio/scenarios/*.json` (schema `flyjackpot-studio-scenario-v1`): free exploration, obstacle navigation, approaching an object, stopping and probing an object, multiple-object exploration, seeded randomized layouts and the recorded full-C0 Phase 3.1 playback. Each has a seed, an explicit controller mode, the expected software behaviour and automated checks evaluated after every run.
+
+**Provenance labels.** *Live computation* means FlyGym/MuJoCo physics is being stepped now in a supervised worker process. *Saved episode* replays recorded integration states without stepping. *Recorded playback · Phase 3.1* replays `results/phase31/integrated20.npz` read-only after verifying its manifest hashes. All behaviour in studio scenarios comes from an explicitly labelled **scripted diagnostic controller** (ground-truth pose, obstacle boundary following, a scripted foreleg "probe" animation). It is a software fixture: it is not driven by the C0 model and is not a scientific result. In the Phase 3.1 recording the body followed a scripted CPG schedule; recorded spikes did not steer it.
+
+Studio stepping is bit-identical to FlyGym's `SingleFlySimulation.step` (verified in tests); it only avoids building FlyGym's Python observation dictionary every tick. Timestep, integrator and solver settings are FlyGym defaults; nothing in `src/phase31`, the C0 graph or frozen results is modified. Episodes and exports are written to `results/local/studio/` (ignored by Git). Measured performance is in `results/studio/PERFORMANCE.md` and the validation report in `results/studio/REPORT.md`.
+
 ## Essential scientific limitations
 
 FAFB is one 7-day-old female specimen. Segmentation v783 and annotation release v2.1.0 match by exact root-ID sets; v630 reproduction inputs remain separate. Counts reconstructed from EM are anatomical evidence; transmitter classifications are predictions. Neither establishes receptor dynamics, release concentrations or functional synaptic conductance. Simulation seeds are computational repeats, not biological replicates.

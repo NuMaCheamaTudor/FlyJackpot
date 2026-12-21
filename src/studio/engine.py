@@ -243,7 +243,7 @@ class StudioEngine:
         self.stance = snap["stance"]
         self.fly._last_adhesion = np.asarray(snap["adhesion"], dtype=int)
         self.sim.np_random.bit_generator.state = snap["env_rng"]
-        self._sent_controller_events = snap["sent_events"]
+        self._sent_controller_events = min(snap["sent_events"], len(self.controller.events))
         self.contact_events = []
 
     def close(self):

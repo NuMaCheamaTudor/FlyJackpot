@@ -31,6 +31,15 @@ PROVENANCE = {
 }
 
 
+
+def _display(path):
+    """Repository-relative path when possible, absolute otherwise."""
+    path = Path(path).resolve()
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
 def _digest(*arrays):
     digest = hashlib.sha256()
     for array in arrays:
@@ -93,7 +102,7 @@ class Episode:
                 "provenance": self.meta.get("provenance"),
                 "scenario_id": self.meta.get("scenario_id"),
                 "created": self.meta.get("created"), "error": self.error,
-                "path": str(self.path.relative_to(ROOT)) if self.path else None}
+                "path": _display(self.path) if self.path else None}
 
     def describe(self):
         """Everything the interface needs except per-frame telemetry."""
@@ -192,7 +201,7 @@ def load_phase31_episode(path):
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     meta = {"name": f"Phase 3.1 recording: {path.stem}", "seed": recording.seed,
             "controller": recording.mode, "provenance": PROVENANCE["phase31"],
-            "scenario_id": "recorded-c0", "source": str(path.relative_to(ROOT)),
+            "scenario_id": "recorded-c0", "source": _display(path),
             "manifest_verified": recording.manifest_verified,
             "brain_active": recording.brain_active,
             "graph": manifest.get("graph"), "dt_s": manifest.get("dt_s", 1e-4),
@@ -288,12 +297,12 @@ def list_saved_episodes():
                 found.append({"id": meta["id"], "kind": "studio", "name": meta.get("name"),
                               "created": meta.get("created"), "status": meta.get("status"),
                               "frames": meta.get("frames"), "seed": meta.get("seed"),
-                              "path": str(meta_path.parent.relative_to(ROOT))})
+                              "path": _display(meta_path.parent)})
     for path in PHASE31_RECORDINGS:
         if path.exists():
             found.append({"id": f"phase31-{path.stem}", "kind": "phase31",
                           "name": f"Phase 3.1 recording: {path.stem}",
-                          "path": str(path.relative_to(ROOT)), "status": "complete"})
+                          "path": _display(path), "status": "complete"})
     return found
 
 

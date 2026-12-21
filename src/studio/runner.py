@@ -128,8 +128,8 @@ class LiveRun:
                     episode.meta["traceback"] = payload
                     return True
         except (EOFError, OSError):
-            pass
-        if not self.process.is_alive() and not self.conn.poll():
+            self._eof = True  # pipe closed: poll() stays True on EOF, so remember it
+        if not self.process.is_alive() and (getattr(self, "_eof", False) or not self.conn.poll()):
             if episode.status not in ("complete", "stopped", "failed"):
                 episode.status = "failed"
                 episode.error = (f"simulation process exited unexpectedly "

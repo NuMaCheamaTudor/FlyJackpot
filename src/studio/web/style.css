@@ -4,7 +4,7 @@
   --good: #7bd88f; --mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--fg);
   font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
 button, select, input { font: inherit; color: var(--fg); background: var(--panel2);
   border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; }
@@ -109,3 +109,5 @@ canvas.chart, #minimap { width: 100%; background: #0c1215; border: 1px solid var
 .transport button { padding: 3px 9px; }
 #scrub-wrap { margin-top: 6px; }
 #scrub { width: 100%; height: 46px; display: block; cursor: pointer; border-radius: 5px; background: #0c1215; border: 1px solid var(--line); }
+
+#export-status { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: middle; }

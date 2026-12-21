@@ -206,6 +206,12 @@ class Scenario:
         unknown = set(data) - known - {"schema"}
         if unknown:
             raise ScenarioError(f"unknown scenario fields: {sorted(unknown)}")
+        for section in ("arena", "start", "controller", "random_layout"):
+            if data.get(section) is not None and not isinstance(data[section], dict):
+                raise ScenarioError(f"scenario field {section!r} must be an object")
+        if not isinstance(data.get("objects", []), list) or not all(
+                isinstance(o, dict) for o in data.get("objects", [])):
+            raise ScenarioError("scenario field 'objects' must be a list of objects")
         try:
             values = {k: v for k, v in data.items() if k in known}
             arena = data.get("arena", {})
@@ -220,10 +226,12 @@ class Scenario:
             if data.get("random_layout") is not None:
                 values["random_layout"] = RandomLayout(**data["random_layout"])
             values["validation"] = tuple(data.get("validation", ()))
-        except TypeError as exc:
+            scenario = cls(**values)
+            scenario.validate()
+        except ScenarioError:
+            raise
+        except (TypeError, ValueError, AttributeError) as exc:
             raise ScenarioError(f"malformed scenario: {exc}") from None
-        scenario = cls(**values)
-        scenario.validate()
         return scenario
 
     def to_dict(self):
@@ -284,26 +292,28 @@ class Scenario:
 
     def with_overrides(self, seed=None, duration_s=None, objects=None, start=None, targets=None):
         """A new validated scenario with interface edits applied."""
-        changes = {}
-        if seed is not None:
-            changes["seed"] = seed
-        if duration_s is not None:
-            changes["duration_s"] = duration_s
-        if objects is not None:
-            changes["objects"] = tuple(o if isinstance(o, ObjectSpec) else ObjectSpec(**o)
-                                       for o in objects)
-            kept = {o.id for o in changes["objects"]}
-            ctrl = self.controller
-            wanted = ctrl.targets if targets is None else tuple(targets)
-            changes["controller"] = replace(ctrl, targets=tuple(t for t in wanted if t in kept))
-            changes["random_layout"] = None
-        elif targets is not None:
-            changes["controller"] = replace(self.controller, targets=tuple(targets))
-        if start is not None:
-            changes["start"] = start if isinstance(start, StartSpec) else StartSpec(**start)
         try:
+            changes = {}
+            if seed is not None:
+                changes["seed"] = seed
+            if duration_s is not None:
+                changes["duration_s"] = duration_s
+            if objects is not None:
+                changes["objects"] = tuple(o if isinstance(o, ObjectSpec) else ObjectSpec(**o)
+                                           for o in objects)
+                kept = {o.id for o in changes["objects"]}
+                ctrl = self.controller
+                wanted = ctrl.targets if targets is None else tuple(targets)
+                changes["controller"] = replace(ctrl, targets=tuple(t for t in wanted if t in kept))
+                changes["random_layout"] = None
+            elif targets is not None:
+                changes["controller"] = replace(self.controller, targets=tuple(targets))
+            if start is not None:
+                changes["start"] = start if isinstance(start, StartSpec) else StartSpec(**start)
             return replace(self, **changes).validate()
-        except TypeError as exc:
+        except ScenarioError:
+            raise
+        except (TypeError, ValueError, AttributeError) as exc:
             raise ScenarioError(f"malformed override: {exc}") from None
 
     def resolve(self):
