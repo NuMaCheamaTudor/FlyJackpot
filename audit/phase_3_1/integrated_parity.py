@@ -11,11 +11,37 @@ from src.phase31.brain import Brain, DT
 from src.circuits import sha
 
 
+def prefix_check(source, extended):
+    """Match the first ten seconds of an independently initialized longer run."""
+    long_manifest = json.loads(extended.with_suffix(".json").read_text())
+    with np.load(source, allow_pickle=False) as first, np.load(extended, allow_pickle=False) as second:
+        end = int(first["ticks"][-1])
+        assert end < second["ticks"][-1]
+        assert int(first["seed"]) == int(second["seed"])
+        frames = int(np.searchsorted(second["ticks"], end, side="right"))
+        spikes = int(np.searchsorted(second["spike_ticks"], end, side="left"))
+        for key in ("ticks", "positions", "states"):
+            np.testing.assert_array_equal(first[key], second[key][:frames])
+        for key in ("spike_ticks", "spike_ids"):
+            np.testing.assert_array_equal(first[key], second[key][:spikes])
+    assert all(value["fraction"] <= .10 for value in long_manifest["postwarm_rss_growth"].values())
+    assert all(long_manifest[name] == 0 for name in (
+        "lost_or_suppressed_pulses", "duplicate_spikes", "tick_drift", "invalid_motors",
+        "nonfinite_states"))
+    return {"exact_fresh_seed_prefix": True, "prefix_ticks": end,
+            "extended_run": long_manifest}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("recording", type=Path)
+    parser.add_argument("--prefix-of", type=Path,
+                        help="Verify a longer same-seed run against the full recording")
     args = parser.parse_args()
     source = args.recording
+    if args.prefix_of:
+        print(json.dumps(prefix_check(source, args.prefix_of), indent=2, allow_nan=False))
+        return
     metadata = json.loads(source.with_suffix(".json").read_text())
     with np.load(source, allow_pickle=False) as data:
         seed, end = int(data["seed"]), int(data["ticks"][-1])

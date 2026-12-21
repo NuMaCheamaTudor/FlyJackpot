@@ -1,0 +1,76 @@
+{
+  "exact_fresh_seed_prefix": true,
+  "prefix_ticks": 100000,
+  "extended_run": {
+    "format": "flyjackpot-phase31-v1",
+    "mode": "Scripted CPG + recorded C0",
+    "graph": {
+      "neurons": 127400,
+      "connections": 14687178
+    },
+    "ticks": 120000,
+    "dt_s": 0.0001,
+    "window_ms": 20,
+    "frames": 601,
+    "windows": 600,
+    "spikes": 30514,
+    "lost_or_suppressed_pulses": 0,
+    "duplicate_spikes": 0,
+    "acknowledged_pulses": 9768,
+    "tick_drift": 0,
+    "invalid_motors": 0,
+    "nonfinite_states": 0,
+    "saturated_commands": 0,
+    "initialization_s": 3.4697100420003153,
+    "checkpoint_s": 0.0,
+    "wall_s": 224.52471545800017,
+    "simulation_seconds_per_wall_second": 0.05344623185702125,
+    "latency": {
+      "brain": {
+        "sum_s": 25.99923607400433,
+        "p50_ms": 42.64385400028914,
+        "p95_ms": 47.07226285015622
+      },
+      "physics": {
+        "sum_s": 224.39660479199347,
+        "p50_ms": 372.20289599986245,
+        "p95_ms": 440.7758062501898
+      },
+      "bridge": {
+        "sum_s": 0.09400048700945263,
+        "p50_ms": 0.10243750011795782,
+        "p95_ms": 0.3474797994158507
+      },
+      "window": {
+        "sum_s": 224.49066834400446,
+        "p50_ms": 372.37581199997294,
+        "p95_ms": 441.16870029974956
+      }
+    },
+    "recording_latency": {
+      "sum_s": 0.008416280998517323,
+      "p50_ms": 0.011915999948541867,
+      "p95_ms": 0.024124999981722794
+    },
+    "postwarm_rss_growth": {
+      "host": {
+        "first_bytes": 252559360,
+        "peak_bytes": 261701632,
+        "fraction": 0.036198507946805014
+      },
+      "brain": {
+        "first_bytes": 926220288,
+        "peak_bytes": 926220288,
+        "fraction": 0.0
+      }
+    },
+    "restart": {
+      "requested": false,
+      "checkpoint_tick": null
+    },
+    "final_state_sha256": "3a92322ace3d6955c64eafae2e0526e2b6641a88de471363c8a42ec7e3e8d389",
+    "terminal_c0_state_sha256": "c367b02ccc389428e0f0a92c8df5aa72df6be598f05005e5a98b18d57fbdb071",
+    "spike_stream_sha256": "bffce161133e8c0e3acb9b46b7be670377f948f857271d0870ad48147d40af48",
+    "pose_stream_sha256": "31693bb3d8372a2fdc916a78a9116572625b27d0f0a886a9cee5b6f9a49347ff"
+  }
+}
