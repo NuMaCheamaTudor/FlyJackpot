@@ -186,9 +186,12 @@ class Scene:
     def _trajectory(self, scene, index):
         pos = self.episode.frames["pos"]
         mode = self.episode.frames["mode"]
-        step = max(1, index // 400)
+        step = max(1, -(-index // 120))  # at most ~120 segments (visual only)
+        indices = list(range(0, index + 1, step))
+        if indices[-1] != index:
+            indices.append(index)
         previous = None
-        for i in range(0, index + 1, step):
+        for i in indices:
             p = pos[i]
             if p is None or not np.isfinite(p[0]):
                 continue

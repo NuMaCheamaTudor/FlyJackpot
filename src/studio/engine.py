@@ -132,9 +132,13 @@ class StudioEngine:
             self.fly.pre_step(action, self.sim)
             self.physics.step()
             self.sim.curr_time += self.sim.timestep
-            # FlyGym's per-tick observation read triggers exactly this forward
-            # pass; keeping it preserves numerical identity with sim.step().
-            self.physics.forward()
+            # FlyGym's per-tick observation read triggers a full forward pass, which
+            # must be kept for numerical identity with sim.step(). physics.step() ends
+            # with mj_step1, which already ran the position/velocity stages for this
+            # exact state, so only the later stages are recomputed here. Bit-identical
+            # to sim.step() (tests/test_studio_engine.py, experiments/studio_profile.py).
+            mujoco.mj_forwardSkip(self.model, self.data, mujoco.mjtStage.mjSTAGE_VEL, 0)
+            self.physics._dirty = False  # exactly what physics.forward() clears
         else:
             self.sim.step(action)
 
