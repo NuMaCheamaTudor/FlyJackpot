@@ -1,0 +1,2888 @@
+{
+  "version": 1,
+  "dataset": 630,
+  "neurons": 127400,
+  "connections": 14687178,
+  "anatomy_sha256": "5675ceb309b161bc5308201d62dfd6438fa9ded570fdaf6ad432303657d696dd",
+  "pathway_sources": {
+    "reference_model": "https://www.nature.com/articles/s41586-024-07763-9",
+    "receptor_glomerulus": "https://www.nature.com/articles/nature07983",
+    "odor_ligands": "https://doi.org/10.1111/ejn.70036",
+    "odor_selectivity": "https://www.nature.com/articles/srep21841",
+    "pn_phys": "https://wilson.hms.harvard.edu/sites/g/files/omnuum8421/files/wilson-lab/files/olsenwilson2010_som.pdf",
+    "mb_types": "https://doi.org/10.7554/eLife.62576",
+    "apl_phys": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4000970/",
+    "kc_phys": "https://doi.org/10.1152/jn.01048.2007"
+  },
+  "stimulus": {
+    "timebase_s": 0.0001,
+    "duration_ticks": 10000,
+    "window_ticks": [
+      2000,
+      6000
+    ],
+    "kick_mV": 68.75,
+    "direct_interval_ticks": 200,
+    "direct_random_offset_ticks": 100,
+    "drive_model": "Independent Bernoulli voltage kicks (Hz per selected v630 cell); synthetic. Two odor names designate partial two-receptor hypotheses informed by ligand rank, with assumed cross-drive and no concentration mapping. No other receptor drives or ambient activity.",
+    "synthetic_refractory": "original 2.2 ms C0 refractory; skip refractory kicks",
+    "native_taste_refractory": "upstream Shiu Poisson protocol, target refractory zero"
+  },
+  "splits": {
+    "calibration": [
+      31101,
+      31102
+    ],
+    "heldout": [
+      31201,
+      31202,
+      31203,
+      31204,
+      31205
+    ]
+  },
+  "outcomes": {
+    "responder": "at least one extra spike in the stimulus window versus same-seed blank",
+    "paired_interval": "two-sided Student t 95% for initial held-out screen; seeds as units; zero-variance interval is degenerate; no multiplicity correction; no independent biological validation",
+    "odor_path_gate": "both cognate PN response and separation of KC and MBON odor patterns against paired sham/identity shuffle; require lower 95% bound > 0 on KC and MBON within-minus-between Jaccard, nonzero response versus sham, and higher cognate PN rates than identity shuffle",
+    "sample_size": "five held-out seeds per condition as initial screen, release requires independent empirical calibration and justified power/margins",
+    "latency": "first stimulus-window spike relative to tick 2000. Native taste uses a separate full-episode window",
+    "overlap": "Jaccard index of responder ID sets; empty/empty undefined"
+  },
+  "variants": {
+    "APL_off": "zero only outgoing APL synaptic weights, retain edges and delay",
+    "DM1_PN_negative_input_off": "zero only negative-weight incoming edges to reviewed DM1_lPNs",
+    "DM1_PN_KC_half_gain": "multiply only reviewed DM1_lPN to KC weights by 0.5"
+  },
+  "compartment_labels": {
+    "PAM01": "gamma5",
+    "PAM11": "alpha1",
+    "PPL101": "gamma1pedc",
+    "MBON01": "gamma5/beta-prime2a",
+    "MBON07": "alpha1",
+    "MBON11": "gamma1pedc"
+  },
+  "compartment_scope": "exact type names are cross-dataset anatomical hypotheses, not functional identity validation or compartmental C0 simulation",
+  "pathway_checks": {
+    "DM1_left": {
+      "ORN_PN_pairs_ipsilateral": 35,
+      "PN_KC_pairs_ipsilateral": 456,
+      "max_PN_KC_synapse_count": 61
+    },
+    "DM1_right": {
+      "ORN_PN_pairs_ipsilateral": 33,
+      "PN_KC_pairs_ipsilateral": 441,
+      "max_PN_KC_synapse_count": 40
+    },
+    "VA2_left": {
+      "ORN_PN_pairs_ipsilateral": 34,
+      "PN_KC_pairs_ipsilateral": 351,
+      "max_PN_KC_synapse_count": 53
+    },
+    "VA2_right": {
+      "ORN_PN_pairs_ipsilateral": 33,
+      "PN_KC_pairs_ipsilateral": 370,
+      "max_PN_KC_synapse_count": 40
+    }
+  },
+  "target_catalogue": {
+    "720575940602483424": {
+      "side": "left",
+      "v630_type": "LC31",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940602553568": {
+      "side": "right",
+      "v630_type": "KCa'b'-ap2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940602564320": {
+      "side": "right",
+      "v630_type": "KCg-m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940602605536": {
+      "side": "right",
+      "v630_type": "KCab-m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940602815200": {
+      "side": "left",
+      "v630_type": "KCab-s",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940602829536": {
+      "side": "left",
+      "v630_type": "KCg-d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940602996448": {
+      "side": "right",
+      "v630_type": "MC61,MC64",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940603045804": {
+      "side": "right",
+      "v630_type": "KCg-d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940603084972": {
+      "side": "right",
+      "v630_type": "KCab-s",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940603231916": {
+      "side": "left",
+      "v630_type": "DA1_lPN",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940603268064": {
+      "side": "left",
+      "v630_type": "KCab-p",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940603317216": {
+      "side": "left",
+      "v630_type": "KCg-m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940603446374": {
+      "side": "right",
+      "v630_type": "M_lvPNm47",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940603520172": {
+      "side": "left",
+      "v630_type": "KCa'b'-ap1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940603642982": {
+      "side": "right",
+      "v630_type": "KCab-c",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940603747616": {
+      "side": "right",
+      "v630_type": "KCa'b'-ap1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940603988838": {
+      "side": "left",
+      "v630_type": "KCab-c",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940604050110": {
+      "side": "left",
+      "v630_type": "KCab-m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940604182374": {
+      "side": "left",
+      "v630_type": "KCa'b'-m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940604352689": {
+      "side": "left",
+      "v630_type": "ORN_DL5",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940604550590": {
+      "side": "left",
+      "v630_type": "KCa'b'-ap2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940605167025": {
+      "side": "right",
+      "v630_type": "KCa'b'-m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940605221065": {
+      "side": "right",
+      "v630_type": "PAM01",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940605328230": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940605834626": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940605912678": {
+      "side": "right",
+      "v630_type": "ORN_VA1d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940606001074": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940606002609": {
+      "side": "left",
+      "v630_type": "unassigned",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940606108862": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940606196098": {
+      "side": "right",
+      "v630_type": "PAM11",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940606579465": {
+      "side": "right",
+      "v630_type": "KCab-p",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940606892674": {
+      "side": "right",
+      "v630_type": "KCg-s2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940606922674": {
+      "side": "left",
+      "v630_type": "ORN_DA1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940606967730": {
+      "side": "right",
+      "v630_type": "KCg-m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940607038386": {
+      "side": "left",
+      "v630_type": "KCg-s3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940607090306": {
+      "side": "left",
+      "v630_type": "ORN_DA1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940607183026": {
+      "side": "left",
+      "v630_type": "MBON01",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940607221771": {
+      "side": "right",
+      "v630_type": "ORN_VM5d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940607580171": {
+      "side": "right",
+      "v630_type": "ORN_VM4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940607811420": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940607896843": {
+      "side": "left",
+      "v630_type": "ORN_VL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940607927817": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940608227541": {
+      "side": "right",
+      "v630_type": "ORN_DL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940608928324": {
+      "side": "left",
+      "v630_type": "ORN_DA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940610059726": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940610108002": {
+      "side": "left",
+      "v630_type": "ORN_DM4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940610185221": {
+      "side": "left",
+      "v630_type": "ORN_DP1m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940610682578": {
+      "side": "left",
+      "v630_type": "ORN_VC2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940610922202": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940610999794": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940611127650": {
+      "side": "right",
+      "v630_type": "ORN_DA3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940611218418": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940611223794": {
+      "side": "left",
+      "v630_type": "ORN_VM3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940611237034": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940611369938": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940611875570": {
+      "side": "left",
+      "v630_type": "unassigned",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940612096370": {
+      "side": "left",
+      "v630_type": "ORN_DL2d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940612920999": {
+      "side": "left",
+      "v630_type": "PAM11",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940613021206": {
+      "side": "right",
+      "v630_type": "ORN_VA1d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940613051699": {
+      "side": "left",
+      "v630_type": "ORN_VC1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940613053393": {
+      "side": "left",
+      "v630_type": "ORN_VC4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940613127343": {
+      "side": "left",
+      "v630_type": "ORN_DA4m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940613201814": {
+      "side": "left",
+      "v630_type": "ORN_VM5v",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940613365650": {
+      "side": "right",
+      "v630_type": "ORN_DA4m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940613509010": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940613666666": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940613671330": {
+      "side": "right",
+      "v630_type": "ORN_DA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940613699807": {
+      "side": "right",
+      "v630_type": "ORN_V",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940613858922": {
+      "side": "right",
+      "v630_type": "ORN_DL3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940613886687": {
+      "side": "right",
+      "v630_type": "ORN_VL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940614014431": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940614102930": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940614257986": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940614522847": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940614559163": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940614569414": {
+      "side": "left",
+      "v630_type": "ORN_DA1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940614735372": {
+      "side": "left",
+      "v630_type": "ORN_DM2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940614833567": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940615060290": {
+      "side": "left",
+      "v630_type": "ORN_VC5",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940615112646": {
+      "side": "right",
+      "v630_type": "ORN_VC5",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940615253702": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940615659381": {
+      "side": "right",
+      "v630_type": "ORN_DM4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940615723350": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940616179286": {
+      "side": "right",
+      "v630_type": "ORN_VC2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940616192473": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940616194397": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940616205405": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940616398898": {
+      "side": "left",
+      "v630_type": "ORN_DM2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940616486795": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940616546333": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940616740491": {
+      "side": "left",
+      "v630_type": "ORN_VA1d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940616834331": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940616923945": {
+      "side": "left",
+      "v630_type": "ORN_V",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940616941524": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940617009638": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940617027707": {
+      "side": "left",
+      "v630_type": "PAM01",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940617208098": {
+      "side": "right",
+      "v630_type": "ORN_VC5",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940617232477": {
+      "side": "right",
+      "v630_type": "ORN_VL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940617302365": {
+      "side": "left",
+      "v630_type": "MBON07",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940617351990": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940617362150": {
+      "side": "right",
+      "v630_type": "ORN_VC4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940617486081": {
+      "side": "left",
+      "v630_type": "ORN_DA1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940617552418": {
+      "side": "left",
+      "v630_type": "ORN_VA1d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940617577797": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940617642580": {
+      "side": "right",
+      "v630_type": "ORN_VA1d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940617681822": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940617691170": {
+      "side": "right",
+      "v630_type": "PPL101",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940617720221": {
+      "side": "right",
+      "v630_type": "ORN_VM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940617749538": {
+      "side": "right",
+      "v630_type": "MBON11",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940617825563": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940617989417": {
+      "side": "left",
+      "v630_type": "ORN_V",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940618512331": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940618539422": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940618696920": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940618738853": {
+      "side": "right",
+      "v630_type": "ORN_V",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940619093524": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940619247713": {
+      "side": "left",
+      "v630_type": "KCab-m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940619358913": {
+      "side": "left",
+      "v630_type": "ORN_DC1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940619360532": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940619419757": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940619429803": {
+      "side": "left",
+      "v630_type": "ORN_VC3m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940619430326": {
+      "side": "right",
+      "v630_type": "KCab-m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940619445382": {
+      "side": "right",
+      "v630_type": "ORN_VM5d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940619451233": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940619558235": {
+      "side": "left",
+      "v630_type": "ORN_DL3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940619563429": {
+      "side": "left",
+      "v630_type": "ORN_DA4m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940619633787": {
+      "side": "left",
+      "v630_type": "VA2_adPN",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940619702337": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940619789248": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940619793134": {
+      "side": "left",
+      "v630_type": "ORN_VM2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940619844534": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940620028080": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940620028788": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940620030384": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940620071872": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940620082096": {
+      "side": "left",
+      "v630_type": "ORN_VL2a",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940620110830": {
+      "side": "right",
+      "v630_type": "ORN_DL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940620319329": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940620555252": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940620572933": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940620574305": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940620684014": {
+      "side": "left",
+      "v630_type": "KCg-s2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940620799009": {
+      "side": "left",
+      "v630_type": "ORN_DM5",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940620822049": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940620831265": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940620993718": {
+      "side": "left",
+      "v630_type": "ORN_VA1v",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940621040737": {
+      "side": "left",
+      "v630_type": "PPL101",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940621098879": {
+      "side": "right",
+      "v630_type": "ORN_DA1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940621137833": {
+      "side": "left",
+      "v630_type": "ORN_VC3m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940621280688": {
+      "side": "right",
+      "v630_type": "APL",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940621307230": {
+      "side": "right",
+      "v630_type": "ORN_VM7d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940621326874": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940621668428": {
+      "side": "left",
+      "v630_type": "ORN_DA4m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940621804329": {
+      "side": "right",
+      "v630_type": "ORN_VM7v",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940621808227": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940621821004": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940621841629": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940622063871": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940622196518": {
+      "side": "right",
+      "v630_type": "ORN_DL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940622276791": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940622281399": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940622441107": {
+      "side": "left",
+      "v630_type": "ORN_VM2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940622501611": {
+      "side": "left",
+      "v630_type": "KCab-m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940622519372": {
+      "side": "right",
+      "v630_type": "ORN_V",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940622564621": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940622651389": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940622682409": {
+      "side": "right",
+      "v630_type": "ORN_DA1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940622880588": {
+      "side": "left",
+      "v630_type": "ORN_DM2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940622891923": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940623111679": {
+      "side": "left",
+      "v630_type": "KCg-s1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940623201833": {
+      "side": "left",
+      "v630_type": "MBON11",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940623317261": {
+      "side": "right",
+      "v630_type": "ORN_DA1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940623367607": {
+      "side": "right",
+      "v630_type": "ORN_VA5",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940623381956": {
+      "side": "right",
+      "v630_type": "MBON07",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940623447188": {
+      "side": "left",
+      "v630_type": "ORN_DL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940623482355": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940623495827": {
+      "side": "right",
+      "v630_type": "DPM",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940623801276": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940623942119": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940623959566": {
+      "side": "left",
+      "v630_type": "ORN_DL4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940623993836": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940624096708": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940624117245": {
+      "side": "right",
+      "v630_type": "MBON01",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940624223888": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940624689336": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940624736400": {
+      "side": "right",
+      "v630_type": "ORN_VM4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940624849040": {
+      "side": "right",
+      "v630_type": "ORN_VA3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940625283770": {
+      "side": "right",
+      "v630_type": "ORN_DM3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940625337546": {
+      "side": "left",
+      "v630_type": "ORN_D",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940625341880": {
+      "side": "left",
+      "v630_type": "ORN_DL5",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940625383299": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940625399600": {
+      "side": "right",
+      "v630_type": "ORN_DA1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940625485657": {
+      "side": "right",
+      "v630_type": "ORN_VM5d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940625589593": {
+      "side": "left",
+      "v630_type": "ORN_VA6",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940625720890": {
+      "side": "right",
+      "v630_type": "ORN_VL2a",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940625757053": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940625821758": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940626034195": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940626354954": {
+      "side": "right",
+      "v630_type": "ORN_VM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940626356306": {
+      "side": "left",
+      "v630_type": "ORN_VM5d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940626410012": {
+      "side": "right",
+      "v630_type": "DM1_lPN",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940626530564": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940626571592": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940626589053": {
+      "side": "right",
+      "v630_type": "ORN_DL5",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940626618696": {
+      "side": "right",
+      "v630_type": "ORN_VM5v",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940626630699": {
+      "side": "left",
+      "v630_type": "ORN_VC5",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940626632211": {
+      "side": "right",
+      "v630_type": "ORN_VA1d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940626779644": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940626849423": {
+      "side": "right",
+      "v630_type": "ORN_VM4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940626868818": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940626879484": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940626976522": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940627129672": {
+      "side": "right",
+      "v630_type": "ORN_VL2a",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940627163560": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940627253865": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940627265043": {
+      "side": "right",
+      "v630_type": "ORN_V",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940627316303": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940627510409": {
+      "side": "right",
+      "v630_type": "ORN_VM4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940627526735": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940627737073": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940627787343": {
+      "side": "left",
+      "v630_type": "ORN_VM7v",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940627807761": {
+      "side": "left",
+      "v630_type": "ORN_VA1v",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940627996315": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940628192911": {
+      "side": "left",
+      "v630_type": "ORN_VL2a",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940628246121": {
+      "side": "right",
+      "v630_type": "ORN_DM6",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940628429056": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940628641871": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940628660224": {
+      "side": "left",
+      "v630_type": "ORN_DL2v",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940628707600": {
+      "side": "left",
+      "v630_type": "ORN_VL2p",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940628749111": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940628837436": {
+      "side": "right",
+      "v630_type": "ORN_VC5",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940628894970": {
+      "side": "left",
+      "v630_type": "ORN_DC3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940629162870": {
+      "side": "left",
+      "v630_type": "ORN_VA4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940629174889": {
+      "side": "left",
+      "v630_type": "APL",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940629232492": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940629263872": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940629350782": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940629414903": {
+      "side": "left",
+      "v630_type": "ORN_VL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940629453694": {
+      "side": "left",
+      "v630_type": "ORN_VL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940629677655": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940629728732": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940629767161": {
+      "side": "right",
+      "v630_type": "ORN_DM6",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940629904748": {
+      "side": "right",
+      "v630_type": "ORN_DL3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940629918762": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940630014917": {
+      "side": "left",
+      "v630_type": "ORN_DL3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940630093174": {
+      "side": "right",
+      "v630_type": "ORN_VA4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940630210682": {
+      "side": "left",
+      "v630_type": "ORN_VA5",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940630284306": {
+      "side": "right",
+      "v630_type": "ORN_D",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940630496975": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940630664273": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940630696901": {
+      "side": "left",
+      "v630_type": "ORN_DL5",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940630759485": {
+      "side": "left",
+      "v630_type": "ORN_VL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940630835195": {
+      "side": "left",
+      "v630_type": "ORN_DM6",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940630915748": {
+      "side": "left",
+      "v630_type": "ORN_DM6",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940630958673": {
+      "side": "right",
+      "v630_type": "ORN_DM6",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940631141516": {
+      "side": "left",
+      "v630_type": "ORN_VM3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940631159633": {
+      "side": "left",
+      "v630_type": "ORN_DL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940631174431": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940631203896": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940631205238": {
+      "side": "left",
+      "v630_type": "DM1_lPN",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940631217782": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940631240296": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940631406673": {
+      "side": "right",
+      "v630_type": "ORN_DA1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940631450764": {
+      "side": "right",
+      "v630_type": "ORN_DC2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940631616056": {
+      "side": "left",
+      "v630_type": "ORN_DA4m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940631624673": {
+      "side": "right",
+      "v630_type": "KCab-c",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940631941587": {
+      "side": "left",
+      "v630_type": "ORN_VC2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940632224031": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940632315106": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940632356066": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940632389688": {
+      "side": "left",
+      "v630_type": "ORN_VA1v",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940632576482": {
+      "side": "left",
+      "v630_type": "ORN_DM3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940632966445": {
+      "side": "right",
+      "v630_type": "ORN_DL4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940633213591": {
+      "side": "right",
+      "v630_type": "ORN_DC3",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940633471839": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940633662615": {
+      "side": "right",
+      "v630_type": "ORN_VA7m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940633668031": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940634063967": {
+      "side": "left",
+      "v630_type": "ORN_VM2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940634530155": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940635072111": {
+      "side": "right",
+      "v630_type": "ORN_DC1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940635146926": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940635562096": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940635592805": {
+      "side": "right",
+      "v630_type": "ORN_VM4",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940635745855": {
+      "side": "left",
+      "v630_type": "ORN_VC2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940635757936": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940636002679": {
+      "side": "right",
+      "v630_type": "ORN_VA7m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940636052080": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940636093541": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940636165743": {
+      "side": "left",
+      "v630_type": "ORN_DA1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940636187054": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940636676976": {
+      "side": "left",
+      "v630_type": "KCab-m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940637132389": {
+      "side": "left",
+      "v630_type": "DPM",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940637255743": {
+      "side": "right",
+      "v630_type": "ORN_DA1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940637447514": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940637472053": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940637846069": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940638410611": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940638852736": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940638867526": {
+      "side": "right",
+      "v630_type": "ORN_VA1d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940638936885": {
+      "side": "left",
+      "v630_type": "KCg-m",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940638957400": {
+      "side": "right",
+      "v630_type": "ORN_DM6",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940639080526": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940639427416": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940639448528": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940639684515": {
+      "side": "right",
+      "v630_type": "KCg-s1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940640027637": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940640604951": {
+      "side": "right",
+      "v630_type": "ORN_VL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940641783029": {
+      "side": "left",
+      "v630_type": "ORN_VA1v",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940641786101": {
+      "side": "right",
+      "v630_type": "ORN_VA1d",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940642284704": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940642669728": {
+      "side": "right",
+      "v630_type": "ORN_VA1v",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940643477796": {
+      "side": "left",
+      "v630_type": "ORN_DL1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940643977070": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940643980910": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940644028452": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940644076398": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940644554606": {
+      "side": "right",
+      "v630_type": "KCab-c",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940645211939": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940645214243": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940645521262": {
+      "side": "left",
+      "v630_type": "CB0701",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940645576756": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940645824035": {
+      "side": "left",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940646120324": {
+      "side": "right",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940646142004": {
+      "side": "left",
+      "v630_type": "ORN_VA2",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940647088004": {
+      "side": "right",
+      "v630_type": "ORN_DM1",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": "antenna"
+    },
+    "720575940647094819": {
+      "side": "right",
+      "v630_type": "VA2_adPN",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940649430393": {
+      "side": "right",
+      "v630_type": "ORN_VA1v",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940653892257": {
+      "side": "left",
+      "v630_type": "ORN_DP1l",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    },
+    "720575940660219265": {
+      "side": "right",
+      "v630_type": "CB0701",
+      "origin": "v630 Phase 3.0 inventory",
+      "organ": null
+    }
+  },
+  "groups": {
+    "ORN_DM1_left": [
+      720575940605328230,
+      720575940606001074,
+      720575940607927817,
+      720575940614559163,
+      720575940619419757,
+      720575940620071872,
+      720575940620574305,
+      720575940622276791,
+      720575940622281399,
+      720575940622651389,
+      720575940623942119,
+      720575940623993836,
+      720575940624223888,
+      720575940625821758,
+      720575940626779644,
+      720575940626868818,
+      720575940627253865,
+      720575940627316303,
+      720575940627526735,
+      720575940627996315,
+      720575940629350782,
+      720575940629918762,
+      720575940630496975,
+      720575940630664273,
+      720575940631240296,
+      720575940632224031,
+      720575940635146926,
+      720575940635562096,
+      720575940636187054,
+      720575940637447514,
+      720575940637472053,
+      720575940639427416,
+      720575940642284704,
+      720575940643980910,
+      720575940645824035
+    ],
+    "PN_DM1_left": [
+      720575940631205238
+    ],
+    "ORN_DM1_right": [
+      720575940610059726,
+      720575940614102930,
+      720575940614522847,
+      720575940615253702,
+      720575940615723350,
+      720575940616546333,
+      720575940616941524,
+      720575940617351990,
+      720575940617577797,
+      720575940617825563,
+      720575940618539422,
+      720575940618696920,
+      720575940619451233,
+      720575940619702337,
+      720575940619789248,
+      720575940619844534,
+      720575940620028788,
+      720575940621841629,
+      720575940622564621,
+      720575940622891923,
+      720575940624689336,
+      720575940626976522,
+      720575940627163560,
+      720575940628429056,
+      720575940628749111,
+      720575940629728732,
+      720575940631217782,
+      720575940633471839,
+      720575940635757936,
+      720575940636093541,
+      720575940639080526,
+      720575940643977070,
+      720575940647088004
+    ],
+    "PN_DM1_right": [
+      720575940626410012
+    ],
+    "ORN_VA2_left": [
+      720575940606108862,
+      720575940610999794,
+      720575940611369938,
+      720575940614257986,
+      720575940614833567,
+      720575940616192473,
+      720575940616486795,
+      720575940616834331,
+      720575940617681822,
+      720575940618512331,
+      720575940619093524,
+      720575940620028080,
+      720575940620319329,
+      720575940620572933,
+      720575940620822049,
+      720575940623482355,
+      720575940625757053,
+      720575940626034195,
+      720575940626530564,
+      720575940626571592,
+      720575940626879484,
+      720575940627737073,
+      720575940629232492,
+      720575940631174431,
+      720575940631203896,
+      720575940632315106,
+      720575940632356066,
+      720575940634530155,
+      720575940636052080,
+      720575940638852736,
+      720575940639448528,
+      720575940640027637,
+      720575940644076398,
+      720575940646142004
+    ],
+    "PN_VA2_left": [
+      720575940619633787
+    ],
+    "ORN_VA2_right": [
+      720575940605834626,
+      720575940607811420,
+      720575940610922202,
+      720575940611218418,
+      720575940611237034,
+      720575940613509010,
+      720575940613666666,
+      720575940614014431,
+      720575940616194397,
+      720575940616205405,
+      720575940617009638,
+      720575940619360532,
+      720575940620030384,
+      720575940620555252,
+      720575940620831265,
+      720575940621326874,
+      720575940621808227,
+      720575940621821004,
+      720575940622063871,
+      720575940623801276,
+      720575940624096708,
+      720575940625383299,
+      720575940628641871,
+      720575940629263872,
+      720575940629677655,
+      720575940633668031,
+      720575940637846069,
+      720575940638410611,
+      720575940644028452,
+      720575940645211939,
+      720575940645214243,
+      720575940645576756,
+      720575940646120324
+    ],
+    "PN_VA2_right": [
+      720575940647094819
+    ],
+    "direct_ALPN_left": [
+      720575940603231916
+    ],
+    "direct_KC_left": [
+      720575940602815200
+    ],
+    "direct_PAM_left": [
+      720575940617027707
+    ],
+    "direct_PPL1_left": [
+      720575940621040737
+    ],
+    "direct_APL_left": [
+      720575940629174889
+    ],
+    "direct_DPM_left": [
+      720575940637132389
+    ],
+    "direct_MBON_left": [
+      720575940607183026
+    ],
+    "direct_visual_left": [
+      720575940602483424
+    ],
+    "direct_ALPN_right": [
+      720575940603446374
+    ],
+    "direct_KC_right": [
+      720575940602553568
+    ],
+    "direct_PAM_right": [
+      720575940605221065
+    ],
+    "direct_PPL1_right": [
+      720575940617691170
+    ],
+    "direct_APL_right": [
+      720575940621280688
+    ],
+    "direct_DPM_right": [
+      720575940623495827
+    ],
+    "direct_MBON_right": [
+      720575940624117245
+    ],
+    "direct_visual_right": [
+      720575940602996448
+    ]
+  },
+  "trace_ids": [
+    720575940602483424,
+    720575940602553568,
+    720575940602564320,
+    720575940602605536,
+    720575940602815200,
+    720575940602829536,
+    720575940602996448,
+    720575940603045804,
+    720575940603084972,
+    720575940603231916,
+    720575940603268064,
+    720575940603317216,
+    720575940603446374,
+    720575940603520172,
+    720575940603642982,
+    720575940603747616,
+    720575940603988838,
+    720575940604050110,
+    720575940604182374,
+    720575940604550590,
+    720575940605167025,
+    720575940605221065,
+    720575940605328230,
+    720575940605834626,
+    720575940606002609,
+    720575940606108862,
+    720575940606196098,
+    720575940606579465,
+    720575940606892674,
+    720575940606967730,
+    720575940607038386,
+    720575940607183026,
+    720575940610059726,
+    720575940611875570,
+    720575940612920999,
+    720575940617027707,
+    720575940617302365,
+    720575940617691170,
+    720575940617749538,
+    720575940619247713,
+    720575940619430326,
+    720575940619633787,
+    720575940620684014,
+    720575940621040737,
+    720575940621280688,
+    720575940622501611,
+    720575940623111679,
+    720575940623201833,
+    720575940623381956,
+    720575940623495827,
+    720575940624117245,
+    720575940626410012,
+    720575940629174889,
+    720575940631205238,
+    720575940631624673,
+    720575940636676976,
+    720575940637132389,
+    720575940638936885,
+    720575940639684515,
+    720575940644554606,
+    720575940645521262,
+    720575940647094819,
+    720575940660219265
+  ],
+  "shuffle_id_map": {
+    "720575940605328230": 720575940630915748,
+    "720575940606001074": 720575940610185221,
+    "720575940607927817": 720575940627787343,
+    "720575940614559163": 720575940630210682,
+    "720575940619419757": 720575940619793134,
+    "720575940620071872": 720575940630696901,
+    "720575940620574305": 720575940620082096,
+    "720575940622276791": 720575940615060290,
+    "720575940622281399": 720575940643477796,
+    "720575940622651389": 720575940625589593,
+    "720575940623942119": 720575940616398898,
+    "720575940623993836": 720575940607896843,
+    "720575940624223888": 720575940626356306,
+    "720575940625821758": 720575940631616056,
+    "720575940626779644": 720575940635745855,
+    "720575940626868818": 720575940606922674,
+    "720575940627253865": 720575940625341880,
+    "720575940627316303": 720575940627807761,
+    "720575940627526735": 720575940614569414,
+    "720575940627996315": 720575940631141516,
+    "720575940629350782": 720575940622441107,
+    "720575940629918762": 720575940634063967,
+    "720575940630496975": 720575940611223794,
+    "720575940630664273": 720575940632576482,
+    "720575940631240296": 720575940631159633,
+    "720575940632224031": 720575940630835195,
+    "720575940635146926": 720575940613201814,
+    "720575940635562096": 720575940623959566,
+    "720575940636187054": 720575940623447188,
+    "720575940637447514": 720575940622880588,
+    "720575940637472053": 720575940616923945,
+    "720575940639427416": 720575940632389688,
+    "720575940642284704": 720575940610682578,
+    "720575940643980910": 720575940613053393,
+    "720575940645824035": 720575940630759485,
+    "720575940606108862": 720575940630014917,
+    "720575940610999794": 720575940636165743,
+    "720575940611369938": 720575940604352689,
+    "720575940614257986": 720575940641783029,
+    "720575940614833567": 720575940619563429,
+    "720575940616192473": 720575940616740491,
+    "720575940616486795": 720575940608928324,
+    "720575940616834331": 720575940621668428,
+    "720575940617681822": 720575940614735372,
+    "720575940618512331": 720575940610108002,
+    "720575940619093524": 720575940628894970,
+    "720575940620028080": 720575940620993718,
+    "720575940620319329": 720575940619429803,
+    "720575940620572933": 720575940613127343,
+    "720575940620822049": 720575940617552418,
+    "720575940623482355": 720575940621137833,
+    "720575940625757053": 720575940619358913,
+    "720575940626034195": 720575940628707600,
+    "720575940626530564": 720575940619558235,
+    "720575940626571592": 720575940628660224,
+    "720575940626879484": 720575940625337546,
+    "720575940627737073": 720575940628192911,
+    "720575940629232492": 720575940629414903,
+    "720575940631174431": 720575940617486081,
+    "720575940631203896": 720575940612096370,
+    "720575940632315106": 720575940629162870,
+    "720575940632356066": 720575940631941587,
+    "720575940634530155": 720575940626630699,
+    "720575940636052080": 720575940617989417,
+    "720575940638852736": 720575940653892257,
+    "720575940639448528": 720575940607090306,
+    "720575940640027637": 720575940613051699,
+    "720575940644076398": 720575940629453694,
+    "720575940646142004": 720575940620799009,
+    "720575940610059726": 720575940611127650,
+    "720575940614102930": 720575940635592805,
+    "720575940614522847": 720575940622519372,
+    "720575940615253702": 720575940624849040,
+    "720575940615723350": 720575940637255743,
+    "720575940616546333": 720575940630093174,
+    "720575940616941524": 720575940622682409,
+    "720575940617351990": 720575940638957400,
+    "720575940617577797": 720575940619445382,
+    "720575940617825563": 720575940633213591,
+    "720575940618539422": 720575940615659381,
+    "720575940618696920": 720575940616179286,
+    "720575940619451233": 720575940621804329,
+    "720575940619702337": 720575940640604951,
+    "720575940619789248": 720575940624736400,
+    "720575940619844534": 720575940608227541,
+    "720575940620028788": 720575940626632211,
+    "720575940621841629": 720575940613699807,
+    "720575940622564621": 720575940617362150,
+    "720575940622891923": 720575940615112646,
+    "720575940624689336": 720575940629904748,
+    "720575940626976522": 720575940628837436,
+    "720575940627163560": 720575940632966445,
+    "720575940628429056": 720575940626589053,
+    "720575940628749111": 720575940649430393,
+    "720575940629728732": 720575940613365650,
+    "720575940631217782": 720575940629767161,
+    "720575940633471839": 720575940623317261,
+    "720575940635757936": 720575940626618696,
+    "720575940636093541": 720575940638867526,
+    "720575940639080526": 720575940621307230,
+    "720575940643977070": 720575940613886687,
+    "720575940647088004": 720575940627265043,
+    "720575940605834626": 720575940622196518,
+    "720575940607811420": 720575940620110830,
+    "720575940610922202": 720575940617642580,
+    "720575940611218418": 720575940613858922,
+    "720575940611237034": 720575940641786101,
+    "720575940613509010": 720575940626849423,
+    "720575940613666666": 720575940617232477,
+    "720575940614014431": 720575940628246121,
+    "720575940616194397": 720575940613021206,
+    "720575940616205405": 720575940618738853,
+    "720575940617009638": 720575940627510409,
+    "720575940619360532": 720575940636002679,
+    "720575940620030384": 720575940625485657,
+    "720575940620555252": 720575940607580171,
+    "720575940620831265": 720575940623367607,
+    "720575940621326874": 720575940617208098,
+    "720575940621808227": 720575940630958673,
+    "720575940621821004": 720575940625399600,
+    "720575940622063871": 720575940635072111,
+    "720575940623801276": 720575940630284306,
+    "720575940624096708": 720575940621098879,
+    "720575940625383299": 720575940642669728,
+    "720575940628641871": 720575940613671330,
+    "720575940629263872": 720575940607221771,
+    "720575940629677655": 720575940625283770,
+    "720575940633668031": 720575940605912678,
+    "720575940637846069": 720575940626354954,
+    "720575940638410611": 720575940627129672,
+    "720575940644028452": 720575940631450764,
+    "720575940645211939": 720575940625720890,
+    "720575940645214243": 720575940617720221,
+    "720575940645576756": 720575940631406673,
+    "720575940646120324": 720575940633662615
+  },
+  "cases": [
+    {
+      "name": "frozen_sugar100",
+      "kind": "frozen_taste",
+      "split": "reference",
+      "mode": "sugar100",
+      "fixture": "calibration_C0_sugar100_0"
+    },
+    {
+      "name": "taste_sugar100",
+      "kind": "native_taste",
+      "split": "both",
+      "mode": "sugar100"
+    },
+    {
+      "name": "frozen_water160",
+      "kind": "frozen_taste",
+      "split": "reference",
+      "mode": "water160",
+      "fixture": "heldout_C0_water160_11"
+    },
+    {
+      "name": "taste_water160",
+      "kind": "native_taste",
+      "split": "both",
+      "mode": "water160"
+    },
+    {
+      "name": "blank",
+      "kind": "blank",
+      "split": "both"
+    },
+    {
+      "name": "sham",
+      "kind": "sham",
+      "split": "both",
+      "targets": [
+        720575940602815200
+      ]
+    },
+    {
+      "name": "direct_ALPN_left",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940603231916
+      ]
+    },
+    {
+      "name": "direct_ALPN_right",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940603446374
+      ]
+    },
+    {
+      "name": "direct_KC_left",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940602815200
+      ]
+    },
+    {
+      "name": "direct_KC_right",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940602553568
+      ]
+    },
+    {
+      "name": "direct_APL_left",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940629174889
+      ]
+    },
+    {
+      "name": "direct_APL_right",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940621280688
+      ]
+    },
+    {
+      "name": "direct_PAM_left",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940617027707
+      ]
+    },
+    {
+      "name": "direct_PAM_right",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940605221065
+      ]
+    },
+    {
+      "name": "direct_PPL1_left",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940621040737
+      ]
+    },
+    {
+      "name": "direct_PPL1_right",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940617691170
+      ]
+    },
+    {
+      "name": "direct_DPM_left",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940637132389
+      ]
+    },
+    {
+      "name": "direct_DPM_right",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940623495827
+      ]
+    },
+    {
+      "name": "direct_MBON_left",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940607183026
+      ]
+    },
+    {
+      "name": "direct_MBON_right",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940624117245
+      ]
+    },
+    {
+      "name": "direct_visual_left",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940602483424
+      ]
+    },
+    {
+      "name": "direct_visual_right",
+      "kind": "direct",
+      "split": "both",
+      "targets": [
+        720575940602996448
+      ]
+    },
+    {
+      "name": "DM1_bilateral_20",
+      "kind": "orn",
+      "split": "calibration",
+      "rates_hz": {
+        "DM1": 20
+      },
+      "sides": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "DM1_bilateral_50",
+      "kind": "orn",
+      "split": "both",
+      "rates_hz": {
+        "DM1": 50
+      },
+      "sides": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "DM1_bilateral_100",
+      "kind": "orn",
+      "split": "calibration",
+      "rates_hz": {
+        "DM1": 100
+      },
+      "sides": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "DM1_left_50",
+      "kind": "orn",
+      "split": "heldout",
+      "rates_hz": {
+        "DM1": 50
+      },
+      "sides": [
+        "left"
+      ]
+    },
+    {
+      "name": "DM1_right_50",
+      "kind": "orn",
+      "split": "heldout",
+      "rates_hz": {
+        "DM1": 50
+      },
+      "sides": [
+        "right"
+      ]
+    },
+    {
+      "name": "DM1_PN_bypass",
+      "kind": "pn",
+      "split": "both",
+      "rates_hz": {
+        "DM1": 50
+      },
+      "sides": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "VA2_bilateral_20",
+      "kind": "orn",
+      "split": "calibration",
+      "rates_hz": {
+        "VA2": 20
+      },
+      "sides": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "VA2_bilateral_50",
+      "kind": "orn",
+      "split": "both",
+      "rates_hz": {
+        "VA2": 50
+      },
+      "sides": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "VA2_bilateral_100",
+      "kind": "orn",
+      "split": "calibration",
+      "rates_hz": {
+        "VA2": 100
+      },
+      "sides": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "VA2_left_50",
+      "kind": "orn",
+      "split": "heldout",
+      "rates_hz": {
+        "VA2": 50
+      },
+      "sides": [
+        "left"
+      ]
+    },
+    {
+      "name": "VA2_right_50",
+      "kind": "orn",
+      "split": "heldout",
+      "rates_hz": {
+        "VA2": 50
+      },
+      "sides": [
+        "right"
+      ]
+    },
+    {
+      "name": "VA2_PN_bypass",
+      "kind": "pn",
+      "split": "both",
+      "rates_hz": {
+        "VA2": 50
+      },
+      "sides": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "ethyl_propionate",
+      "kind": "orn",
+      "split": "both",
+      "rates_hz": {
+        "DM1": 50,
+        "VA2": 10
+      },
+      "sides": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "ethyl_propionate_identity_shuffle",
+      "kind": "orn",
+      "split": "heldout",
+      "rates_hz": {
+        "DM1": 50,
+        "VA2": 10
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "shuffle": true
+    },
+    {
+      "name": "ethyl_propionate_APL_off",
+      "kind": "orn",
+      "split": "heldout",
+      "rates_hz": {
+        "DM1": 50,
+        "VA2": 10
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "variant": "APL_off"
+    },
+    {
+      "name": "2_3_butanedione",
+      "kind": "orn",
+      "split": "both",
+      "rates_hz": {
+        "DM1": 10,
+        "VA2": 50
+      },
+      "sides": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "2_3_butanedione_identity_shuffle",
+      "kind": "orn",
+      "split": "heldout",
+      "rates_hz": {
+        "DM1": 10,
+        "VA2": 50
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "shuffle": true
+    },
+    {
+      "name": "2_3_butanedione_APL_off",
+      "kind": "orn",
+      "split": "heldout",
+      "rates_hz": {
+        "DM1": 10,
+        "VA2": 50
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "variant": "APL_off"
+    },
+    {
+      "name": "DM1_PN_negative_input_off",
+      "kind": "orn",
+      "split": "heldout",
+      "rates_hz": {
+        "DM1": 50
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "variant": "DM1_PN_negative_input_off"
+    },
+    {
+      "name": "DM1_PN_KC_half_gain",
+      "kind": "orn",
+      "split": "heldout",
+      "rates_hz": {
+        "DM1": 50
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "variant": "DM1_PN_KC_half_gain"
+    }
+  ]
+}
