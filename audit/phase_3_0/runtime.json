@@ -1,0 +1,58 @@
+{
+  "python": "3.10.19",
+  "brian2": "2.5.1",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "source": "neu_sugar",
+  "hz": 100,
+  "seed": 0,
+  "all_spike_streams_and_terminal_state_equal": true,
+  "all_spike_streams_match_phase_2_0": true,
+  "graph_and_duration_match": true,
+  "runs": [
+    {
+      "window_ms": 1000,
+      "duration_s": 1.0,
+      "neurons": 127400,
+      "connections": 14687178,
+      "spike_events": 9609,
+      "event_sha256": "638adf7f98c5d94d9d9fef82adf262767e22a1db08e7cd4b3933133f784fc325",
+      "terminal_v_g_lastspike_sha256": "be031d7892b12116a3344dcbc5ee20e9c2f2e9b8d48e66b4997baeec462e2c30",
+      "init_s": 0.8496361670000852,
+      "zero_duration_preparation_s": 0.4651432919999934,
+      "run_wall_total_s": 2.3395345000000134,
+      "run_wall_p50_s": 2.3395345000000134,
+      "run_wall_p95_s": 2.3395345000000134,
+      "peak_rss_bytes": 2185527296
+    },
+    {
+      "window_ms": 100,
+      "duration_s": 0.9999999999999999,
+      "neurons": 127400,
+      "connections": 14687178,
+      "spike_events": 9609,
+      "event_sha256": "638adf7f98c5d94d9d9fef82adf262767e22a1db08e7cd4b3933133f784fc325",
+      "terminal_v_g_lastspike_sha256": "be031d7892b12116a3344dcbc5ee20e9c2f2e9b8d48e66b4997baeec462e2c30",
+      "init_s": 0.8361134579999998,
+      "zero_duration_preparation_s": 0.43289945799995166,
+      "run_wall_total_s": 3.357265749999783,
+      "run_wall_p50_s": 0.333453041499979,
+      "run_wall_p95_s": 0.3463804399499793,
+      "peak_rss_bytes": 2186854400
+    },
+    {
+      "window_ms": 20,
+      "duration_s": 1.0000000000000004,
+      "neurons": 127400,
+      "connections": 14687178,
+      "spike_events": 9609,
+      "event_sha256": "638adf7f98c5d94d9d9fef82adf262767e22a1db08e7cd4b3933133f784fc325",
+      "terminal_v_g_lastspike_sha256": "be031d7892b12116a3344dcbc5ee20e9c2f2e9b8d48e66b4997baeec462e2c30",
+      "init_s": 0.8424724159999641,
+      "zero_duration_preparation_s": 0.4275028330000623,
+      "run_wall_total_s": 7.9572929559996055,
+      "run_wall_p50_s": 0.15841168700001163,
+      "run_wall_p95_s": 0.163306291699962,
+      "peak_rss_bytes": 2187755520
+    }
+  ]
+}

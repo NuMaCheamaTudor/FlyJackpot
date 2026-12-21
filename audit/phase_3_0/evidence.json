@@ -1,0 +1,1610 @@
+{
+  "preservation": {
+    "phase_2_0_inventory_files": 335,
+    "protected_baseline_or_ignored_mismatches": [],
+    "present_worktree_differences_from_phase_2_0_inventory": [
+      "results/environment.json",
+      "results/flygym/metadata.json"
+    ],
+    "pinned_inputs_sha256": {
+      "proofread_root_ids_783": true,
+      "proofread_connections_783": true,
+      "per_neuron_neuropil_count_pre_783": true,
+      "annotations783": true,
+      "shiu_model_py": true,
+      "shiu_utils_py": true,
+      "shiu_LICENSE": true,
+      "shiu_environment_full_yml": true,
+      "shiu_example_ipynb": true,
+      "shiu_figures_ipynb": true,
+      "shiu_2023_03_23_completeness_630_final_csv": true,
+      "shiu_2023_03_23_connectivity_630_final_parquet": true,
+      "reference_sugarR_parquet": true,
+      "reference_sugarR_100Hz_parquet": true,
+      "annotations630": true
+    },
+    "manifest_excluded_downloads": [
+      "flywire_synapses_783",
+      "reward_data",
+      "reward_code"
+    ]
+  },
+  "anatomy": {
+    "v630_model_neurons": 127400,
+    "v630_original_connection_rows": 14687178,
+    "v630_synapse_count": 52793639,
+    "v630_population_counts": {
+      "KC": 5177,
+      "ALPN": 685,
+      "ORN": 2274,
+      "visual": 7851,
+      "gustatory": 335,
+      "sensory": 9145,
+      "PAM": 293,
+      "PPL1": 16,
+      "APL": 2,
+      "DPM": 2,
+      "MBON": 97,
+      "DN": 1299,
+      "octopamine_predicted": 134,
+      "sugar": 21,
+      "water": 18,
+      "MN9": 2,
+      "core": 6270,
+      "hygrosensory": 74,
+      "ORN_DM1": 68,
+      "ORN_VA2": 67,
+      "DM1_lPN": 2,
+      "VA2_adPN": 2,
+      "hDeltaC": 21,
+      "PFL3": 24,
+      "DNa01": 4,
+      "DNa02": 2,
+      "DNp09": 4,
+      "DNg13": 2,
+      "BPN": 0
+    },
+    "v630_annotation_candidates": {
+      "ORN_DM1": {
+        "720575940605328230": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940606001074": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940607927817": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940610059726": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940614102930": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940614522847": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940614559163": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940615253702": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940615723350": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940616546333": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940616941524": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940617351990": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940617577797": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940617825563": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940618539422": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940618696920": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940619419757": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940619451233": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940619702337": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940619789248": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940619844534": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940620028788": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940620071872": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940620574305": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940621841629": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940622276791": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940622281399": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940622564621": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940622651389": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940622891923": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940623942119": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940623993836": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940624223888": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940624689336": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940625821758": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940626779644": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940626868818": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940626976522": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940627163560": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940627253865": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940627316303": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940627526735": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940627996315": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940628429056": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940628749111": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940629350782": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940629728732": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940629918762": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940630496975": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940630664273": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940631217782": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940631240296": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940632224031": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940633471839": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940635146926": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940635562096": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940635757936": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940636093541": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940636187054": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940637447514": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940637472053": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940639080526": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940639427416": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940642284704": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940643977070": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940643980910": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940645824035": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        },
+        "720575940647088004": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_DM1"
+        }
+      },
+      "ORN_VA2": {
+        "720575940605834626": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940606108862": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940607811420": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940610922202": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940610999794": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940611218418": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940611237034": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940611369938": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940613509010": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940613666666": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940614014431": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940614257986": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940614833567": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940616192473": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940616194397": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940616205405": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940616486795": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940616834331": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940617009638": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940617681822": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940618512331": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940619093524": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940619360532": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940620028080": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940620030384": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940620319329": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940620555252": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940620572933": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940620822049": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940620831265": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940621326874": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940621808227": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940621821004": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940622063871": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940623482355": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940623801276": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940624096708": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940625383299": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940625757053": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940626034195": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940626530564": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940626571592": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940626879484": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940627737073": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940628641871": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940629232492": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940629263872": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940629677655": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940631174431": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940631203896": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940632315106": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940632356066": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940633668031": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940634530155": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940636052080": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940637846069": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940638410611": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940638852736": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940639448528": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940640027637": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940644028452": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940644076398": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940645211939": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940645214243": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940645576756": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940646120324": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        },
+        "720575940646142004": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "ORN_VA2"
+        }
+      },
+      "DM1_lPN": {
+        "720575940626410012": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "DM1_lPN"
+        },
+        "720575940631205238": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "DM1_lPN"
+        }
+      },
+      "VA2_adPN": {
+        "720575940619633787": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "VA2_adPN"
+        },
+        "720575940647094819": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "VA2_adPN"
+        }
+      },
+      "hDeltaC": {
+        "720575940612851367": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940614154786": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940614966214": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940617494232": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940618694638": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940618770311": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940619797488": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940620058537": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940621347583": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940622811116": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940623781268": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940628211244": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940628219479": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940629468739": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940631366483": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940631725011": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940631983277": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940632052010": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940635678942": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940638250112": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        },
+        "720575940643703588": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "hDeltaC"
+        }
+      },
+      "PFL3": {
+        "720575940605640905": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940612870952": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940616654370": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940617895883": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940618759361": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940619006087": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940619648116": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940619802800": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940620163056": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940620202266": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940622234326": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940622727629": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940624320318": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940625308162": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940628457448": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940628587202": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940630653604": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940630728588": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940631151663": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940635430030": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940635481262": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940636868186": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940638901875": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        },
+        "720575940644706083": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "PFL3"
+        }
+      },
+      "DNa01": {
+        "720575940618167579": {
+          "side": "left",
+          "cell_type": "DNae003",
+          "hemibrain_type": "DNa01"
+        },
+        "720575940623860202": {
+          "side": "left",
+          "cell_type": "DNa01",
+          "hemibrain_type": "VES006"
+        },
+        "720575940626328707": {
+          "side": "right",
+          "cell_type": "DNae003",
+          "hemibrain_type": "DNa01"
+        },
+        "720575940644438551": {
+          "side": "right",
+          "cell_type": "DNa01",
+          "hemibrain_type": "VES006"
+        }
+      },
+      "DNa02": {
+        "720575940604737708": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "DNa02"
+        },
+        "720575940629327659": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "DNa02"
+        }
+      },
+      "DNp09": {
+        "720575940619498968": {
+          "side": "left",
+          "cell_type": "DNpe060",
+          "hemibrain_type": "DNp09"
+        },
+        "720575940627652358": {
+          "side": "right",
+          "cell_type": null,
+          "hemibrain_type": "DNp09"
+        },
+        "720575940633095137": {
+          "side": "right",
+          "cell_type": "DNpe060",
+          "hemibrain_type": "DNp09"
+        },
+        "720575940635872101": {
+          "side": "left",
+          "cell_type": null,
+          "hemibrain_type": "DNp09"
+        }
+      },
+      "DNg13": {
+        "720575940616471052": {
+          "side": "left",
+          "cell_type": "DNg13",
+          "hemibrain_type": "hb1696530677"
+        },
+        "720575940633270497": {
+          "side": "right",
+          "cell_type": "DNg13",
+          "hemibrain_type": "hb1696530677"
+        }
+      },
+      "BPN": {}
+    },
+    "v630_MN9_root_ids": [
+      "720575940645521262",
+      "720575940660219265"
+    ],
+    "direct_anatomical_edges_by_minimum_synapse_count": {
+      "sugar->MN9": {
+        "1": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "5": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "10": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        }
+      },
+      "water->MN9": {
+        "1": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "5": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "10": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        }
+      },
+      "sugar->ALPN": {
+        "1": {
+          "directed_pairs": 9,
+          "synapse_count": 10
+        },
+        "5": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "10": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        }
+      },
+      "water->ALPN": {
+        "1": {
+          "directed_pairs": 19,
+          "synapse_count": 92
+        },
+        "5": {
+          "directed_pairs": 7,
+          "synapse_count": 70
+        },
+        "10": {
+          "directed_pairs": 3,
+          "synapse_count": 41
+        }
+      },
+      "sugar->PAM": {
+        "1": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "5": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "10": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        }
+      },
+      "water->PAM": {
+        "1": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "5": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "10": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        }
+      },
+      "gustatory->KC": {
+        "1": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "5": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "10": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        }
+      },
+      "ORN->ALPN": {
+        "1": {
+          "directed_pairs": 19370,
+          "synapse_count": 165976
+        },
+        "5": {
+          "directed_pairs": 7683,
+          "synapse_count": 144839
+        },
+        "10": {
+          "directed_pairs": 4897,
+          "synapse_count": 126488
+        }
+      },
+      "ORN_DM1->DM1_lPN": {
+        "1": {
+          "directed_pairs": 135,
+          "synapse_count": 6174
+        },
+        "5": {
+          "directed_pairs": 135,
+          "synapse_count": 6174
+        },
+        "10": {
+          "directed_pairs": 135,
+          "synapse_count": 6174
+        }
+      },
+      "ORN_VA2->VA2_adPN": {
+        "1": {
+          "directed_pairs": 134,
+          "synapse_count": 3409
+        },
+        "5": {
+          "directed_pairs": 133,
+          "synapse_count": 3405
+        },
+        "10": {
+          "directed_pairs": 132,
+          "synapse_count": 3396
+        }
+      },
+      "DM1_lPN->KC": {
+        "1": {
+          "directed_pairs": 897,
+          "synapse_count": 13518
+        },
+        "5": {
+          "directed_pairs": 771,
+          "synapse_count": 13294
+        },
+        "10": {
+          "directed_pairs": 634,
+          "synapse_count": 12293
+        }
+      },
+      "VA2_adPN->KC": {
+        "1": {
+          "directed_pairs": 721,
+          "synapse_count": 9068
+        },
+        "5": {
+          "directed_pairs": 601,
+          "synapse_count": 8783
+        },
+        "10": {
+          "directed_pairs": 430,
+          "synapse_count": 7573
+        }
+      },
+      "ALPN->KC": {
+        "1": {
+          "directed_pairs": 27845,
+          "synapse_count": 329326
+        },
+        "5": {
+          "directed_pairs": 21503,
+          "synapse_count": 316785
+        },
+        "10": {
+          "directed_pairs": 15684,
+          "synapse_count": 275563
+        }
+      },
+      "KC->APL": {
+        "1": {
+          "directed_pairs": 5215,
+          "synapse_count": 116727
+        },
+        "5": {
+          "directed_pairs": 5177,
+          "synapse_count": 116676
+        },
+        "10": {
+          "directed_pairs": 5135,
+          "synapse_count": 116336
+        }
+      },
+      "APL->KC": {
+        "1": {
+          "directed_pairs": 5194,
+          "synapse_count": 98547
+        },
+        "5": {
+          "directed_pairs": 5166,
+          "synapse_count": 98485
+        },
+        "10": {
+          "directed_pairs": 4945,
+          "synapse_count": 96738
+        }
+      },
+      "KC->MBON": {
+        "1": {
+          "directed_pairs": 62177,
+          "synapse_count": 256648
+        },
+        "5": {
+          "directed_pairs": 21437,
+          "synapse_count": 169966
+        },
+        "10": {
+          "directed_pairs": 4594,
+          "synapse_count": 60448
+        }
+      },
+      "DPM->KC": {
+        "1": {
+          "directed_pairs": 4058,
+          "synapse_count": 9276
+        },
+        "5": {
+          "directed_pairs": 322,
+          "synapse_count": 1884
+        },
+        "10": {
+          "directed_pairs": 4,
+          "synapse_count": 81
+        }
+      },
+      "PAM->KC": {
+        "1": {
+          "directed_pairs": 33985,
+          "synapse_count": 40981
+        },
+        "5": {
+          "directed_pairs": 161,
+          "synapse_count": 928
+        },
+        "10": {
+          "directed_pairs": 3,
+          "synapse_count": 32
+        }
+      },
+      "PPL1->KC": {
+        "1": {
+          "directed_pairs": 10721,
+          "synapse_count": 16367
+        },
+        "5": {
+          "directed_pairs": 144,
+          "synapse_count": 787
+        },
+        "10": {
+          "directed_pairs": 2,
+          "synapse_count": 22
+        }
+      },
+      "PAM->MBON": {
+        "1": {
+          "directed_pairs": 1612,
+          "synapse_count": 10566
+        },
+        "5": {
+          "directed_pairs": 597,
+          "synapse_count": 8687
+        },
+        "10": {
+          "directed_pairs": 304,
+          "synapse_count": 6823
+        }
+      },
+      "PPL1->MBON": {
+        "1": {
+          "directed_pairs": 277,
+          "synapse_count": 4119
+        },
+        "5": {
+          "directed_pairs": 102,
+          "synapse_count": 3823
+        },
+        "10": {
+          "directed_pairs": 68,
+          "synapse_count": 3593
+        }
+      },
+      "MBON->DN": {
+        "1": {
+          "directed_pairs": 362,
+          "synapse_count": 3128
+        },
+        "5": {
+          "directed_pairs": 119,
+          "synapse_count": 2701
+        },
+        "10": {
+          "directed_pairs": 70,
+          "synapse_count": 2384
+        }
+      },
+      "hDeltaC->PFL3": {
+        "1": {
+          "directed_pairs": 7,
+          "synapse_count": 8
+        },
+        "5": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "10": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        }
+      },
+      "PFL3->DNa01": {
+        "1": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "5": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        },
+        "10": {
+          "directed_pairs": 0,
+          "synapse_count": 0
+        }
+      },
+      "PFL3->DNa02": {
+        "1": {
+          "directed_pairs": 24,
+          "synapse_count": 496
+        },
+        "5": {
+          "directed_pairs": 24,
+          "synapse_count": 496
+        },
+        "10": {
+          "directed_pairs": 22,
+          "synapse_count": 479
+        }
+      }
+    }
+  },
+  "historical_C0_activity": {
+    "spike_events_by_phase_split_condition": {
+      "2.0/calibration/sugar100": {
+        "trials": 3,
+        "KC": 0,
+        "ALPN": 0,
+        "PAM": 0,
+        "PPL1": 0,
+        "APL": 0,
+        "MBON": 0,
+        "DPM": 0,
+        "MN9": 350,
+        "core": 0
+      },
+      "2.0/heldout/sugar200": {
+        "trials": 3,
+        "KC": 0,
+        "ALPN": 0,
+        "PAM": 0,
+        "PPL1": 0,
+        "APL": 0,
+        "MBON": 0,
+        "DPM": 0,
+        "MN9": 463,
+        "core": 0
+      },
+      "2.0/heldout/water160": {
+        "trials": 3,
+        "KC": 0,
+        "ALPN": 481,
+        "PAM": 0,
+        "PPL1": 0,
+        "APL": 0,
+        "MBON": 0,
+        "DPM": 0,
+        "MN9": 29,
+        "core": 481
+      },
+      "2.1/train/sugar80": {
+        "trials": 10,
+        "KC": 0,
+        "ALPN": 0,
+        "PAM": 0,
+        "PPL1": 0,
+        "APL": 0,
+        "MBON": 0,
+        "DPM": 0,
+        "MN9": 998,
+        "core": 0
+      },
+      "2.1/train/sugar120": {
+        "trials": 10,
+        "KC": 0,
+        "ALPN": 0,
+        "PAM": 0,
+        "PPL1": 0,
+        "APL": 0,
+        "MBON": 0,
+        "DPM": 0,
+        "MN9": 1285,
+        "core": 0
+      },
+      "2.1/train/water120": {
+        "trials": 10,
+        "KC": 0,
+        "ALPN": 1325,
+        "PAM": 0,
+        "PPL1": 0,
+        "APL": 0,
+        "MBON": 0,
+        "DPM": 0,
+        "MN9": 5,
+        "core": 1325
+      },
+      "2.1/validation/sugar80": {
+        "trials": 5,
+        "KC": 0,
+        "ALPN": 0,
+        "PAM": 0,
+        "PPL1": 0,
+        "APL": 0,
+        "MBON": 0,
+        "DPM": 0,
+        "MN9": 514,
+        "core": 0
+      },
+      "2.1/validation/sugar120": {
+        "trials": 5,
+        "KC": 0,
+        "ALPN": 0,
+        "PAM": 0,
+        "PPL1": 0,
+        "APL": 0,
+        "MBON": 0,
+        "DPM": 0,
+        "MN9": 670,
+        "core": 0
+      },
+      "2.1/validation/water120": {
+        "trials": 5,
+        "KC": 0,
+        "ALPN": 666,
+        "PAM": 0,
+        "PPL1": 0,
+        "APL": 0,
+        "MBON": 0,
+        "DPM": 0,
+        "MN9": 1,
+        "core": 666
+      },
+      "2.1/test/sugar80": {
+        "trials": 5,
+        "KC": 0,
+        "ALPN": 0,
+        "PAM": 0,
+        "PPL1": 0,
+        "APL": 0,
+        "MBON": 0,
+        "DPM": 0,
+        "MN9": 518,
+        "core": 0
+      },
+      "2.1/test/water120": {
+        "trials": 5,
+        "KC": 0,
+        "ALPN": 663,
+        "PAM": 0,
+        "PPL1": 0,
+        "APL": 0,
+        "MBON": 0,
+        "DPM": 0,
+        "MN9": 2,
+        "core": 663
+      },
+      "2.1/test/sugar160": {
+        "trials": 5,
+        "KC": 0,
+        "ALPN": 0,
+        "PAM": 0,
+        "PPL1": 0,
+        "APL": 0,
+        "MBON": 0,
+        "DPM": 0,
+        "MN9": 734,
+        "core": 0
+      }
+    },
+    "unique_spiking_ALPN_root_ids_in_these_trials": [
+      "720575940620445062",
+      "720575940623617973",
+      "720575940633356883"
+    ]
+  },
+  "historical_phase_2_1_C0_cost": {
+    "trials": 60,
+    "min_median_max": {
+      "simulation_s": [
+        2.367597415999626,
+        2.4373499164994428,
+        2.839551625002059
+      ],
+      "initialization_s": [
+        2.23511900000085,
+        2.3843175000001793,
+        3.429732332999265
+      ],
+      "compile_s": [
+        0.4552031659986824,
+        0.4864123335009935,
+        28.019084749998
+      ],
+      "total_s": [
+        5.100703708001674,
+        5.325152187499043,
+        32.94252333300028
+      ],
+      "peak_rss_mib": [
+        1266.515625,
+        2069.5859375,
+        2074.640625
+      ]
+    }
+  }
+}
