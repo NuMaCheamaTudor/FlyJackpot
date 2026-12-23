@@ -36,9 +36,10 @@ No neural activity is synthesized. Population activity appears only for the Phas
 |---|---|
 | Studio tests (`tests/test_studio_*.py`, 219 tests) | **219 passed** |
 | Whole suite in the working tree (273 tests) | 272 passed, **1 failed**: `test_circuits.py::test_reference_and_baseline_preserved` |
-| Existing (non-studio) suite in a clean checkout | **44 passed, 10 skipped, 0 failed** |
+| Whole suite in a fresh clone, with the local data copied in | **273 passed, 0 skipped, 0 failed** |
+| Whole suite in a fresh clone, nothing added | 256 passed, 16 skipped, **1 failed**: `test_actual_matched_inputs_and_reference_seed_replay` |
 
-The one failure is caused by the user's preserved local edit of `results/environment.json`, which is a baseline-hashed file. In the clean checkout the same test passes. The 10 skips occur because a fresh worktree lacks the gitignored downloaded data; those tests pass in the working tree.
+The one failure is caused by the user's preserved local edit of `results/environment.json`, which is a baseline-hashed file. In a fresh clone the same test passes. In a bare clone the 16 skips and the one failure occur because the downloaded data and local recordings are gitignored; that failing test does not check for its recordings and raises `FileNotFoundError`.
 
 **What the studio tests cover:**
 - scenario loading and about 48 invalid configurations;
