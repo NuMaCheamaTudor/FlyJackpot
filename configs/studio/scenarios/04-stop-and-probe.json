@@ -3,7 +3,7 @@
   "id": "stop-and-probe",
   "name": "Stop and interact (diagnostic probe)",
   "description": "A short post straight ahead. The fly approaches, stops, performs an explicitly scripted diagnostic foreleg probe (tapping animation) on the post, then turns around and walks away.",
-  "expected_behavior": "Approach, stop, foreleg probe with recorded foreleg-object contacts, a pivot away and resumed walking.",
+  "expected_behavior": "Approach, stop, foreleg probe with recorded foreleg-object contacts, a scripted back-away and turn, then resumed walking.",
   "seed": 2,
   "duration_s": 3.0,
   "arena": {"half_size_mm": [12, 12], "walls": true, "terrain": "flat",

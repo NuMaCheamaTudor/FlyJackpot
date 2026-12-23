@@ -1,0 +1,158 @@
+{
+ "id": "user-layout-s4751",
+ "name": "Edited multi-object layout (manual-test regression)",
+ "description": "Three probe targets (two beads, one post) separated by pillars and a block. The scripted forage controller visits them in order, probing each, then wanders.",
+ "expected_behavior": "Sequential approach/stop/probe/resume cycles at several objects with avoidance in between.",
+ "seed": 4751,
+ "duration_s": 9,
+ "arena": {
+  "half_size_mm": [
+   16,
+   16
+  ],
+  "walls": true,
+  "wall_height_mm": 1.2,
+  "terrain": "flat",
+  "floor_rgb": [
+   0.26,
+   0.34,
+   0.29
+  ],
+  "floor_rgb2": [
+   0.31,
+   0.4,
+   0.34
+  ]
+ },
+ "start": {
+  "x": -8,
+  "y": -6,
+  "heading_deg": 30
+ },
+ "objects": [
+  {
+   "id": "bead-1",
+   "kind": "bead",
+   "x": -2.5,
+   "y": -1.5,
+   "size": 0.45,
+   "height": 1,
+   "yaw_deg": 0,
+   "label": ""
+  },
+  {
+   "id": "post-2",
+   "kind": "post",
+   "x": 4.5,
+   "y": 3.5,
+   "size": 0.4,
+   "height": 0.25,
+   "yaw_deg": 0,
+   "label": ""
+  },
+  {
+   "id": "bead-3",
+   "kind": "bead",
+   "x": -3.5,
+   "y": 6.5,
+   "size": 0.45,
+   "height": 1,
+   "yaw_deg": 0,
+   "label": ""
+  },
+  {
+   "id": "pillar-1",
+   "kind": "pillar",
+   "x": 1.5,
+   "y": 0,
+   "size": 0.8,
+   "height": 1.2,
+   "yaw_deg": 0,
+   "label": ""
+  },
+  {
+   "id": "block-1",
+   "kind": "block",
+   "x": 0.5,
+   "y": 6,
+   "size": 0.9,
+   "height": 0.8,
+   "yaw_deg": 30,
+   "label": ""
+  },
+  {
+   "id": "patch-1",
+   "kind": "patch",
+   "x": 8,
+   "y": -6,
+   "size": 1.4,
+   "height": 1,
+   "yaw_deg": 0,
+   "label": ""
+  },
+  {
+   "id": "pillar-2",
+   "kind": "pillar",
+   "x": -8.92,
+   "y": -1.09,
+   "size": 0.8,
+   "height": 1.2,
+   "yaw_deg": 0,
+   "label": ""
+  },
+  {
+   "id": "bead-2",
+   "kind": "bead",
+   "x": 0.77,
+   "y": -6.29,
+   "size": 0.45,
+   "height": 0.25,
+   "yaw_deg": 0,
+   "label": ""
+  }
+ ],
+ "controller": {
+  "mode": "scripted-forage",
+  "cruise_drive": 1.0,
+  "turn_gain": 1.4,
+  "stop_distance_mm": 1.0,
+  "probe_s": 0.6,
+  "settle_s": 0.12,
+  "wander_turn_every_s": 0.6,
+  "avoid_distance_mm": 2.6,
+  "targets": [
+   "bead-1",
+   "post-2",
+   "bead-3",
+   "bead-2"
+  ],
+  "waypoints": []
+ },
+ "random_layout": null,
+ "validation": [
+  {
+   "check": "interactions",
+   "min": 2
+  },
+  {
+   "check": "modes",
+   "include": [
+    "approach",
+    "stop",
+    "probe",
+    "resume",
+    "turn"
+   ]
+  },
+  {
+   "check": "no_flip"
+  },
+  {
+   "check": "in_arena"
+  }
+ ],
+ "recording": null,
+ "frame_ticks": 100,
+ "accent": "#7bd88f",
+ "schema": "flyjackpot-studio-scenario-v1"
+}

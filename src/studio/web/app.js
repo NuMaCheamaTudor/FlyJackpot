@@ -3,9 +3,9 @@
 // All telemetry shown here comes from the server's recorded episode data.
 
 const $ = (id) => document.getElementById(id);
-const MODES = ["walk", "turn", "approach", "avoid", "stop", "probe", "resume", "done"];
+const MODES = ["walk", "turn", "approach", "avoid", "stop", "probe", "resume", "done", "recover"];
 const MODE_COLORS = { walk: "#6ddcbd", turn: "#a880f2", approach: "#549ef9", avoid: "#fa993f",
-  stop: "#f25454", probe: "#fdd940", resume: "#8ce673", done: "#999999" };
+  stop: "#f25454", probe: "#fdd940", resume: "#8ce673", done: "#999999", recover: "#f273bf" };
 const KIND_COLORS = { pillar: "#8c94a8", block: "#9e8570", bead: "#f29e33", post: "#5cb8e0", patch: "#edcc40" };
 const KIND_DEFAULTS = { bead: { size: 0.45, height: 0.25 }, post: { size: 0.4, height: 0.25 },
   pillar: { size: 0.8, height: 1.2 }, block: { size: 0.9, height: 0.8 }, patch: { size: 1.2, height: 0.1 } };
@@ -441,7 +441,8 @@ function updatePanels(i) {
   else if (mode === "stop") label = `Stopped at ${T.target[i] || "waypoint"}`;
   else if (mode === "approach") label = `Approaching ${T.target[i]}`;
   else if (mode === "avoid") label = "Avoiding obstacle";
-  else if (mode === "turn") label = "Pivot turn";
+  else if (mode === "turn") label = "Turning (scripted)";
+  else if (mode === "recover") label = "Scripted recovery · backing away";
   else if (mode === "resume") label = "Resuming locomotion";
   if (T.touching[i] && T.touching[i].length) label += `  ·  contact: ${T.touching[i].join(", ")}`;
   $("hud-label").textContent = label;

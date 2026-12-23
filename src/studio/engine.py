@@ -21,6 +21,8 @@ from src.studio.motor import TICK_SECONDS, Gait
 from src.studio.scenario import Scenario
 from src.studio.world import StudioArena, make_fly
 
+LEG_PREFIXES = ("LF", "LM", "LH", "RF", "RM", "RH")
+
 STATE_SPEC = mujoco.mjtState.mjSTATE_INTEGRATION
 CHECKPOINT_EVERY_TICKS = 5000
 
@@ -162,7 +164,8 @@ class StudioEngine:
                     self.controller.events.append({"tick": self.tick, "type": "fault",
                                                    "label": "Body flipped"})
                 (left, right), probe = self.controller.update(
-                    self.tick, self.pose(), {t for t, _ in touching})
+                    self.tick, self.pose(), {t for t, _ in touching},
+                    {t for t, part in touching if not part.startswith(LEG_PREFIXES)})
                 self.gait.set_drive(left, right)
                 self.gait.set_probe(probe)
                 prof["control"] += clock() - began

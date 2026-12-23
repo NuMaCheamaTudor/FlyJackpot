@@ -11,7 +11,9 @@ import math
 import numpy as np
 import pytest
 
-from src.studio.controller import MODES, Pose, ScriptedController
+from src.studio.controller import (BACK_DRIVE, MODES, PIVOT_LEFT, PIVOT_RIGHT,
+                                   PROBE_BACKUP_TICKS, TURN_LEFT, TURN_RIGHT, Pose,
+                                   ScriptedController)
 from src.studio.engine import CHECKPOINT_EVERY_TICKS, StudioEngine, run_episode
 from src.studio.motor import Gait
 from src.studio.scenario import SCENARIO_DIR, Scenario, load_scenario
@@ -57,7 +59,8 @@ def test_gait_snapshot_restore_reproduces_actions():
 def test_gait_drive_clipping_and_probe_blend():
     gait = Gait(seed=0)
     gait.set_drive(5.0, -5.0)
-    assert tuple(gait.drive) == (1.2, -1.0)
+    assert tuple(gait.drive_target) == (1.2, -1.0)      # clipped command
+    assert tuple(gait.drive) == (0.0, 0.0)              # reached by a ramp, not a jump
     action = gait.action()
     assert action["joints"].shape == (42,) and action["adhesion"].shape == (6,)
     assert np.isfinite(action["joints"]).all()
@@ -102,10 +105,16 @@ def test_forage_approach_stop_probe_resume_sequence():
     assert len(end) == 1 and end[0]["touched"] is True and end[0]["target"] == "bead"
     assert c.target is None and c.visited == ["bead"]
     assert mode_sequence(c)[:4] == ["approach", "stop", "probe", "resume"]
-    # Resuming means turning away from the probed object (pivot in place).
+    # Resuming means first backing away from the probed object ...
     drive, _ = c.update(4240, Pose(2.6, 0, 0, 0), set())
-    assert c.mode == "turn" and drive[0] * drive[1] < 0
-    drive, _ = c.update(4260, Pose(2.6, 0, math.pi, 0), set())
+    assert c.mode == "resume" and drive == BACK_DRIVE
+    # ... then turning away from it (arc, three-point back-up or turn on the spot) ...
+    t = 4220 + PROBE_BACKUP_TICKS + 20
+    drive, _ = c.update(t, Pose(1.0, 0, 0, 0), set())
+    assert c.mode in ("turn", "avoid")
+    assert drive in (TURN_LEFT, TURN_RIGHT, PIVOT_LEFT, PIVOT_RIGHT, BACK_DRIVE)
+    # ... and walking off once it faces away.
+    drive, _ = c.update(t + 20, Pose(1.0, 0, math.pi, 0), set())
     assert c.mode == "resume" and drive[0] > 0 and drive[1] > 0
     for event in c.events:
         assert isinstance(event["label"], str) and event["label"]
@@ -135,7 +144,7 @@ def test_forage_pivots_toward_target_behind():
                                               "size": 0.45}]))
     drive, _ = c.update(0, Pose(0, 0, 0, 0), set())
     assert c.mode == "turn"
-    assert drive in ((-1.0, 1.0), (1.0, -1.0))
+    assert drive in (TURN_LEFT, TURN_RIGHT)      # open space: the measured low-bounce arc
 
 
 def test_waypoint_stop_and_resume():
