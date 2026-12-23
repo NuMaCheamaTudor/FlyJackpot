@@ -442,7 +442,7 @@ function updatePanels(i) {
   else if (mode === "approach") label = `Approaching ${T.target[i]}`;
   else if (mode === "avoid") label = "Avoiding obstacle";
   else if (mode === "turn") label = "Turning (scripted)";
-  else if (mode === "recover") label = "Scripted recovery · backing away";
+  else if (mode === "recover") label = "Scripted recovery";
   else if (mode === "resume") label = "Resuming locomotion";
   if (T.touching[i] && T.touching[i].length) label += `  ·  contact: ${T.touching[i].join(", ")}`;
   $("hud-label").textContent = label;

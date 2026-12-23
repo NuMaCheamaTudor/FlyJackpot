@@ -11,7 +11,7 @@ import math
 import numpy as np
 import pytest
 
-from src.studio.controller import (BACK_DRIVE, MODES, PIVOT_LEFT, PIVOT_RIGHT,
+from src.studio.controller import (AVOID_MIN_TICKS, BACK_DRIVE, MODES, PIVOT_LEFT, PIVOT_RIGHT,
                                    PROBE_BACKUP_TICKS, TURN_LEFT, TURN_RIGHT, Pose,
                                    ScriptedController)
 from src.studio.engine import CHECKPOINT_EVERY_TICKS, StudioEngine, run_episode
@@ -175,8 +175,11 @@ def test_avoid_when_obstacle_near_and_walk_when_clear():
     assert c.mode == "avoid"
     assert drive[0] > drive[1]   # veer right, away from the pillar on the left
     assert any(e.get("to") == "avoid" for e in c.events)
-    drive, _ = c.update(20, Pose(5, -5, 0.6, 0), set())     # far from everything
-    assert c.mode == "walk"
+    clear = Pose(5, -5, 0.6, 0)                             # far from everything
+    c.update(20, clear, set())
+    assert c.mode == "avoid"                                # the label is held briefly ...
+    c.update(AVOID_MIN_TICKS, clear, set())
+    assert c.mode == "walk"                                 # ... so it cannot flicker
     assert mode_sequence(c) == ["avoid", "walk"]
 
 

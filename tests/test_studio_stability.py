@@ -20,7 +20,9 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from src.studio.controller import (BACK_DRIVE, MODE_CODE, MODES, STUCK_WINDOW_TICKS,
+from experiments.studio_controller_fuzz import build, simulate
+from src.studio.controller import (BACK_DRIVE, CREEP_DRIVE, MODE_CODE, MODES, PIVOT_LEFT, PIVOT_RIGHT,
+                                   STUCK_WINDOW_TICKS,
                                    TURN_LEFT, TURN_RIGHT, Pose, ScriptedController)
 from src.studio.engine import run_episode
 from src.studio.episode import Episode
@@ -70,6 +72,22 @@ def test_turn_does_not_chatter_after_ending():
     assert c.mode != "turn"
     transitions = [e for e in c.events if e["type"] == "mode"]
     assert len(transitions) <= 3
+
+
+def test_new_target_replaces_the_goal_of_a_turn_in_progress():
+    """Regression (manual-test layout): the next target lay straight ahead, but the fly
+    first completed the turn away from the probed object, a full circle."""
+    c = ScriptedController(scenario(objects=[
+        {"id": "a", "kind": "bead", "x": 5, "y": 8, "size": 0.45},
+        {"id": "b", "kind": "bead", "x": 8, "y": 0, "size": 0.45}],
+        controller={"mode": "scripted-forage", "targets": ["a", "b"]}))
+    c.queue, c.resume_heading, c.resume_until = ["b"], math.pi, 1000
+    for tick in range(0, 1000, 20):                # turning away from the probed object
+        c.update(tick, Pose(0, 0, 0, 0), set())
+    assert c.mode == "turn"
+    drive, _ = c.update(1000, Pose(0, 0, 0, 0), set())
+    assert c.target == "b" and c.mode == "approach"
+    assert drive[0] == pytest.approx(drive[1])     # straight ahead
 
 
 def test_goal_flipping_sides_during_a_turn_keeps_the_committed_direction(monkeypatch):
@@ -140,6 +158,81 @@ def test_recovery_completes_into_a_detour():
             break
     assert c.mode != "recover"
     assert any(e.get("label") == "Detour after recovery" for e in c.events)
+
+
+def _peak_per_second(controller, kind):
+    ticks = np.asarray([e["tick"] for e in controller.events if e["type"] == kind])
+    return int((np.searchsorted(ticks, ticks + 10_000) - np.arange(len(ticks))).max()) \
+        if len(ticks) else 0
+
+
+def test_turn_after_a_turn_timeout_gets_a_fresh_timer(monkeypatch):
+    """Regression (stress episode tight-s244): 150 recoveries, one every 6 ms.
+
+    With no room to back up, the turn after a "did not align" recovery started at once
+    and kept the expired timer of the previous one.
+    """
+    c = ScriptedController(scenario())
+    monkeypatch.setattr(c, "_can_back_up", lambda *a, **k: False)
+    tick = 0
+    while not any(e["type"] == "recovery" for e in c.events):
+        # Drifts more than the no-progress threshold but never aligns with the goal.
+        c.update(tick, Pose(1e-4 * tick, 0, 0, 0), set())
+        tick += 20
+    assert [e["label"] for e in c.events if e["type"] == "recovery"] == [
+        "Recovery: Turn did not align"]
+    first = tick
+    while tick < first + 10_000:
+        c.update(tick, Pose(1e-4 * tick, 0, 0, 0), set())
+        tick += 20
+    assert sum(e["type"] == "recovery" for e in c.events) == 1
+
+
+def test_recovery_without_room_to_back_up_acts_instead_of_retrying(monkeypatch):
+    """Regression (stress episode tight-s226): zero-length recoveries every 4 ms."""
+    c = ScriptedController(scenario())
+    monkeypatch.setattr(c, "_blocked", lambda x, y, thetas, *a, **k: np.ones(len(thetas), bool))
+    for tick in range(0, 10_000, 20):
+        drive, _ = c.update(tick, Pose(0, 0, 0, 0), set())
+        if c.mode == "recover":
+            assert drive in (PIVOT_LEFT, PIVOT_RIGHT, BACK_DRIVE, CREEP_DRIVE)  # never idle
+    assert _peak_per_second(c, "recovery") <= 3
+    assert _peak_per_second(c, "mode") <= 8
+
+
+def test_repeated_recovery_in_one_place_tries_another_manoeuvre():
+    """Regression (stress episode tight-s264): wedged between a post behind and a block
+    beside the body, every recovery repeated the same blocked turn and never got free."""
+    c = ScriptedController(scenario(start={"x": 6, "y": -6, "heading_deg": 0}, objects=[
+        {"id": "bead", "kind": "bead", "x": -8, "y": 8, "size": 0.45},
+        {"id": "behind", "kind": "post", "x": -2.0, "y": 0, "size": 0.4},
+        {"id": "beside", "kind": "block", "x": 0, "y": 2.0, "size": 0.7}]))
+    drives, tick = [], 0
+    while len(drives) < 3 and tick < 60_000:
+        before = c.mode
+        c.update(tick, Pose(0, 0, 0, 0), set())
+        if c.mode == "recover" and before != "recover":
+            drives.append(c.drive)
+        tick += 20
+    assert len(drives) == 3 and drives[0] != drives[1]
+    assert CREEP_DRIVE in drives                             # the open way out is tried
+
+
+@pytest.mark.parametrize("kind, seed", [
+    ("tight", 10838), ("packed", 10266), ("packed", 10002), ("tight", 10226)])
+def test_wedged_fuzz_layouts_get_free(kind, seed):
+    """Fuzz layouts that stayed wedged for over 6 s with seven identical recoveries."""
+    assert simulate(build(kind, seed, 8.0)).held_s < 3.0
+
+
+@pytest.mark.parametrize("kind, seed, wander", [
+    ("tight", 10061, False), ("packed", 10395, True), ("packed", 10176, False),
+    ("packed", 10083, True), ("tight", 10103, True)])
+def test_fuzzed_layouts_do_not_loop(kind, seed, wander):
+    """Kinematic fuzz layouts with 27-750 mode changes per second before the fix."""
+    c = simulate(build(kind, seed, 8.0, wander))
+    assert _peak_per_second(c, "recovery") <= 3
+    assert _peak_per_second(c, "mode") <= 12
 
 
 # ---------------------------------------------------- goal deadlines

@@ -14,7 +14,8 @@ Robustness design (measured with experiments/studio_stress.py):
   (experiments/studio_turn_sweep.py); the committed direction never reverses
   while the goal lies near the wrap-around point behind the body.
 * A watchdog detects lack of progress, overlong turning and persistent body
-  contact, and starts a labelled ``recover`` manoeuvre (back up, then detour).
+  contact, and starts a labelled ``recover`` manoeuvre (back up, turn or walk
+  out, then detour); repeated recoveries in one place alternate manoeuvres.
 * Targets and waypoints have deadlines and a recovery budget; an unreachable
   goal is abandoned with an event instead of being pursued indefinitely.
 """
@@ -42,6 +43,7 @@ PIVOT_RIGHT = (0.7, -0.7)
 ARC_RADIUS_MM = 2.5          # path of the arc turn, checked before it is used
 ARC_MARGIN_MM = 1.0
 BACK_DRIVE = (-0.6, -0.6)    # straight backward walking, ~5 mm/s
+CREEP_DRIVE = (0.7, 0.7)     # straight ahead, out of a gap that allows neither backing nor turning
 
 # Geometry and timing of the scripted behaviour (software parameters).
 LOOKAHEAD_MM = 2.2           # length of the swept path checked for clearance
@@ -55,8 +57,10 @@ TURN_ENTER = math.radians(70)
 TURN_EXIT = math.radians(20)
 TURN_REENTER = math.radians(110)   # stricter re-entry for 0.3 s after a turn ends
 TURN_REENTER_TICKS = 3000
+TURN_GAP_TICKS = 1500         # no new turn within 0.15 s of the last one; steer meanwhile
 AVOID_ENTER = math.radians(20)
 AVOID_EXIT = math.radians(8)
+AVOID_MIN_TICKS = 1500        # the "avoid" label is held 0.15 s (label only; steering is unaffected)
 STUCK_WINDOW_TICKS = 6000     # 0.6 s without progress -> recover
 STUCK_DISP_MM = 0.4
 STUCK_TURN = math.radians(20)
@@ -68,6 +72,8 @@ PROBE_BACKUP_TICKS = 4500     # back away from a probed object before turning
 BODY_CONTACT_TICKS = 2500     # 0.25 s of body (non-leg) contact with an obstacle -> recover
 BACKUP_TICKS = 4500           # 0.45 s backing up (includes the drive ramp)
 BACKUP_LENGTH_MM = 1.6
+RECOVER_TURN_TICKS = 3000     # 0.3 s turning on the spot when there is no room to back up
+RECOVER_SAME_PLACE_MM = 1.0   # a recovery this close to the last one tries the next manoeuvre
 DETOUR_TICKS = 6000           # then 0.6 s toward the most open direction
 MAX_GOAL_RECOVERIES = 2       # a third recovery for the same goal abandons it
 GOAL_BASE_S, GOAL_SPEED_MM_S = 3.0, 4.0   # deadline = base + distance / speed
@@ -116,7 +122,9 @@ class ScriptedController:
                  "turn_goal": None, "turn_backed": 0, "turn_backup_until": -1,
                  "turn_backup_from": None, "turn_style": "arc",
                  "turn_exit_tick": -10**9, "turn_pending": False,
-                 "recoveries": 0, "goal_recoveries": 0, "goal_deadline": None}
+                 "recoveries": 0, "goal_recoveries": 0, "goal_deadline": None,
+                 "recover_drive": BACK_DRIVE, "recover_attempt": 0, "recover_from": None,
+                 "turn_purpose": None}
 
     # ----------------------------------------------------------- helpers
     def _set(self, mode, tick, reason, **extra):
@@ -331,23 +339,49 @@ class ScriptedController:
         self.events.append({"tick": tick, "type": "recovery", "label": f"Recovery: {reason}",
                             "target": self.target})
         self.escape_heading = self._escape_direction(pose)
-        can_back = self._can_back_up(pose)
-        self.recover_until = tick + (BACKUP_TICKS if can_back else 0)
-        self._set("recover", tick, f"Backing away ({reason[0].lower() + reason[1:]})")
-        self.drive = BACK_DRIVE if can_back else (0.0, 0.0)
+        # Repeating a manoeuvre that did not move the body cannot free it: try the next one.
+        same_place = self.recover_from is not None and math.hypot(
+            pose.x - self.recover_from[0], pose.y - self.recover_from[1]) < RECOVER_SAME_PLACE_MM
+        self.recover_attempt = self.recover_attempt + 1 if same_place else 0
+        self.recover_from = (pose.x, pose.y)
+        options = self._recovery_options(pose)
+        verb, self.recover_drive, duration = options[self.recover_attempt % len(options)]
+        # A recovery always acts for a while: a zero-length one retried every control step.
+        # Repeated attempts last longer, up to three times.
+        self.recover_until = tick + round(duration * min(1 + 0.5 * self.recover_attempt, 3))
+        self._set("recover", tick, f"{verb} away ({reason[0].lower() + reason[1:]})")
+        self.drive = self.recover_drive
+        self.turn_exit_tick = -10**9     # the next turn gets a fresh timer
         self.history.clear()
         self.body_contact_since = None
         self.turn_sign = 0
         self.turn_pending, self.turn_backup_until = False, -1
         return True
 
+    def _recovery_options(self, pose):
+        """The three recovery manoeuvres, preferred first: (verb, drive, ticks).
+
+        Manoeuvres without clearance come last and are short; they are only reached
+        when the others left the body in the same place.
+        """
+        left = wrap(self.escape_heading - pose.heading) > 0
+        turn = ("Turning", PIVOT_LEFT if left else PIVOT_RIGHT, RECOVER_TURN_TICKS)
+        back_clear = self._can_back_up(pose)
+        ahead_clear = not self._blocked(pose.x, pose.y, [pose.heading], BACKUP_LENGTH_MM,
+                                        margin=SQUEEZE_MARGIN_MM)[0]
+        back = ("Backing", BACK_DRIVE, BACKUP_TICKS if back_clear else RECOVER_TURN_TICKS)
+        ahead = ("Walking", CREEP_DRIVE, BACKUP_TICKS if ahead_clear else RECOVER_TURN_TICKS)
+        return ([back] if back_clear else []) + [turn] + ([ahead] if ahead_clear else []) \
+            + ([] if back_clear else [back]) + ([] if ahead_clear else [ahead])
+
     def _recover(self, tick, pose):
-        """Back up; afterwards head for the escape direction for a while (False when done)."""
+        """Back up (or turn if there is no room); afterwards head for the escape direction for a while (False when done)."""
         if tick < self.recover_until:
-            self.drive = BACK_DRIVE
+            self.drive = tuple(self.recover_drive)
             return True
         self.prev_choice = None
-        self.detour_heading = self.escape_heading
+        walked_out = tuple(self.recover_drive) == CREEP_DRIVE     # keep going that way
+        self.detour_heading = pose.heading if walked_out else self.escape_heading
         self.detour_until = tick + DETOUR_TICKS
         self._set("resume", tick, "Detour after recovery")
         self.locomotion_since = tick
@@ -393,6 +427,13 @@ class ScriptedController:
         detour = tick < self.detour_until
         if detour:
             desired, label, exclude = self.detour_heading, "resume", None
+        purpose = [exclude, detour]
+        if purpose != self.turn_purpose:
+            # A new target (or the end of a detour) replaces the goal of a turn in progress;
+            # otherwise the body first completes a turn it no longer needs.
+            self.turn_purpose = purpose
+            if self.mode == "turn":
+                self.turn_goal, self.turn_sign, self.prev_choice = None, 0, None
         if self.mode == "turn" and self.turn_goal is not None and not self._blocked(
                 pose.x, pose.y, [self.turn_goal], length, exclude)[0]:
             choice = self.turn_goal          # a turn keeps its goal while it stays clear
@@ -400,12 +441,16 @@ class ScriptedController:
             if self.mode == "turn" and self.turn_goal is not None:
                 self.prev_choice = self.turn_goal
             choice = self._choose_heading(pose, desired, exclude, length)
+        if choice is None and detour:
+            choice = desired             # hemmed in: leave along the escape direction
         if choice is None:
             self._start_recovery(tick, pose, "No clear direction")
             return
         error = wrap(choice - pose.heading)
         if self.mode == "turn":
             self.turn_goal = choice
+            if self.turn_sign == 0:
+                self.turn_sign = 1 if error > 0 else -1
             # Passing the goal ends the turn only when nearly aligned. A goal re-chosen on
             # the other side (large error of opposite sign) keeps the committed direction;
             # ending the turn there restarted it the other way on the next control step.
@@ -414,8 +459,8 @@ class ScriptedController:
             if (abs(error) > TURN_EXIT and not overshot) or tick < self.turn_backup_until:
                 self.drive = self._turn_command(tick, pose)
                 return
-        elif abs(error) > (TURN_REENTER if tick - self.turn_exit_tick < TURN_REENTER_TICKS
-                           else TURN_ENTER):
+        elif tick - self.turn_exit_tick >= TURN_GAP_TICKS and abs(error) > (
+                TURN_REENTER if tick - self.turn_exit_tick < TURN_REENTER_TICKS else TURN_ENTER):
             if not (abs(error) > math.radians(160) and self.turn_sign):
                 self.turn_sign = 1 if error > 0 else -1
             self.turn_goal, self.turn_backed, self.turn_backup_until = choice, 0, -1
@@ -429,7 +474,8 @@ class ScriptedController:
         self.turn_sign = 0
         deviation = abs(wrap(choice - desired))
         threshold = AVOID_EXIT if self.mode == "avoid" else AVOID_ENTER
-        if deviation > threshold and not detour:
+        held = self.mode == "avoid" and tick - self.mode_since < AVOID_MIN_TICKS
+        if (deviation > threshold or held) and not detour:
             self._set("avoid", tick, "Steering around an obstacle")
         else:
             reason = {"walk": "Walking", "approach": f"Approaching {self.target}",

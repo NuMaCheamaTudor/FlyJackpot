@@ -66,7 +66,7 @@ def configs(which):
         items += [(f"randomized-s{s}", ("scenario", "randomized-layout", s, 6.0, None))
                   for s in range(321, 329)]
     if which in ("unseen", "all"):
-        # Third held-out set: first run after the last controller change.
+        # Third held-out set; it exposed the recovery loop (tight-s244), then fixed.
         items += [(f"dense-s{s}", ("dense", "randomized-layout", s, 6.0,
                                     {"obstacles": 12, "targets": 3, "min_gap_mm": 1.5}))
                   for s in range(141, 153)]
@@ -75,6 +75,36 @@ def configs(which):
                   for s in range(241, 247)]
         items += [(f"randomized-s{s}", ("scenario", "randomized-layout", s, 6.0, None))
                   for s in range(341, 349)]
+    if which in ("final", "all"):
+        # Fourth held-out set; it exposed the permanent wedge (tight-s264), then fixed.
+        items += [(f"dense-s{s}", ("dense", "randomized-layout", s, 6.0,
+                                    {"obstacles": 12, "targets": 3, "min_gap_mm": 1.5}))
+                  for s in range(161, 173)]
+        items += [(f"tight-s{s}", ("tight", "randomized-layout", s, 6.0,
+                                    {"obstacles": 5, "targets": 3, "min_gap_mm": 1.5}))
+                  for s in range(261, 267)]
+        items += [(f"randomized-s{s}", ("scenario", "randomized-layout", s, 6.0, None))
+                  for s in range(361, 369)]
+    if which in ("confirm", "all"):
+        # Fifth held-out set; it showed fewer probes, traced to stale turn goals, then fixed.
+        items += [(f"dense-s{s}", ("dense", "randomized-layout", s, 6.0,
+                                    {"obstacles": 12, "targets": 3, "min_gap_mm": 1.5}))
+                  for s in range(181, 193)]
+        items += [(f"tight-s{s}", ("tight", "randomized-layout", s, 6.0,
+                                    {"obstacles": 5, "targets": 3, "min_gap_mm": 1.5}))
+                  for s in range(281, 287)]
+        items += [(f"randomized-s{s}", ("scenario", "randomized-layout", s, 6.0, None))
+                  for s in range(381, 389)]
+    if which in ("verify", "all"):
+        # Sixth held-out set: first run after the last controller change.
+        items += [(f"dense-s{s}", ("dense", "randomized-layout", s, 6.0,
+                                    {"obstacles": 12, "targets": 3, "min_gap_mm": 1.5}))
+                  for s in range(401, 413)]
+        items += [(f"tight-s{s}", ("tight", "randomized-layout", s, 6.0,
+                                    {"obstacles": 5, "targets": 3, "min_gap_mm": 1.5}))
+                  for s in range(421, 427)]
+        items += [(f"randomized-s{s}", ("scenario", "randomized-layout", s, 6.0, None))
+                  for s in range(441, 449)]
     return items
 
 
@@ -147,7 +177,10 @@ def write_report(label, set_name, rows, wall_s):
     sets = {"dev": [r for r in rows if r["name"] in {n for n, _ in configs("dev")}],
             "heldout": [r for r in rows if r["name"] in {n for n, _ in configs("heldout")}],
             "fresh": [r for r in rows if r["name"] in {n for n, _ in configs("fresh")}],
-            "unseen": [r for r in rows if r["name"] in {n for n, _ in configs("unseen")}]}
+            "unseen": [r for r in rows if r["name"] in {n for n, _ in configs("unseen")}],
+            "final": [r for r in rows if r["name"] in {n for n, _ in configs("final")}],
+            "confirm": [r for r in rows if r["name"] in {n for n, _ in configs("confirm")}],
+            "verify": [r for r in rows if r["name"] in {n for n, _ in configs("verify")}]}
     report = {"label": label, "set": set_name, "wall_s": wall_s,
               "summary": {k: summarize(v) for k, v in sets.items() if v}, "episodes": rows}
     OUT.mkdir(parents=True, exist_ok=True)
@@ -176,7 +209,7 @@ def rescore(label):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--label", required=True)
-    parser.add_argument("--set", default="all", choices=("dev", "heldout", "fresh", "unseen", "all"))
+    parser.add_argument("--set", default="all", choices=("dev", "heldout", "fresh", "unseen", "final", "confirm", "verify", "all"))
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--only", help="comma-separated config names")
     parser.add_argument("--rescore", action="store_true",
