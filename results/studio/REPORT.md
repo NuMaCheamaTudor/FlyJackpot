@@ -1,6 +1,6 @@
 # Research Studio: implementation and validation report
 
-Branch `claude/research-studio` (not merged). Date: 2026-12-21. Machine: Apple M1 Pro, 8 cores, 16 GB, macOS.
+Merged into `main`. Built 2026-12-21; stability pass 2026-12-23, see [STABILITY.md](STABILITY.md). Machine: Apple M1 Pro, 8 cores, 16 GB, macOS.
 
 ## What was built
 
@@ -11,7 +11,7 @@ A local browser application (`./studio`) on top of the existing FlyGym 1.1.0 / M
 | Scenarios | 7 JSON scenarios in `configs/studio/scenarios/` with seed, controller mode, expected behaviour and automated checks: free exploration, obstacle navigation, approach object, stop and probe, multiple objects, seeded random layout, recorded full-C0 playback |
 | Environment | Configurable arena: size, walls, flat/ridged/pebble terrain, pillars, blocks, beads, posts, floor patches, start pose; seeded layout generation; layout hash |
 | Editing | In-browser layout editor: place and remove objects, drag the start, set heading; an edited layout runs live |
-| Behaviour | Explicitly labelled scripted diagnostic controller: walk, turn (pivot), approach, avoid (boundary following), stop, scripted foreleg probe, resume, done |
+| Behaviour | Explicitly labelled scripted diagnostic controller: walk, turn (arc; three-point back-up or turn on the spot when space is tight), approach, avoid, stop, scripted foreleg probe, resume, scripted recovery, done; drive commands are rate-limited (see STABILITY.md) |
 | Live runs | Supervised worker process with streaming telemetry, pause/resume/stop, crash reporting, and saved episodes with checkpoints and integrity hashes |
 | Viewport | Offscreen MuJoCo rendering over WebSocket; follow, free orbit (rotate/pan/zoom), top-down, close-up and event-aware cinematic cameras; smooth transitions; overlays for trajectory, contacts, mode ring and target marker |
 | Telemetry | Simulation and compute time, throughput, pose, speed, heading, drive, controller mode, ground and object contacts, worker memory, events and checks. Phase 3.1: exact recorded population spike counts and brain/physics runtime per window |
@@ -34,11 +34,11 @@ No neural activity is synthesized. Population activity appears only for the Phas
 
 | Suite | Result |
 |---|---|
-| New studio tests (`tests/test_studio_*.py`, 187 tests) | **187 passed** |
-| Whole suite in the working tree | 240 passed, **1 failed**: `test_circuits.py::test_reference_and_baseline_preserved` |
-| Existing suite in a clean worktree of the same commit | **52 passed, 2 skipped, 0 failed** |
+| Studio tests (`tests/test_studio_*.py`, 219 tests) | **219 passed** |
+| Whole suite in the working tree (273 tests) | 272 passed, **1 failed**: `test_circuits.py::test_reference_and_baseline_preserved` |
+| Existing (non-studio) suite in a clean checkout | **44 passed, 10 skipped, 0 failed** |
 
-The one failure is caused by the user's preserved local edit of `results/environment.json`, which is a baseline-hashed file. In the clean checkout the same test passes. The 2 skips occur because a fresh worktree lacks some local, gitignored artifacts.
+The one failure is caused by the user's preserved local edit of `results/environment.json`, which is a baseline-hashed file. In the clean checkout the same test passes. The 10 skips occur because a fresh worktree lacks the gitignored downloaded data; those tests pass in the working tree.
 
 **What the studio tests cover:**
 - scenario loading and about 48 invalid configurations;
